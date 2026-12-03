@@ -6,7 +6,7 @@
     "date": "2026-01-01",
     "version": "1.0",
     "jalons": 4,
-    "lastSaved": "2026-07-01T14:40:58.555Z"
+    "lastSaved": "2026-12-03T08:19:16.995Z"
   },
   "missions": [
     {
@@ -206,7 +206,7 @@
       "id": 212,
       "ss": 91,
       "v": "3",
-      "desc": "dfgfdg",
+      "desc": "Un prestataire se fait attaqué par un groupe de criminel organisé dans le but de déployer  un malware permettant une exfiltration des données que l'entreprise a stocké chez le prestataire",
       "actions": [
         {
           "tactic": "Reconnaissance",
@@ -240,6 +240,10 @@
           "color": "#dc2626",
           "bs": "NAS"
         }
+      ],
+      "ppIds": [
+        "direct",
+        70
       ]
     }
   ],

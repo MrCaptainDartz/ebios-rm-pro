@@ -1438,11 +1438,9 @@ ${o.desc ? `<p class="text-white text-sm mb-2 bg-slate-800/50 p-2 rounded">${esc
             return `
 <section class="card mb-4">
 <h3 class="text-white font-bold mb-3">📊 Cartographie des Risques</h3>
-<div class="grid lg:grid-cols-2 gap-4">
 <div class="bg-slate-900/50 rounded-lg p-4"><h4 class="text-white text-sm font-medium mb-2 text-center">Matrice G × V</h4><div class="grid grid-cols-5 gap-1">${matrix}</div>
 <div class="flex justify-center gap-3 mt-2 text-xs"><span class="flex items-center gap-1"><span class="w-2 h-2 bg-green-500 rounded"></span><span class="text-white">1-4</span></span><span class="flex items-center gap-1"><span class="w-2 h-2 bg-yellow-500 rounded"></span><span class="text-white">5-8</span></span><span class="flex items-center gap-1"><span class="w-2 h-2 bg-orange-500 rounded"></span><span class="text-white">9-12</span></span><span class="flex items-center gap-1"><span class="w-2 h-2 bg-red-600 rounded"></span><span class="text-white">13-16</span></span></div></div>
-<div><h4 class="text-white text-sm font-medium mb-2">Risques (${risks.length})</h4><div class="space-y-1 max-h-60 overflow-y-auto">${risks.map(r => { const lv = rl(r.level); return `<div class="flex items-center gap-2 bg-slate-900/50 p-2 rounded"><span style="background:${lv.c}" class="text-white text-xs px-2 py-0.5 rounded font-mono">R${r.i}</span><span class="text-white text-sm flex-1 truncate">${esc(r.name)}</span><span class="text-white text-xs">G${r.g}×V${r.v}=${r.level}</span></div>`; }).join('') || '<div class="text-slate-500 text-sm">Aucun risque</div>'}</div></div>
-</div>
+<div class="mt-4"><h4 class="text-white text-sm font-medium mb-2">Risques (${risks.length})</h4><div class="space-y-1 max-h-80 overflow-y-auto">${risks.map(r => { const lv = rl(r.level); return `<div class="flex items-start gap-2 bg-slate-900/50 p-2 rounded"><span style="background:${lv.c}" class="text-white text-xs px-2 py-0.5 rounded font-mono shrink-0">R${r.i}</span><span class="text-white text-sm flex-1">${esc(r.desc || r.name)}</span><span class="text-white text-xs shrink-0">G${r.g}×V${r.v}=${r.level}</span></div>`; }).join('') || '<div class="text-slate-500 text-sm">Aucun risque</div>'}</div></div>
 </section>
 
 <section class="card mb-4">
@@ -1556,7 +1554,7 @@ ${[1, 2, 3, 4].map(j => `<option value="${j}" style="color:${j === 1 ? '#ef4444'
 </div>
 <button onclick="addRR()" class="btn btn-purple text-sm mb-3">+ Évaluer Risque Résiduel</button>
 
-${rrFiltered.length ? `<div class="table-container"><table><thead><tr><th>Risque</th><th>Initial</th><th>Résiduel</th><th>Évolution</th><th>Jalon</th><th>Décision</th><th>Justification</th><th class="w-20"></th></tr></thead><tbody>${rrFiltered.map(rr => {
+${rrFiltered.length ? `<div class="table-container"><table class="table-fixed"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:11%"><col style="width:8%"><col style="width:6%"><col style="width:12%"><col style="width:40%"><col style="width:6%"></colgroup><thead><tr><th>Risque</th><th>Initial</th><th>Résiduel</th><th>Évolution</th><th>Jalon</th><th>Décision</th><th>Justification</th><th></th></tr></thead><tbody>${rrFiltered.map(rr => {
                 const r = risks.find(x => x.id === rr.riskId);
                 if (!r) return '';
                 const lvI = rl(r.level); const lvR = rl(rr.gRes * rr.vRes);
@@ -1564,7 +1562,7 @@ ${rrFiltered.length ? `<div class="table-container"><table><thead><tr><th>Risque
                 const diffC = diff > 0 ? 'text-green-400' : diff < 0 ? 'text-red-400' : 'text-slate-400';
                 const jc = rr.jalon === 1 ? '#ef4444' : rr.jalon === 2 ? '#f97316' : rr.jalon === 3 ? '#eab308' : '#22c55e';
                 const di = decInfo(rr.decision);
-                return `<tr><td class="text-white"><span class="text-orange-400 font-mono font-bold">R${r.i}</span> ${r.name.substring(0, 25)}...</td><td class="text-center"><span class="badge" style="background:${lvI.c}30;color:${lvI.c}">G${r.g}×V${r.v}=${r.level}</span></td><td class="text-center"><span class="badge" style="background:${lvR.c}30;color:${lvR.c}">G${rr.gRes}×V${rr.vRes}=${rr.gRes * rr.vRes}</span></td><td class="text-center ${diffC} font-bold">${diff > 0 ? '↓ -' + diff : diff < 0 ? '↑ +' + Math.abs(diff) : '='}</td><td class="text-center">${rr.jalon ? `<span class="badge" style="background:${jc}30;color:${jc}">J${rr.jalon}</span>` : '<span class="text-slate-500 text-xs">—</span>'}</td><td class="text-center"><span class="badge" style="background:${di.c}30;color:${di.c}">${di.n}</span>${rr.decision === 'transféré' && rr.transferTarget ? '<div class="text-slate-400 text-[10px] mt-0.5">' + esc(rr.transferTarget) + '</div>' : ''}</td><td class="text-white text-xs">${rr.justification || '-'}</td><td><button onclick="editRR(${rr.id})" class="text-blue-400 mr-1">✏️</button><button onclick="delRR(${rr.id})" class="text-red-400">🗑️</button></td></tr>`;
+                return `<tr><td class="text-orange-400 font-mono font-bold">R${r.i}</td><td class="text-center"><span class="badge" style="background:${lvI.c}30;color:${lvI.c}">G${r.g}×V${r.v}=${r.level}</span></td><td class="text-center"><span class="badge" style="background:${lvR.c}30;color:${lvR.c}">G${rr.gRes}×V${rr.vRes}=${rr.gRes * rr.vRes}</span></td><td class="text-center ${diffC} font-bold">${diff > 0 ? '↓ -' + diff : diff < 0 ? '↑ +' + Math.abs(diff) : '='}</td><td class="text-center">${rr.jalon ? `<span class="badge" style="background:${jc}30;color:${jc}">J${rr.jalon}</span>` : '<span class="text-slate-500 text-xs">—</span>'}</td><td class="text-center"><span class="badge" style="background:${di.c}30;color:${di.c}">${di.n}</span>${rr.decision === 'transféré' && rr.transferTarget ? '<div class="text-slate-400 text-[10px] mt-0.5">' + esc(rr.transferTarget) + '</div>' : ''}</td><td class="text-white text-xs">${rr.justification || '-'}</td><td><button onclick="editRR(${rr.id})" class="text-blue-400 mr-1">✏️</button><button onclick="delRR(${rr.id})" class="text-red-400">🗑️</button></td></tr>`;
             }).join('')}</tbody></table></div>` : (D.risquesResiduels.length ? '<div class="text-center py-6 text-slate-500">Aucune évaluation résiduelle</div>' : '<div class="text-center py-6 text-slate-500">Aucune évaluation résiduelle</div>')}
 </section>
 
@@ -1664,7 +1662,11 @@ ${(() => {
                 const ss = D.ss.find(s => s.id === o.ss);
                 const srList = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type : null; }).filter(Boolean).join(', ') : '?';
                 const erList = ss ? (ss.erIds || [ss.fe]).map(eid => { const f = D.fe.find(x => x.id === eid); return f ? trunc(f.desc, 20) : null; }).filter(Boolean).join(', ') : '?';
-                const g = ss ? parseInt(ss.g) : 1; const v = parseInt(o.v); return { id: o.id, i: i + 1, name: `${srList} → ${erList}`, g, v, level: g * v };
+                const g = ss ? parseInt(ss.g) : 1; const v = parseInt(o.v);
+                // `name` = chemin SR → ER (référence courte, utilisée dans les listes et sélecteurs)
+                // `desc` = description complète du scénario opérationnel saisie par l'utilisateur
+                //          (utilisée telle quelle dans les tableaux du rapport Word).
+                return { id: o.id, i: i + 1, name: `${srList} → ${erList}`, desc: (o.desc || '').trim(), g, v, level: g * v };
             });
         }
 
@@ -1791,7 +1793,7 @@ ${decCard('Non évalués', risks.length - risksWithRR, '#64748b')}
 
 <div class="card">
 <h4 class="text-white font-bold mb-3">📋 Synthèse des Risques</h4>
-${risks.length ? `<div class="table-container"><table><thead><tr><th>Réf</th><th>Description</th><th>G</th><th>V</th><th>Initial</th><th>Résiduel</th><th>Évol.</th><th>Mesures</th></tr></thead><tbody>${risks.map(r => { const lv = r.level <= 4 ? { n: 'Faible', c: '#22c55e' } : r.level <= 8 ? { n: 'Moyen', c: '#eab308' } : r.level <= 12 ? { n: 'Élevé', c: '#f97316' } : { n: 'Critique', c: '#dc2626' }; const rr = latestRR(r.id); const resLevel = rr ? rr.gRes * rr.vRes : r.level; const resLv = resLevel <= 4 ? { n: 'Faible', c: '#22c55e' } : resLevel <= 8 ? { n: 'Moyen', c: '#eab308' } : resLevel <= 12 ? { n: 'Élevé', c: '#f97316' } : { n: 'Critique', c: '#dc2626' }; const diff = r.level - resLevel; const diffC = diff > 0 ? 'text-green-400' : diff < 0 ? 'text-red-400' : 'text-slate-400'; const diffTxt = diff > 0 ? '↓ -' + diff : diff < 0 ? '↑ +' + Math.abs(diff) : '='; const mc = D.measures.filter(m => (m.riskIds || [m.risk].filter(Boolean)).includes(r.id)).length; return `<tr><td class="text-orange-400 font-mono font-bold">R${r.i}</td><td class="text-white">${esc(r.name)}</td><td class="text-center" style="color:${getLvlColor(r.g)}">G${r.g}</td><td class="text-center" style="color:${getLvlColor(r.v)}">V${r.v}</td><td class="text-center"><span class="badge" style="background:${lv.c}30;color:${lv.c}">${r.level} - ${lv.n}</span></td><td class="text-center">${rr ? `<span class="badge" style="background:${resLv.c}30;color:${resLv.c}">${resLevel} - ${resLv.n}</span>` : '<span class="text-slate-500 text-xs">non évalué</span>'}</td><td class="text-center ${diffC} font-bold">${rr ? diffTxt : '<span class="text-slate-600">—</span>'}</td><td class="text-center text-white">${mc}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="text-center py-6 text-slate-500">Aucun risque</div>'}
+${risks.length ? `<div class="table-container"><table class="table-fixed"><colgroup><col style="width:6%"><col style="width:50%"><col style="width:6%"><col style="width:6%"><col style="width:10%"><col style="width:10%"><col style="width:6%"><col style="width:6%"></colgroup><thead><tr><th>Réf</th><th>Description</th><th>G</th><th>V</th><th>Initial</th><th>Résiduel</th><th>Évol.</th><th>Mesures</th></tr></thead><tbody>${risks.map(r => { const lv = r.level <= 4 ? { n: 'Faible', c: '#22c55e' } : r.level <= 8 ? { n: 'Moyen', c: '#eab308' } : r.level <= 12 ? { n: 'Élevé', c: '#f97316' } : { n: 'Critique', c: '#dc2626' }; const rr = latestRR(r.id); const resLevel = rr ? rr.gRes * rr.vRes : r.level; const resLv = resLevel <= 4 ? { n: 'Faible', c: '#22c55e' } : resLevel <= 8 ? { n: 'Moyen', c: '#eab308' } : resLevel <= 12 ? { n: 'Élevé', c: '#f97316' } : { n: 'Critique', c: '#dc2626' }; const diff = r.level - resLevel; const diffC = diff > 0 ? 'text-green-400' : diff < 0 ? 'text-red-400' : 'text-slate-400'; const diffTxt = diff > 0 ? '↓ -' + diff : diff < 0 ? '↑ +' + Math.abs(diff) : '='; const mc = D.measures.filter(m => (m.riskIds || [m.risk].filter(Boolean)).includes(r.id)).length; return `<tr><td class="text-orange-400 font-mono font-bold">R${r.i}</td><td class="text-white">${esc(r.desc || r.name)}</td><td class="text-center" style="color:${getLvlColor(r.g)}">G${r.g}</td><td class="text-center" style="color:${getLvlColor(r.v)}">V${r.v}</td><td class="text-center"><span class="badge" style="background:${lv.c}30;color:${lv.c}">${r.level} - ${lv.n}</span></td><td class="text-center">${rr ? `<span class="badge" style="background:${resLv.c}30;color:${resLv.c}">${resLevel} - ${resLv.n}</span>` : '<span class="text-slate-500 text-xs">non évalué</span>'}</td><td class="text-center ${diffC} font-bold">${rr ? diffTxt : '<span class="text-slate-600">—</span>'}</td><td class="text-center text-white">${mc}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="text-center py-6 text-slate-500">Aucun risque</div>'}
 </div>
 
 ${risks.length ? `<section class="card">
@@ -2058,7 +2060,7 @@ ${matrixRes}
         async function expWord() {
             try {
                 if (typeof docx === 'undefined') { alert('Erreur: librairie docx non chargée'); return; }
-                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, HeadingLevel, AlignmentType, BorderStyle, WidthType, ShadingType, PageBreak, VerticalAlign } = docx;
+                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, HeadingLevel, AlignmentType, BorderStyle, WidthType, ShadingType, PageBreak, VerticalAlign, TableLayoutType } = docx;
 
                 const risks = getRisks();
                 const rl = l => l <= 4 ? 'Faible' : l <= 8 ? 'Moyen' : l <= 12 ? 'Élevé' : 'Critique';
@@ -2074,6 +2076,57 @@ ${matrixRes}
 
                 const hdrCell = (txt, w) => new TableCell({ borders, width: { size: w, type: WidthType.PERCENTAGE }, shading: { fill: '1E40AF', type: ShadingType.CLEAR }, margins: { top: 60, bottom: 60, left: 80, right: 80 }, children: [new Paragraph({ children: [new TextRun({ text: txt, bold: true, color: 'FFFFFF', size: 20 })] })] });
                 const cell = (txt, w, opts = {}) => new TableCell({ borders: opts.noBorder ? noBorders : borders, width: { size: w, type: WidthType.PERCENTAGE }, shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR } : undefined, margins: { top: 40, bottom: 40, left: 60, right: 60 }, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ alignment: opts.center ? AlignmentType.CENTER : AlignmentType.LEFT, children: [new TextRun({ text: String(txt || '-'), size: opts.size || 20, bold: opts.bold, color: opts.color })] })] });
+                // Variante de `cell` gérant les textes longs et multilignes sans troncature :
+                // chaque ligne du texte devient un paragraphe (retour à la ligne Word).
+                const multiCell = (txt, w, opts = {}) => {
+                    const raw = (txt === null || txt === undefined || txt === '') ? '-' : String(txt);
+                    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                    const paras = (lines.length ? lines : ['-']).map(line => new Paragraph({
+                        alignment: opts.center ? AlignmentType.CENTER : AlignmentType.LEFT,
+                        spacing: { after: 20 },
+                        children: [new TextRun({ text: line, size: opts.size || 20, bold: opts.bold, color: opts.color })]
+                    }));
+                    return new TableCell({ borders: opts.noBorder ? noBorders : borders, width: { size: w, type: WidthType.PERCENTAGE }, shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR } : undefined, margins: { top: 40, bottom: 40, left: 60, right: 60 }, verticalAlign: VerticalAlign.CENTER, children: paras });
+                };
+
+                // Coche verte rendue en image PNG plutôt qu'avec le caractère Unicode '✓' :
+                // Arial ne contient pas ce glyphe et Word le remplace sur certaines
+                // installations Windows par un caractère parasite (aspect "arabe").
+                // L'image garantit un rendu identique partout (Windows/macOS/Linux).
+                let tickPngB64;
+                const getTickPng = () => {
+                    if (tickPngB64 !== undefined) return tickPngB64;
+                    try {
+                        const c = document.createElement('canvas');
+                        c.width = c.height = 32;
+                        const ctx = c.getContext('2d');
+                        ctx.strokeStyle = '#16A34A';
+                        ctx.lineWidth = 5;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(5, 17); ctx.lineTo(12, 25); ctx.lineTo(27, 6);
+                        ctx.stroke();
+                        tickPngB64 = c.toDataURL('image/png').split(',')[1] || '';
+                    } catch (e) { tickPngB64 = ''; }
+                    return tickPngB64;
+                };
+                // Cellule d'une colonne "coché" : coche image si vrai, texte de repli sinon
+                const tickCell = (on, w, opts = {}) => {
+                    const offText = opts.offText !== undefined ? opts.offText : '-';
+                    if (!on) {
+                        if (offText === '') return new TableCell({ borders, width: { size: w, type: WidthType.PERCENTAGE }, margins: { top: 40, bottom: 40, left: 60, right: 60 }, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ children: [] })] });
+                        return cell(offText, w, { center: true, bold: true, color: '94A3B8' });
+                    }
+                    const b64 = getTickPng();
+                    if (!b64) return cell('Oui', w, { center: true, bold: true, color: '16A34A' });
+                    return new TableCell({
+                        borders, width: { size: w, type: WidthType.PERCENTAGE },
+                        margins: { top: 40, bottom: 40, left: 60, right: 60 },
+                        verticalAlign: VerticalAlign.CENTER,
+                        children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new docx.ImageRun({ data: Uint8Array.from(atob(b64), ch => ch.charCodeAt(0)), transformation: { width: 15, height: 15 } })] })]
+                    });
+                };
 
                 // Fonction pour créer une barre de progression
                 const progressBar = (pct, color, w) => {
@@ -2313,7 +2366,7 @@ ${matrixRes}
                     children.push(new Table({
                         width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
                             new TableRow({ children: [hdrCell('Couple', 8), hdrCell('Source de Risque', 20), hdrCell('Objectifs Visés', 34), hdrCell('M', 7), hdrCell('R', 7), hdrCell('Pert.', 12), hdrCell('Retenu', 12)] }),
-                            ...D.rs.map((r, i) => { const p = PERT[r.mot + '-' + r.res] || '?'; const pc = p === 'Élevé' ? 'DC2626' : p === 'Moyen' ? 'EAB308' : '22C55E'; return new TableRow({ children: [cell('C' + (i + 1), 8, { bold: true, color: 'EA580C' }), cell(r.type, 20), cell((r.objs || []).join(', '), 34), cell(r.mot, 7, { center: true }), cell(r.res, 7, { center: true }), cell(p, 12, { center: true, color: pc, bold: true }), cell(r.retained ? '✓' : '-', 12, { center: true, color: r.retained ? '16A34A' : '94A3B8' })] }); })
+                            ...D.rs.map((r, i) => { const p = PERT[r.mot + '-' + r.res] || '?'; const pc = p === 'Élevé' ? 'DC2626' : p === 'Moyen' ? 'EAB308' : '22C55E'; return new TableRow({ children: [cell('C' + (i + 1), 8, { bold: true, color: 'EA580C' }), cell(r.type, 20), cell((r.objs || []).join(', '), 34), cell(r.mot, 7, { center: true }), cell(r.res, 7, { center: true }), cell(p, 12, { center: true, color: pc, bold: true }), tickCell(r.retained, 12)] }); })
                         ]
                     }));
                 } else {
@@ -2328,7 +2381,7 @@ ${matrixRes}
                     children.push(new Table({
                         width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
                             new TableRow({ children: [hdrCell('VM', 18), hdrCell('Événement Redouté', 38), hdrCell('G', 8), ...retCouples.map(x => hdrCell('C' + (x.i + 1), couplesW))] }),
-                            ...D.fe.map((f, fi) => { const bv = D.bv.find(b => b.id === f.bv); const bvi = D.bv.findIndex(b => b.id === f.bv); const gc = BDC.gravites[parseInt(f.g) - 1]?.c?.replace('#', '') || '666666'; return new TableRow({ children: [cell('VM' + (bvi + 1), 18, { color: '3B82F6' }), cell('ER' + (fi + 1) + ': ' + (f.desc || '-'), 38), cell('G' + f.g, 8, { center: true, bold: true, color: gc }), ...retCouples.map(x => { const linked = D.erToSr.some(l => l.er === f.id && l.sr === x.r.id); return cell(linked ? '✓' : '', couplesW, { center: true, bold: true, color: linked ? '16A34A' : '94A3B8' }); })] }); })
+                            ...D.fe.map((f, fi) => { const bv = D.bv.find(b => b.id === f.bv); const bvi = D.bv.findIndex(b => b.id === f.bv); const gc = BDC.gravites[parseInt(f.g) - 1]?.c?.replace('#', '') || '666666'; return new TableRow({ children: [cell('VM' + (bvi + 1), 18, { color: '3B82F6' }), cell('ER' + (fi + 1) + ': ' + (f.desc || '-'), 38), cell('G' + f.g, 8, { center: true, bold: true, color: gc }), ...retCouples.map(x => { const linked = D.erToSr.some(l => l.er === f.id && l.sr === x.r.id); return tickCell(linked, couplesW, { offText: '' }); })] }); })
                         ]
                     }));
                 }
@@ -2657,9 +2710,9 @@ ${matrixRes}
                 // Synthèse des Risques
                 children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: '5.2 Synthèse des Risques', bold: true, size: 26, color: '1E40AF' })] }));
                 children.push(new Table({
-                    width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                        new TableRow({ children: [hdrCell('Réf', 10), hdrCell('Description', 50), hdrCell('G', 10), hdrCell('V', 10), hdrCell('Niveau', 20)] }),
-                        ...risks.map(r => { const lvlColor = lc(r.level); return new TableRow({ children: [cell('R' + r.i, 10, { bold: true, color: 'EA580C' }), cell(r.name, 50), cell('G' + r.g, 10, { center: true, bold: true }), cell('V' + r.v, 10, { center: true, bold: true }), cell(r.level + ' - ' + rl(r.level), 20, { center: true, bold: true, color: lvlColor })] }); })
+                    width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED, columnWidths: [733, 6698, 733, 733, 1570], rows: [
+                        new TableRow({ children: [hdrCell('Réf', 7), hdrCell('Description', 64), hdrCell('G', 7), hdrCell('V', 7), hdrCell('Niveau', 15)] }),
+                        ...risks.map(r => { const lvlColor = lc(r.level); return new TableRow({ children: [cell('R' + r.i, 7, { bold: true, color: 'EA580C' }), multiCell(r.desc || r.name, 64), cell('G' + r.g, 7, { center: true, bold: true }), cell('V' + r.v, 7, { center: true, bold: true }), cell(r.level + ' - ' + rl(r.level), 15, { center: true, bold: true, color: lvlColor })] }); })
                     ]
                 }));
 
@@ -2706,8 +2759,8 @@ ${matrixRes}
                     // Tableau des risques résiduels
                     children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Détail des évaluations résiduelles:', bold: true, size: 22, color: '7C3AED' })] }));
                     children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('Risque', 22), hdrCell('Initial', 13), hdrCell('Résiduel', 13), hdrCell('Évol.', 9), hdrCell('Jalon', 9), hdrCell('Décision', 13), hdrCell('Justification', 21)] }),
+                        width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED, columnWidths: [837, 1256, 1256, 837, 837, 1465, 3978], rows: [
+                            new TableRow({ children: [hdrCell('Risque', 8), hdrCell('Initial', 12), hdrCell('Résiduel', 12), hdrCell('Évol.', 8), hdrCell('Jalon', 8), hdrCell('Décision', 14), hdrCell('Justification', 38)] }),
                             ...D.risquesResiduels.map(rr => {
                                 const r = risks.find(x => x.id === rr.riskId);
                                 if (!r) return null;
@@ -2721,13 +2774,13 @@ ${matrixRes}
                                 const decW = rr.decision === 'accepté' ? { t: 'Accepté', c: '16A34A' } : rr.decision === 'éviter' ? { t: 'Éviter', c: 'DC2626' } : rr.decision === 'transféré' ? { t: 'Transféré', c: '3B82F6' } : rr.decision === 'réduit' ? { t: 'Réduit', c: 'CA8A04' } : { t: '-', c: '64748B' };
                                 return new TableRow({
                                     children: [
-                                        cell('R' + r.i + ': ' + r.name.substring(0, 20) + '...', 25, { bold: true, color: 'EA580C' }),
-                                        cell('G' + r.g + '×V' + r.v + '=' + lvlI, 15, { center: true, color: lvlIC, bold: true }),
-                                        cell('G' + rr.gRes + '×V' + rr.vRes + '=' + lvlR, 15, { center: true, color: lvlRC, bold: true }),
-                                        cell(diffTxt, 10, { center: true, color: diffC, bold: true }),
-                                        cell(rr.jalon ? 'J' + rr.jalon : '-', 9, { center: true, bold: true, color: rr.jalon ? jc : '64748B' }),
-                                        cell(decW.t + (rr.decision === 'transféré' && rr.transferTarget ? ' → ' + rr.transferTarget : ''), 13, { center: true, bold: true, color: decW.c }),
-                                        cell(rr.justification || '-', 21)
+                                        cell('R' + r.i, 8, { bold: true, color: 'EA580C' }),
+                                        cell('G' + r.g + '×V' + r.v + '=' + lvlI, 12, { center: true, color: lvlIC, bold: true }),
+                                        cell('G' + rr.gRes + '×V' + rr.vRes + '=' + lvlR, 12, { center: true, color: lvlRC, bold: true }),
+                                        cell(diffTxt, 8, { center: true, color: diffC, bold: true }),
+                                        cell(rr.jalon ? 'J' + rr.jalon : '-', 8, { center: true, bold: true, color: rr.jalon ? jc : '64748B' }),
+                                        cell(decW.t + (rr.decision === 'transféré' && rr.transferTarget ? ' → ' + rr.transferTarget : ''), 14, { center: true, bold: true, color: decW.c }),
+                                        multiCell(rr.justification || '-', 38)
                                     ]
                                 });
                             }).filter(Boolean)
