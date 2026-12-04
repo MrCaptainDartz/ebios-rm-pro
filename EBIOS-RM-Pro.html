@@ -423,13 +423,6 @@
                 <h3 class="text-lg font-bold text-white" id="mitreModalTitle">⚔️ Référentiel d'Actions (IT / OT-ICS / Air-Gap)</h3>
                 <button onclick="closeMitre()" class="text-slate-400 hover:text-white text-xl">&times;</button>
             </div>
-            <div id="customActionBar" class="hidden mb-3 p-2.5 bg-slate-900/80 border border-cyan-500/40 rounded-lg">
-                <div class="text-cyan-300 text-xs font-bold mb-1.5">✨ Ajouter une action libre personnalisée (physique, air-gap, métier…)</div>
-                <div class="flex gap-2">
-                    <input type="text" id="customActTech" class="flex-1 bg-slate-800 border border-slate-600 rounded px-2.5 py-1.5 text-white text-xs" placeholder="Ex : Branchement clé USB sur poste ingénieur air-gappé..." onkeypress="if(event.key==='Enter')addCustomBrickAction()">
-                    <button onclick="addCustomBrickAction()" class="btn btn-green text-xs py-1.5 shrink-0">+ Ajouter</button>
-                </div>
-            </div>
             <div class="flex items-center gap-2 mb-3 flex-wrap">
                 <div class="flex gap-1" id="mitreTabs">
                     <button onclick="setMitreTab('ics')" data-mtab="ics" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white">🏭 OT / ICS</button>
@@ -444,6 +437,13 @@
                 </label>
             </div>
             <div id="mitreGrid" class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            </div>
+            <div id="customActionBar" class="hidden mt-3 shrink-0 p-2 bg-slate-900/80 border border-cyan-500/40 rounded-lg">
+                <div class="flex items-center gap-2">
+                    <span class="text-cyan-300 text-xs font-bold whitespace-nowrap shrink-0">✨ Action libre :</span>
+                    <input type="text" id="customActTech" class="flex-1 min-w-0 bg-slate-800 border border-slate-600 rounded px-2.5 py-1.5 text-white text-xs" placeholder="Ex : Branchement clé USB sur poste ingénieur air-gappé (physique, air-gap, métier…)" onkeypress="if(event.key==='Enter')addCustomBrickAction()">
+                    <button onclick="addCustomBrickAction()" class="btn btn-green text-xs py-1.5 px-3 shrink-0">+ Ajouter</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1448,9 +1448,11 @@ ${s.desc ? `<p class="text-white text-sm bg-slate-800/50 p-2 rounded">${esc(s.de
         function getEntryPPs(o, eId, ss) {
             const ssPPs = (ss?.ppIds || []).filter(pid => D.pp.some(p => p.id === pid));
             if (!ssPPs.length) return { direct: true, ppIds: [] };
-            const raw = (o?.entryPP && o.entryPP[String(eId)]) || [];
+            const hasKey = Boolean(o?.entryPP && Object.prototype.hasOwnProperty.call(o.entryPP, String(eId)));
+            if (!hasKey) return { direct: true, ppIds: [] };
+            const raw = Array.isArray(o.entryPP[String(eId)]) ? o.entryPP[String(eId)] : [];
             const ppIds = raw.filter(pid => pid !== 'direct' && ssPPs.includes(pid));
-            const direct = raw.includes('direct') || ppIds.length === 0;
+            const direct = raw.includes('direct');
             return { direct, ppIds };
         }
 
@@ -1498,7 +1500,6 @@ ${s.desc ? `<p class="text-white text-sm bg-slate-800/50 p-2 rounded">${esc(s.de
         <div class="text-white font-bold text-sm">🧱 Bibliothèque de Briques <span class="text-slate-400 font-normal">(${D.bricks.length} au total)</span></div>
         <div class="text-slate-400 text-xs mt-0.5">Écrivez chaque sous-scénario une seule fois (IT, OT/ICS, Air-Gap ou action libre) avec sa vraisemblance élémentaire, puis assemblez vos graphes dans l'Atelier 4b.</div>
     </div>
-    <button onclick="goW('4b')" class="btn btn-orange text-xs py-1.5 px-3 shrink-0">🗺️ Aller aux Scénarios (4b) →</button>
 </div>
 
 <div class="space-y-4">
@@ -1513,10 +1514,10 @@ ${BRICK_ORDER.map(typeKey => {
             </div>
             <button onclick="openBrickModal('${typeKey}')" class="btn ${btnCls[typeKey]} text-xs py-1.5 px-3 shrink-0">+ Ajouter ${bt.short}</button>
         </div>
-        ${list.length ? `<div class="grid grid-cols-1 xl:grid-cols-2 gap-3">${list.map((b, idx) => {
+        ${list.length ? `<div class="grid grid-cols-1 gap-3">${list.map((b, idx) => {
             const v = sanitizeNum(b.v, 1, 4);
             const acts = b.actions || [];
-            return `<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-3 flex flex-col" style="border-left:3px solid ${bt.color}">
+            return `<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-3 flex flex-col">
                 <div class="flex items-start justify-between gap-2 mb-1.5">
                     <div class="flex items-center gap-2 flex-wrap min-w-0">
                         <span class="font-mono font-bold text-xs px-1.5 py-0.5 rounded" style="background:${bt.color}25;color:${bt.color}">${bt.prefix}${idx + 1}</span>
@@ -1532,7 +1533,7 @@ ${BRICK_ORDER.map(typeKey => {
                 ${b.desc ? `<p class="text-slate-300 text-xs mb-2.5 leading-snug">${esc(b.desc)}</p>` : ''}
                 ${acts.length ? `<div class="space-y-1.5 mb-2.5">${acts.map((a, ai) => {
                     const st = srcTag(a.source);
-                    return `<div class="bg-slate-800/80 px-2 py-1.5 rounded flex items-center gap-2 flex-wrap sm:flex-nowrap group" style="border-left:2px solid ${a.color || bt.color}">
+                    return `<div class="bg-slate-800/80 px-2 py-1.5 rounded flex items-center gap-2 flex-wrap sm:flex-nowrap group">
                         <span class="text-[9px] px-1.5 py-0.5 rounded ${st.c} shrink-0">${st.t}</span>
                         <span class="text-white text-xs font-medium flex-1 min-w-[140px] break-words" title="${esc(a.tactic || '')}">${esc(a.technique)}</span>
                         <input type="text" list="w4SupportsList" value="${esc(a.bs || '')}" onchange="updateBrickActionBS(${b.id},${ai},this.value)" placeholder="Bien support..." class="text-[11px] bg-slate-900 text-slate-200 w-full sm:w-44 shrink-0 border border-slate-700 rounded px-2 py-0.5">
@@ -1560,7 +1561,6 @@ ${BRICK_ORDER.map(typeKey => {
         <p class="text-slate-400 text-xs mt-0.5">Chaque SO assemble des briques de l'Atelier 4a, génère toutes les combinaisons possibles (min sur un chemin, max entre chemins retenus) et permet d'exclure les chemins improbables.</p>
     </div>
     <div class="flex items-center gap-2 flex-wrap">
-        <button onclick="goW('4a')" class="btn btn-gray text-xs py-1.5 px-3">🧱 Gérer les briques (4a)</button>
         ${D.ss.length > 0 ? `<button onclick="openOSModal()" class="btn btn-orange text-sm">+ Créer Scénario Opérationnel</button>` : ''}
     </div>
 </div>
@@ -1572,7 +1572,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
     const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
     const calc = calcSOPaths(o);
     const v = calc.effectiveV;
-    const isOverridden = Boolean(o.vOverride);
     const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? `C${D.rs.indexOf(r) + 1}: ${esc(trunc(r.type, 30))}` : null; }).filter(Boolean).join(', ') : '-';
     const usedPP = getOSUsedPPs(o, ss);
     const ppCodes = [usedPP.direct ? 'Direct' : null, ...usedPP.ppIds.map(pid => { const p = D.pp.find(x => x.id === pid); return p ? `PP${D.pp.indexOf(p) + 1}: ${esc(trunc(p.name, 25))}` : null; })].filter(Boolean).join(', ') || 'Direct';
@@ -1605,7 +1604,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-orange-400 font-mono font-bold">SO${i + 1}</span>
                 <span class="badge text-white" style="background:${BDC.vrais[v - 1]?.c || '#666'}">V${v} • ${BDC.vrais[v - 1]?.n || '?'}</span>
-                <span class="text-[11px] ${isOverridden ? 'text-yellow-300' : 'text-slate-400'}">${isOverridden ? `(forcée — auto V${calc.autoV || '?'})` : '(auto)'}</span>
                 <span class="badge ${calc.retainedPaths.length ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300'}">${calc.retainedPaths.length}/${calc.allPaths.length} chemin${calc.retainedPaths.length > 1 ? 's' : ''} retenu${calc.retainedPaths.length > 1 ? 's' : ''}</span>
             </div>
             <div class="flex items-center gap-2">
@@ -1624,18 +1622,20 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
         </div>
         ${calc.allPaths.length ? `<details class="bg-slate-900/40 border border-slate-700/50 rounded p-2 mt-2" ${detailsOpen} ontoggle="if(this.open)openSODetails.add(${o.id});else openSODetails.delete(${o.id})">
             <summary class="text-xs text-slate-300 cursor-pointer select-none font-medium">🔀 Combinaisons générées (${calc.retainedPaths.length}/${calc.allPaths.length} retenues — cocher/décocher pour exclure en 1 clic)</summary>
-            <div class="mt-2 space-y-1 max-h-56 overflow-y-auto">
-            ${calc.allPaths.map(p => {
-                const vc = BDC.vrais[p.v - 1]?.c || '#666';
-                const chain = p.bricks.map(b => `<span class="font-mono font-bold" style="color:${BRICK_TYPES[b.type].color}">${brickCode(b)}</span> ${esc(trunc(b.name, 28))}`).join(' <span class="text-slate-500">→</span> ');
-                return `<label class="flex items-center justify-between gap-2 px-2 py-1 rounded text-xs cursor-pointer hover:bg-slate-800/70 ${p.excluded ? 'opacity-45 bg-slate-950/40' : 'bg-slate-800/40'}">
-                    <span class="flex items-center gap-2 min-w-0">
-                        <input type="checkbox" ${p.excluded ? '' : 'checked'} onchange="toggleSOPath(${o.id},'${p.key}')">
-                        <span class="${p.excluded ? 'line-through text-slate-400' : 'text-white'}">${chain}</span>
-                    </span>
-                    <span class="badge shrink-0" style="background:${vc}25;color:${vc}">V${p.v}</span>
-                </label>`;
-            }).join('')}
+            <div class="mt-2 max-h-56 overflow-auto">
+                <div class="space-y-1 min-w-full w-max pb-1.5">
+                ${calc.allPaths.map(p => {
+                    const vc = BDC.vrais[p.v - 1]?.c || '#666';
+                    const chain = p.bricks.map(b => `<span class="font-mono font-bold" style="color:${BRICK_TYPES[b.type].color}">${brickCode(b)}</span> ${esc(b.name)}`).join(' <span class="text-slate-500">→</span> ');
+                    return `<label class="flex items-center justify-between gap-3 px-2 py-1 rounded text-xs cursor-pointer whitespace-nowrap hover:bg-slate-800/70 ${p.excluded ? 'opacity-45 bg-slate-950/40' : 'bg-slate-800/40'}">
+                        <span class="flex items-center gap-2">
+                            <input type="checkbox" ${p.excluded ? '' : 'checked'} onchange="toggleSOPath(${o.id},'${p.key}')">
+                            <span class="${p.excluded ? 'text-slate-400' : 'text-white'}">${chain}</span>
+                        </span>
+                        <span class="badge shrink-0" style="background:${vc}25;color:${vc}">V${p.v}</span>
+                    </label>`;
+                }).join('')}
+                </div>
             </div>
         </details>` : `<div class="text-xs text-yellow-400 mt-1">⚠️ Aucune brique sélectionnée — cliquez sur ✏️ pour assembler ce scénario.</div>`}
     </div>`;
@@ -1805,7 +1805,7 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 const code = brickCode(b);
                 const acts = b.actions || [];
                 if (detailed && acts.length > 0) {
-                    const sgTitle = mSubgraphTitle(`${code}: ${trunc(b.name, 42)} (V${b.v})`, forWord);
+                    const sgTitle = mSubgraphTitle(`${code}: ${trunc(b.name, 42)}`, forWord);
                     md += `  subgraph SG_${nodeId}["${sgTitle}"]\n`;
                     md += `    direction TB\n`;
                     acts.forEach((a, k) => {
@@ -1819,7 +1819,7 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                     md += `  style SG_${nodeId} fill:${bt.sgFill},stroke:${bt.stroke},stroke-width:2px,color:${bt.text}\n`;
                     return { inPort: `${nodeId}_A0`, outPort: `${nodeId}_A${acts.length - 1}` };
                 }
-                const label = `${B(`${code} • V${b.v}`)}${NL}${mClean(b.name, forWord, 34)}`;
+                const label = `${B(code)}${NL}${mClean(b.name, forWord, 34)}`;
                 md += `  ${nodeId}["${label}"]\n`;
                 md += `  style ${nodeId} fill:${bt.fill},stroke:${bt.stroke},stroke-width:2px,color:${bt.text}\n`;
                 return { inPort: nodeId, outPort: nodeId };
@@ -1862,7 +1862,7 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                     const b = brickById(eId, 'entree');
                     ePorts[eId] = emitBrick(`E_${eId}`, b);
                     const ep = getEntryPPs(o, eId, ss);
-                    if (ep.direct) addEdge('SR', ePorts[eId].inPort);
+                    if (ep.direct || ep.ppIds.length === 0) addEdge('SR', ePorts[eId].inPort);
                     ep.ppIds.forEach(pid => { if (ppEmitted.has(pid)) addEdge(`PP_${pid}`, ePorts[eId].inPort); });
                 });
             }
@@ -2859,18 +2859,16 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             };
 
             document.getElementById('editBody').innerHTML = `<div class="space-y-3">
-                <div class="grid md:grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-slate-400 text-xs">Scénario Stratégique *</label>
-                        <select id="eSS" onchange="osModalDraft.ss=+this.value||'';refreshOSModalDynamic()" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1">
-                            <option value="">-- Choisir --</option>
-                            ${D.ss.map((s, i) => `<option value="${s.id}" ${s.id == osModalDraft.ss ? 'selected' : ''}>SS${i + 1} - ${esc(trunc(s.desc, 65))}</option>`).join('')}
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-slate-400 text-xs">Description globale <span class="text-slate-500">(optionnelle)</span></label>
-                        <input type="text" id="eDesc" oninput="osModalDraft.desc=this.value" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1" value="${esc(osModalDraft.desc)}" placeholder="Résumé global du scénario opérationnel...">
-                    </div>
+                <div>
+                    <label class="text-slate-400 text-xs">Scénario Stratégique *</label>
+                    <select id="eSS" onchange="osModalDraft.ss=+this.value||'';refreshOSModalDynamic()" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1">
+                        <option value="">-- Choisir --</option>
+                        ${D.ss.map((s, i) => `<option value="${s.id}" ${s.id == osModalDraft.ss ? 'selected' : ''}>SS${i + 1} - ${esc(trunc(s.desc, 120))}</option>`).join('')}
+                    </select>
+                </div>
+                <div>
+                    <label class="text-slate-400 text-xs">Description globale <span class="text-slate-500">(optionnelle)</span></label>
+                    <textarea id="eDesc" rows="3" oninput="osModalDraft.desc=this.value" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1 resize-y" placeholder="Résumé global du scénario opérationnel...">${esc(osModalDraft.desc)}</textarea>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                     ${renderPickerCol('entree', 'entryIds')}
@@ -2886,8 +2884,15 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
         function toggleOSModalBrick(field, brickId, checked) {
             if (!osModalDraft) return;
             const arr = osModalDraft[field] || [];
-            if (checked) { if (!arr.includes(brickId)) arr.push(brickId); }
-            else { osModalDraft[field] = arr.filter(x => x !== brickId); }
+            if (checked) {
+                if (!arr.includes(brickId)) arr.push(brickId);
+                if (field === 'entryIds' && !Object.prototype.hasOwnProperty.call(osModalDraft.entryPP, String(brickId))) {
+                    osModalDraft.entryPP[String(brickId)] = ['direct'];
+                }
+            } else {
+                osModalDraft[field] = arr.filter(x => x !== brickId);
+                if (field === 'entryIds') delete osModalDraft.entryPP[String(brickId)];
+            }
             // Prune stale exclusions that no longer exist
             const validKeys = new Set(calcSOPaths(osModalDraft).allPaths.map(p => p.key));
             osModalDraft.excludedPaths = (osModalDraft.excludedPaths || []).filter(k => validKeys.has(k));
@@ -2902,15 +2907,12 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             let pps = [...cur.ppIds];
             if (val === 'direct') {
                 direct = checked;
-                if (!direct && pps.length === 0) direct = true;
             } else {
                 const pid = +val;
                 if (checked) {
                     if (!pps.includes(pid)) pps.push(pid);
-                    direct = false;
                 } else {
                     pps = pps.filter(x => x !== pid);
-                    if (pps.length === 0) direct = true;
                 }
             }
             const next = [];
@@ -2951,19 +2953,20 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             let ppHtml = '';
             if (ssPPs.length && calc.eIds.length) {
                 ppHtml = `<div class="bg-slate-900/70 border border-slate-700 rounded-lg p-2.5">
-                    <div class="text-xs font-bold text-cyan-400 mb-1.5">👥 Vecteur d'accès par brique d'Entrée (Direct / Parties Prenantes du SS)</div>
+                    <div class="text-xs font-bold text-white mb-1.5">👥 Vecteur d'accès par brique d'Entrée (Direct / Parties Prenantes du SS)</div>
                     <div class="space-y-1.5">
                     ${calc.eIds.map(eId => {
                         const b = brickById(eId, 'entree');
                         const ep = getEntryPPs(osModalDraft, eId, ss);
                         return `<div class="flex items-center gap-3 flex-wrap text-xs bg-slate-800/60 rounded px-2 py-1">
-                            <span class="font-mono font-bold text-red-400 shrink-0">${brickCode(b)}: ${esc(trunc(b.name, 26))}</span>
-                            <label class="flex items-center gap-1 text-cyan-300 cursor-pointer"><input type="checkbox" ${ep.direct ? 'checked' : ''} onchange="toggleOSModalEntryPP(${eId},'direct',this.checked)"> Direct</label>
+                            <span class="shrink-0 text-white"><span class="font-mono font-bold text-red-400">${brickCode(b)}</span> ${esc(trunc(b.name, 26))}</span>
+                            <label class="flex items-center gap-1 text-white cursor-pointer"><input type="checkbox" ${ep.direct ? 'checked' : ''} onchange="toggleOSModalEntryPP(${eId},'direct',this.checked)"> Direct</label>
                             ${ssPPs.map(p => {
                                 const pi = D.pp.indexOf(p) + 1;
                                 const chk = ep.ppIds.includes(p.id) ? 'checked' : '';
                                 return `<label class="flex items-center gap-1 text-white cursor-pointer"><input type="checkbox" ${chk} onchange="toggleOSModalEntryPP(${eId},${p.id},this.checked)"> PP${pi}: ${esc(trunc(p.name, 22))}</label>`;
                             }).join('')}
+                            ${!ep.direct && ep.ppIds.length === 0 ? '<span class="text-yellow-400 text-[10px]">⚠️ Sélectionnez au moins un vecteur</span>' : ''}
                         </div>`;
                     }).join('')}
                     </div>
@@ -2980,18 +2983,20 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                         <button type="button" onclick="setOSModalPathsPreset('invert')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Inverser</button>
                     </div>` : ''}
                 </div>
-                ${calc.allPaths.length ? `<div class="max-h-48 overflow-y-auto space-y-1">
+                ${calc.allPaths.length ? `<div class="max-h-48 overflow-auto">
+                    <div class="space-y-1 min-w-full w-max pb-1.5">
                     ${calc.allPaths.map(p => {
                         const vc = BDC.vrais[p.v - 1]?.c || '#666';
-                        const chain = p.bricks.map(b => `<span class="font-mono font-bold" style="color:${BRICK_TYPES[b.type].color}">${brickCode(b)}</span> ${esc(trunc(b.name, 26))} <span class="text-slate-500 text-[10px]">(V${b.v})</span>`).join(' <span class="text-slate-500">→</span> ');
-                        return `<label class="flex items-center justify-between gap-2 px-2 py-1 rounded text-xs cursor-pointer hover:bg-slate-800 ${p.excluded ? 'opacity-45 bg-slate-950/40' : 'bg-slate-800/50'}">
-                            <span class="flex items-center gap-2 min-w-0">
+                        const chain = p.bricks.map(b => `<span class="font-mono font-bold" style="color:${BRICK_TYPES[b.type].color}">${brickCode(b)}</span> ${esc(b.name)} <span class="text-slate-500 text-[10px]">(V${b.v})</span>`).join(' <span class="text-slate-500">→</span> ');
+                        return `<label class="flex items-center justify-between gap-3 px-2 py-1 rounded text-xs cursor-pointer whitespace-nowrap hover:bg-slate-800 ${p.excluded ? 'opacity-45 bg-slate-950/40' : 'bg-slate-800/50'}">
+                            <span class="flex items-center gap-2">
                                 <input type="checkbox" ${p.excluded ? '' : 'checked'} onchange="toggleOSModalPath('${p.key}',this.checked)">
-                                <span class="${p.excluded ? 'line-through text-slate-400' : 'text-white'}">${chain}</span>
+                                <span class="${p.excluded ? 'text-slate-400' : 'text-white'}">${chain}</span>
                             </span>
                             <span class="badge shrink-0" style="background:${vc}25;color:${vc}">min = V${p.v}</span>
                         </label>`;
                     }).join('')}
+                    </div>
                 </div>` : '<div class="text-slate-500 text-xs py-2 text-center">Sélectionnez au moins une brique ci-dessus pour générer les chemins d\'attaque.</div>'}
             </div>`;
 
@@ -3103,6 +3108,18 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 const desc = sanitizeStr((document.getElementById('eDesc')?.value || '').trim(), 1000);
                 if (hasInjection(desc)) return alert('Caractères non autorisés');
                 const calc = calcSOPaths(osModalDraft);
+                const ssObj = D.ss.find(s => s.id === ss);
+                const ssPPs = (ssObj?.ppIds || []).filter(pid => D.pp.some(p => p.id === pid));
+                const cleanEntryPP = {};
+                if (ssPPs.length && calc.eIds.length) {
+                    for (const eId of calc.eIds) {
+                        const ep = getEntryPPs(osModalDraft, eId, ssObj);
+                        if (!ep.direct && ep.ppIds.length === 0) {
+                            return alert('Sélectionnez au moins un vecteur d\'accès (Direct ou Partie Prenante) pour chaque brique d\'Entrée.');
+                        }
+                        cleanEntryPP[String(eId)] = [...(ep.direct ? ['direct'] : []), ...ep.ppIds];
+                    }
+                }
                 if (!calc.allPaths.length && !confirm('Aucune brique sélectionnée pour ce scénario opérationnel. Enregistrer quand même ?')) return;
                 if (calc.allPaths.length && !calc.retainedPaths.length && !confirm('Tous les chemins sont exclus (0 chemin retenu). Enregistrer quand même ?')) return;
                 const payload = {
@@ -3111,7 +3128,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     entryIds: [...calc.eIds],
                     exploitIds: [...calc.xIds],
                     impactIds: [...calc.iIds],
-                    entryPP: JSON.parse(JSON.stringify(osModalDraft.entryPP || {})),
+                    entryPP: cleanEntryPP,
                     excludedPaths: [...(osModalDraft.excludedPaths || [])],
                     vOverride: osModalDraft.vOverride ? String(sanitizeNum(osModalDraft.vOverride, 1, 4)) : '',
                     v: String(calc.effectiveV)
