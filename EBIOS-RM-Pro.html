@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self';">
-    <title>EBIOS RM Pro v7.0</title>
+    <title>EBIOS RM Pro v7.1</title>
     <script src="libs/tailwindcss.js"></script>
     <script>window.tailwind || document.write('<script src="https://cdn.tailwindcss.com"><\/script>')</script>
     <script src="libs/docx.umd.min.js"></script>
@@ -296,7 +296,7 @@
                 🛡️</div>
             <div class="stxt">
                 <h1 class="text-sm font-bold text-white">EBIOS RM Pro</h1>
-                <p class="text-slate-500 text-xs">v7.0 • ANSSI • IT/OT</p>
+                <p class="text-slate-500 text-xs">v7.1 • ANSSI • IT/OT</p>
             </div>
         </div>
         <nav class="flex-1 p-2 overflow-y-auto">
@@ -385,7 +385,7 @@
                 <div
                     class="w-20 h-20 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-3">
                     🛡️</div>
-                <h2 class="text-xl font-bold text-white">EBIOS RM Pro v7.0</h2>
+                <h2 class="text-xl font-bold text-white">EBIOS RM Pro v7.1</h2>
                 <p class="text-slate-400 text-sm mt-1">Analyse de Risques • ANSSI • IT / OT / Air-Gap</p>
             </div>
             <div id="savedBox" class="hidden mb-4 p-3 bg-blue-500/20 border border-blue-500/50 rounded-lg">
@@ -756,6 +756,85 @@
             return minGap;
         }
 
+        // Ajuste les marges des sous-graphes et nœuds après rendu Mermaid pour éviter que le texte
+        // Ajuste les styles (sous-graphes ELK) et les marges des sous-graphes/nœuds après rendu Mermaid
+        // pour éviter que le texte ne colle aux bords.
+        function polishMermaidSvg(svgEl) {
+            if (!svgEl) return;
+            // Sous-graphes ELK (<g class="subgraph">) : couleurs par type de brique + centrage vertical + marge titre
+            svgEl.querySelectorAll('g.subgraph').forEach(sg => {
+                const rect = sg.querySelector('rect.subgraph');
+                const inner = sg.querySelector('g[id*="SG_"]');
+                if (!rect || !inner) return;
+                const id = inner.id || '';
+                const bt = id.includes('SG_E_') ? BRICK_TYPES.entree
+                    : id.includes('SG_X_') ? BRICK_TYPES.exploitation
+                    : id.includes('SG_I_') ? BRICK_TYPES.impact : null;
+                if (bt) {
+                    rect.setAttribute('style', `fill:${bt.sgFill};stroke:${bt.stroke};stroke-width:2px;`);
+                    inner.querySelectorAll('.nodeLabel, span, div').forEach(el => { el.style.color = bt.text; });
+                    inner.querySelectorAll('text, tspan').forEach(el => el.setAttribute('fill', bt.text));
+                }
+                const lblGroup = sg.querySelector(':scope > g.label');
+                if (lblGroup) {
+                    const m = (lblGroup.getAttribute('transform') || '').match(/translate\(\s*([^,\s]+)[,\s]+([^)]+)\)/);
+                    if (m) lblGroup.setAttribute('transform', `translate(${m[1]}, ${parseFloat(m[2]) + 6})`);
+                }
+                const rx = parseFloat(rect.getAttribute('x')) || 0;
+                const rw = parseFloat(rect.getAttribute('width')) || 0;
+                const fo = inner.querySelector('foreignObject');
+                let lw = 0;
+                if (fo) {
+                    const sp = fo.querySelector('span, div, p');
+                    lw = Math.max(parseFloat(fo.getAttribute('width')) || 0, sp ? sp.scrollWidth : 0);
+                } else {
+                    const txt = inner.querySelector('text');
+                    try { lw = txt ? txt.getBBox().width : inner.getBBox().width; } catch (e) { lw = 0; }
+                }
+                const needW = lw + 36;
+                if (needW > rw) {
+                    const diff = needW - rw;
+                    rect.setAttribute('x', rx - diff / 2);
+                    rect.setAttribute('width', needW);
+                }
+            });
+            svgEl.querySelectorAll('.node').forEach(n => {
+                const rect = n.querySelector('rect');
+                const lbl = n.querySelector('.label');
+                if (!rect || !lbl) return;
+                const rx = parseFloat(rect.getAttribute('x')) || 0;
+                const rw = parseFloat(rect.getAttribute('width')) || 0;
+                const fo = lbl.querySelector('foreignObject');
+                let lw = 0;
+                if (fo) {
+                    const inner = fo.querySelector('.nodeLabel, span, div');
+                    const foW = parseFloat(fo.getAttribute('width')) || 0;
+                    lw = Math.max(foW, inner ? inner.scrollWidth : 0);
+                } else {
+                    try { lw = lbl.getBBox().width; } catch (e) { lw = 0; }
+                }
+                const needW = lw + 24;
+                if (needW > rw) {
+                    const diff = needW - rw;
+                    rect.setAttribute('x', rx - diff / 2);
+                    rect.setAttribute('width', needW);
+                }
+            });
+            try {
+                const bb = svgEl.getBBox();
+                if (bb && bb.width > 0 && bb.height > 0) {
+                    const pad = 14;
+                    const vx = Math.floor(bb.x - pad);
+                    const vy = Math.floor(bb.y - pad);
+                    const vw = Math.ceil(bb.width + pad * 2);
+                    const vh = Math.ceil(bb.height + pad * 2);
+                    svgEl.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+                    svgEl.setAttribute('width', vw);
+                    svgEl.setAttribute('height', vh);
+                }
+            } catch (e) { }
+        }
+
         // Rend un graphe Mermaid en PNG ({data: base64, w, h}) avec marge de texte
         // garantie : ré-essaie avec un padding plus grand si le rendu colle au bord.
         async function mermaidToPngSafe(mdText) {
@@ -763,14 +842,28 @@
             // (palier 40 : sous Windows, mesuré ~18px d'écart de métrique police,
             // donne une marge finale ~11px/côté, calée sur le rendu Linux)
             const MIN_GAP = 16;             // px à l'échelle 2x du canvas (≈ 8px/côté en taille réelle)
+            const hasSubgraphs = mdText.includes('subgraph ');
             for (let k = 0; k < PADDINGS.length; k++) {
                 let svg;
                 const oldConfig = mermaid.mermaidAPI.getConfig();
-                mermaid.initialize({ ...oldConfig, startOnLoad: false, theme: 'default', flowchart: { htmlLabels: false, padding: PADDINGS[k], nodeSpacing: 60, rankSpacing: 60, useMaxWidth: false } });
+                mermaid.initialize({ ...oldConfig, startOnLoad: false, theme: 'default', flowchart: { defaultRenderer: 'elk', htmlLabels: false, padding: PADDINGS[k], nodeSpacing: hasSubgraphs ? 85 : 65, rankSpacing: hasSubgraphs ? 85 : 65, useMaxWidth: false } });
                 try {
                     svg = (await mermaid.render('merexport_' + Date.now() + '_' + Math.floor(Math.random() * 1000), mdText)).svg;
                 } finally {
                     mermaid.initialize(oldConfig);
+                }
+                // Polissage des styles/marges sur le SVG mesuré hors-écran (sous-graphes ELK)
+                {
+                    const tmp = document.createElement('div');
+                    tmp.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none';
+                    tmp.innerHTML = svg;
+                    document.body.appendChild(tmp);
+                    const tmpSvg = tmp.querySelector('svg');
+                    if (tmpSvg) {
+                        polishMermaidSvg(tmpSvg);
+                        svg = tmpSvg.outerHTML;
+                    }
+                    tmp.remove();
                 }
                 const canvas = await new Promise((resolve) => {
                     const img = new Image();
@@ -1555,15 +1648,11 @@ ${BRICK_ORDER.map(typeKey => {
         function w4b() {
             return `
 <section class="card">
-<div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
-    <div>
-        <h3 class="text-white font-bold">🗺️ Scénarios Opérationnels — Graphes d'Attaque (${D.os.length})</h3>
-        <p class="text-slate-400 text-xs mt-0.5">Chaque SO assemble des briques de l'Atelier 4a, génère toutes les combinaisons possibles (min sur un chemin, max entre chemins retenus) et permet d'exclure les chemins improbables.</p>
-    </div>
-    <div class="flex items-center gap-2 flex-wrap">
-        ${D.ss.length > 0 ? `<button onclick="openOSModal()" class="btn btn-orange text-sm">+ Créer Scénario Opérationnel</button>` : ''}
-    </div>
+<div class="flex items-center justify-between mb-3 gap-2">
+    <h3 class="text-white font-bold">🗺️ Scénarios Opérationnels — Graphes d'Attaque (${D.os.length})</h3>
+    ${D.ss.length > 0 ? `<button onclick="openOSModal()" class="btn btn-orange text-sm shrink-0">+ Créer Scénario Opérationnel</button>` : ''}
 </div>
+<p class="text-slate-400 text-xs mb-3">Chaque SO assemble des briques de l'Atelier 4a, génère toutes les combinaisons possibles et permet d'exclure les chemins improbables.</p>
 ${D.ss.length === 0 ? '<div class="bg-yellow-500/20 border border-yellow-500 rounded-lg p-3 mb-3 text-yellow-300 text-sm">⚠️ Créez d\'abord des scénarios stratégiques (Atelier 3)</div>' : ''}
 ${D.ss.length > 0 && D.bricks.length === 0 ? '<div class="bg-blue-500/15 border border-blue-500/40 rounded-lg p-3 mb-3 text-blue-200 text-xs flex items-center justify-between gap-2 flex-wrap"><span>ℹ️ Commencez par créer vos briques (Entrée, Exploitation, Exfiltration / Impact) dans l\'Atelier 4a, puis assemblez-les ici.</span><button onclick="goW(\'4a\')" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs">Ouvrir 4a →</button></div>' : ''}
 
@@ -1608,7 +1697,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             </div>
             <div class="flex items-center gap-2">
                 <button onclick="genGraph(${o.id},'synth')" class="text-xs text-purple-300 hover:text-purple-200 font-bold bg-slate-800 border border-purple-500/40 px-2.5 py-1 rounded transition-colors">🗺️ Graphe</button>
-                <button onclick="genGraph(${o.id},'detail')" class="text-xs text-cyan-300 hover:text-cyan-200 font-bold bg-slate-800 border border-cyan-500/40 px-2.5 py-1 rounded transition-colors">🔬 Détaillé</button>
                 <button onclick="openOSModal(${o.id})" class="text-blue-400 hover:text-blue-300 text-xs" title="Modifier / Exclusions">✏️</button>
                 <button onclick="delOS(${o.id})" class="text-red-400 hover:text-red-300 text-xs" title="Supprimer">🗑️</button>
             </div>
@@ -1621,7 +1709,7 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             <div class="bg-slate-900/60 border border-slate-700/60 rounded p-2"><div class="text-[10px] uppercase font-bold text-white mb-1.5">💥 Exfiltration / Impact (${calc.iIds.length})</div>${renderBrickChips(calc.iIds, 'impact')}</div>
         </div>
         ${calc.allPaths.length ? `<details class="bg-slate-900/40 border border-slate-700/50 rounded p-2 mt-2" ${detailsOpen} ontoggle="if(this.open)openSODetails.add(${o.id});else openSODetails.delete(${o.id})">
-            <summary class="text-xs text-slate-300 cursor-pointer select-none font-medium">🔀 Combinaisons générées (${calc.retainedPaths.length}/${calc.allPaths.length} retenues — cocher/décocher pour exclure en 1 clic)</summary>
+            <summary class="text-xs text-slate-300 cursor-pointer select-none font-medium">🔀 Combinaisons générées (${calc.retainedPaths.length}/${calc.allPaths.length} retenue${calc.retainedPaths.length > 1 ? 's' : ''})</summary>
             <div class="mt-2 max-h-56 overflow-auto">
                 <div class="space-y-1 min-w-full w-max pb-1.5">
                 ${calc.allPaths.map(p => {
@@ -1806,18 +1894,20 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 const acts = b.actions || [];
                 if (detailed && acts.length > 0) {
                     const sgTitle = mSubgraphTitle(`${code}: ${trunc(b.name, 42)}`, forWord);
+                    const minW = Math.min(340, Math.max(180, Math.ceil(sgTitle.length * 7.6) + 16));
                     md += `  subgraph SG_${nodeId}["${sgTitle}"]\n`;
                     md += `    direction TB\n`;
                     acts.forEach((a, k) => {
                         const aId = `${nodeId}_A${k}`;
-                        const aLbl = `${mClean(a.technique, forWord, 36)}${a.bs ? `${NL}[ ${mClean(a.bs, forWord, 32)} ]` : ''}`;
+                        const innerLbl = `${mClean(a.technique, forWord, 36)}${a.bs ? `${NL}[ ${mClean(a.bs, forWord, 32)} ]` : ''}`;
+                        const aLbl = forWord ? innerLbl : `<div style='min-width:${minW}px;color:#0f172a'>${innerLbl}</div>`;
                         md += `    ${aId}["${aLbl}"]\n`;
                         md += `    style ${aId} fill:#f8fafc,stroke:${a.color || bt.stroke},stroke-width:2px,color:#0f172a\n`;
                         if (k > 0) md += `    ${nodeId}_A${k - 1} --> ${aId}\n`;
                     });
                     md += `  end\n`;
                     md += `  style SG_${nodeId} fill:${bt.sgFill},stroke:${bt.stroke},stroke-width:2px,color:${bt.text}\n`;
-                    return { inPort: `${nodeId}_A0`, outPort: `${nodeId}_A${acts.length - 1}` };
+                    return { inPort: `SG_${nodeId}`, outPort: `SG_${nodeId}` };
                 }
                 const label = `${B(code)}${NL}${mClean(b.name, forWord, 34)}`;
                 md += `  ${nodeId}["${label}"]\n`;
@@ -1948,13 +2038,20 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             const calc = calcSOPaths(o);
             document.getElementById('graphModalTitle').textContent = `🗺️ Scénario Opérationnel SO${oi} (V${calc.effectiveV}) — ${isDetail ? 'Vue détaillée' : 'Vue synthétique'}`;
             const box = document.getElementById('graphBox');
-            box.innerHTML = `<div class="inline-block text-left"><pre class="mermaid">${md}</pre></div>`;
+            box.innerHTML = `<div class="inline-block text-left"><pre class="mermaid"></pre></div>`;
+            box.querySelector('.mermaid').textContent = md;
             document.getElementById('graphModal').classList.add('active');
 
             try {
                 if (window.mermaid) {
-                    mermaid.initialize({ startOnLoad: false, theme: 'dark', flowchart: { useMaxWidth: false, htmlLabels: true } });
+                    mermaid.initialize({
+                        startOnLoad: false,
+                        theme: 'dark',
+                        themeVariables: { fontFamily: "'Segoe UI', system-ui, sans-serif" },
+                        flowchart: { defaultRenderer: 'elk', useMaxWidth: false, htmlLabels: true, padding: 20, nodeSpacing: isDetail ? 70 : 60, rankSpacing: isDetail ? 85 : 65 }
+                    });
                     await mermaid.run({ nodes: box.querySelectorAll('.mermaid') });
+                    polishMermaidSvg(box.querySelector('svg'));
                 }
             } catch (e) {
                 console.error(e);
@@ -2038,13 +2135,20 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             if (modeBar) modeBar.classList.add('hidden');
             document.getElementById('graphModalTitle').textContent = `🗺️ Scénario Stratégique SS${si}${s.desc ? ' — ' + trunc(s.desc, 60) : ''}`;
             const box = document.getElementById('graphBox');
-            box.innerHTML = `<div class="inline-block text-left"><pre class="mermaid">${md}</pre></div>`;
+            box.innerHTML = `<div class="inline-block text-left"><pre class="mermaid"></pre></div>`;
+            box.querySelector('.mermaid').textContent = md;
             document.getElementById('graphModal').classList.add('active');
 
             try {
                 if (window.mermaid) {
-                    mermaid.initialize({ startOnLoad: false, theme: 'dark', flowchart: { useMaxWidth: false, htmlLabels: true } });
+                    mermaid.initialize({
+                        startOnLoad: false,
+                        theme: 'dark',
+                        themeVariables: { fontFamily: "'Segoe UI', system-ui, sans-serif" },
+                        flowchart: { defaultRenderer: 'elk', useMaxWidth: false, htmlLabels: true, padding: 20, nodeSpacing: 65, rankSpacing: 65 }
+                    });
                     await mermaid.run({ nodes: box.querySelectorAll('.mermaid') });
+                    polishMermaidSvg(box.querySelector('svg'));
                 }
             } catch (e) {
                 console.error(e);
