@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self';">
-    <title>EBIOS RM Pro v6.5</title>
+    <title>EBIOS RM Pro v7.0</title>
     <script src="libs/tailwindcss.js"></script>
     <script>window.tailwind || document.write('<script src="https://cdn.tailwindcss.com"><\/script>')</script>
     <script src="libs/docx.umd.min.js"></script>
@@ -296,7 +296,7 @@
                 🛡️</div>
             <div class="stxt">
                 <h1 class="text-sm font-bold text-white">EBIOS RM Pro</h1>
-                <p class="text-slate-500 text-xs">v6.5 • ANSSI</p>
+                <p class="text-slate-500 text-xs">v7.0 • ANSSI • IT/OT</p>
             </div>
         </div>
         <nav class="flex-1 p-2 overflow-y-auto">
@@ -316,11 +316,16 @@
                 data-w="3"><span
                     class="w-7 h-7 rounded bg-purple-600 flex items-center justify-center font-bold text-xs text-white shrink-0">3</span><span
                     class="stxt text-sm">Stratégiques</span></button>
-            <button onclick="goW(4)"
+            <button onclick="goW('4a')"
                 class="wnav w-full flex items-center gap-2 px-2 py-2 rounded-lg text-left mb-0.5 text-slate-400 hover:bg-slate-800"
-                data-w="4"><span
-                    class="w-7 h-7 rounded bg-orange-600 flex items-center justify-center font-bold text-xs text-white shrink-0">4</span><span
-                    class="stxt text-sm">Opérationnels</span></button>
+                data-w="4a"><span
+                    class="w-7 h-7 rounded bg-amber-600 flex items-center justify-center font-bold text-[11px] text-white shrink-0">4a</span><span
+                    class="stxt text-sm">Briques Opé.</span></button>
+            <button onclick="goW('4b')"
+                class="wnav w-full flex items-center gap-2 px-2 py-2 rounded-lg text-left mb-0.5 text-slate-400 hover:bg-slate-800"
+                data-w="4b"><span
+                    class="w-7 h-7 rounded bg-orange-600 flex items-center justify-center font-bold text-[11px] text-white shrink-0">4b</span><span
+                    class="stxt text-sm">Scénarios Opé.</span></button>
             <button onclick="goW(5)"
                 class="wnav w-full flex items-center gap-2 px-2 py-2 rounded-lg text-left mb-0.5 text-slate-400 hover:bg-slate-800"
                 data-w="5"><span
@@ -336,7 +341,7 @@
             <button onclick="showMitre()"
                 class="w-full flex items-center gap-2 px-2 py-2 rounded-lg text-left mb-0.5 text-slate-400 hover:bg-slate-800"><span
                     class="w-7 h-7 rounded bg-rose-700 flex items-center justify-center text-xs shrink-0">⚔️</span><span
-                    class="stxt text-sm">MITRE ATT&CK</span></button>
+                    class="stxt text-sm">Référentiel IT/OT</span></button>
             <button onclick="showBDC()"
                 class="w-full flex items-center gap-2 px-2 py-2 rounded-lg text-left mb-0.5 text-slate-400 hover:bg-slate-800"><span
                     class="w-7 h-7 rounded bg-indigo-600 flex items-center justify-center text-xs shrink-0">📚</span><span
@@ -380,8 +385,8 @@
                 <div
                     class="w-20 h-20 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-3">
                     🛡️</div>
-                <h2 class="text-xl font-bold text-white">EBIOS RM Pro v6.5</h2>
-                <p class="text-slate-400 text-sm mt-1">Analyse de Risques • ANSSI • MITRE ATT&CK</p>
+                <h2 class="text-xl font-bold text-white">EBIOS RM Pro v7.0</h2>
+                <p class="text-slate-400 text-sm mt-1">Analyse de Risques • ANSSI • IT / OT / Air-Gap</p>
             </div>
             <div id="savedBox" class="hidden mb-4 p-3 bg-blue-500/20 border border-blue-500/50 rounded-lg">
                 <p class="text-blue-300 text-sm font-medium">📁 Analyse détectée</p>
@@ -399,7 +404,7 @@
     </div>
 
     <div id="editModal" class="modal">
-        <div class="bg-slate-800 rounded-xl p-5 max-w-lg w-full border border-slate-600 max-h-[85vh] overflow-y-auto">
+        <div id="editModalBox" class="bg-slate-800 rounded-xl p-5 max-w-lg w-full border border-slate-600 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-lg font-bold text-white" id="editTitle">Modifier</h3><button onclick="closeEdit()"
                     class="text-slate-400 hover:text-white text-xl">&times;</button>
@@ -413,15 +418,32 @@
     </div>
 
     <div id="mitreModal" class="modal">
-        <div class="bg-slate-800 rounded-xl p-5 max-w-5xl w-full border border-slate-600 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center mb-3">
-                <h3 class="text-lg font-bold text-white">⚔️ MITRE ATT&CK</h3><button onclick="closeMitre()"
-                    class="text-slate-400 hover:text-white text-xl">&times;</button>
+        <div class="bg-slate-800 rounded-xl p-5 max-w-6xl w-11/12 border border-slate-600 max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center mb-3 gap-2 flex-wrap">
+                <h3 class="text-lg font-bold text-white" id="mitreModalTitle">⚔️ Référentiel d'Actions (IT / OT-ICS / Air-Gap)</h3>
+                <button onclick="closeMitre()" class="text-slate-400 hover:text-white text-xl">&times;</button>
             </div>
-            <input type="text" id="mitreQ"
-                class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mb-3"
-                placeholder="Rechercher..." oninput="filterMitre()">
-            <div id="mitreGrid" class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div id="customActionBar" class="hidden mb-3 p-2.5 bg-slate-900/80 border border-cyan-500/40 rounded-lg">
+                <div class="text-cyan-300 text-xs font-bold mb-1.5">✨ Ajouter une action libre personnalisée (physique, air-gap, métier…)</div>
+                <div class="flex gap-2">
+                    <input type="text" id="customActTech" class="flex-1 bg-slate-800 border border-slate-600 rounded px-2.5 py-1.5 text-white text-xs" placeholder="Ex : Branchement clé USB sur poste ingénieur air-gappé..." onkeypress="if(event.key==='Enter')addCustomBrickAction()">
+                    <button onclick="addCustomBrickAction()" class="btn btn-green text-xs py-1.5 shrink-0">+ Ajouter</button>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 mb-3 flex-wrap">
+                <div class="flex gap-1" id="mitreTabs">
+                    <button onclick="setMitreTab('ics')" data-mtab="ics" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white">🏭 OT / ICS</button>
+                    <button onclick="setMitreTab('airgap')" data-mtab="airgap" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-300">🔌 Air-Gap & Physique</button>
+                    <button onclick="setMitreTab('it')" data-mtab="it" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-slate-300">💻 IT (Enterprise)</button>
+                </div>
+                <input type="text" id="mitreQ"
+                    class="flex-1 min-w-[200px] bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-white text-xs"
+                    placeholder="Rechercher une tactique ou technique..." oninput="filterMitre()">
+                <label id="mitreFilterRecWrap" class="hidden flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none">
+                    <input type="checkbox" id="mitreFilterRec" onchange="renderMitre()"> Pertinentes pour cette brique
+                </label>
+            </div>
+            <div id="mitreGrid" class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             </div>
         </div>
     </div>
@@ -449,6 +471,10 @@
                 <div><label class="text-slate-400 text-xs">Organisation</label><input type="text" id="setOrg"
                         class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1"
                         onchange="D.meta.organization=this.value;save();render()"></div>
+                <label class="flex items-start gap-2 text-xs text-slate-300 bg-slate-900/60 border border-slate-700 rounded-lg p-2.5 cursor-pointer">
+                    <input type="checkbox" id="setWordDetailed" class="mt-0.5" onchange="D.meta.wordDetailedGraphs=this.checked;save()">
+                    <span>Exporter les <b>graphes détaillés</b> (actions internes aux briques) des SO dans le rapport Word <span class="text-slate-500 block mt-0.5">Sinon : graphes synthétiques par briques + tableau détaillé (recommandé)</span></span>
+                </label>
                 <button onclick="if(confirm('Tout effacer?')){localStorage.removeItem('ebios5');localStorage.removeItem('ebios5id');location.reload()}"
                     class="w-full mt-3 py-2 bg-red-600/20 text-red-400 rounded-lg text-sm">🗑️ Réinitialiser</button>
             </div>
@@ -456,33 +482,77 @@
     </div>
 
     <div id="graphModal" class="modal">
-        <div class="bg-slate-800 rounded-xl p-5 w-11/12 max-w-5xl border border-slate-600 flex flex-col" style="max-height:90vh">
-            <div class="flex justify-between items-center mb-4 shrink-0">
-                <h3 class="text-lg font-bold text-white" id="graphModalTitle">🗺️ Chemin d'Attaque (Graphe)</h3><button onclick="document.getElementById('graphModal').classList.remove('active')"
-                    class="text-slate-400 hover:text-white text-xl">&times;</button>
+        <div class="bg-slate-800 rounded-xl p-5 w-11/12 max-w-6xl border border-slate-600 flex flex-col" style="max-height:90vh">
+            <div class="flex justify-between items-center mb-4 shrink-0 gap-3 flex-wrap">
+                <h3 class="text-lg font-bold text-white" id="graphModalTitle">🗺️ Chemin d'Attaque (Graphe)</h3>
+                <div class="flex items-center gap-2 ml-auto">
+                    <div id="graphModeBar" class="hidden flex gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
+                        <button id="btnGraphSynth" onclick="switchGraphMode('synth')" class="px-2.5 py-1 rounded text-xs font-bold bg-purple-600 text-white">🧩 Synthétique</button>
+                        <button id="btnGraphDetail" onclick="switchGraphMode('detail')" class="px-2.5 py-1 rounded text-xs font-bold text-slate-400 hover:text-white">🔬 Détaillé (Actions)</button>
+                    </div>
+                    <button onclick="document.getElementById('graphModal').classList.remove('active')"
+                        class="text-slate-400 hover:text-white text-xl px-1">&times;</button>
+                </div>
             </div>
-            <div id="graphBox" class="overflow-auto bg-slate-900 rounded-lg p-10 text-center"></div>
+            <div id="graphBox" class="overflow-auto bg-slate-900 rounded-lg p-8 text-center flex-1"></div>
         </div>
     </div>
 
     <script>
         // ============ DATA ============
-        const MITRE = {
-            tactics: [
-                { id: 'TA0043', n: 'Reconnaissance', c: '#64748b', t: ['Scan actif', 'Collecte infos', 'OSINT', 'Phishing recon'] },
-                { id: 'TA0001', n: 'Initial Access', c: '#ef4444', t: ['Drive-by', 'Exploit public app', 'Phishing', 'Supply chain', 'Valid accounts', 'Hardware', 'Trusted relationship'] },
-                { id: 'TA0002', n: 'Execution', c: '#f97316', t: ['Command line', 'PowerShell', 'Scripting', 'WMI', 'Scheduled task', 'User execution'] },
-                { id: 'TA0003', n: 'Persistence', c: '#eab308', t: ['Boot autostart', 'Create account', 'Scheduled task', 'Registry', 'Services', 'Startup folder'] },
-                { id: 'TA0004', n: 'Privilege Escalation', c: '#22c55e', t: ['Exploit vuln', 'Access token', 'Sudo exploit', 'DLL hijack', 'Setuid/Setgid'] },
-                { id: 'TA0005', n: 'Defense Evasion', c: '#06b6d4', t: ['Obfuscation', 'Disable AV', 'Clear logs', 'Masquerading', 'Rootkit', 'Process injection'] },
-                { id: 'TA0006', n: 'Credential Access', c: '#ec4899', t: ['Brute force', 'Credential dump', 'Keylogger', 'MitM', 'Password spray', 'Kerberoasting'] },
-                { id: 'TA0007', n: 'Discovery', c: '#14b8a6', t: ['Account discovery', 'Network scan', 'System info', 'File discovery', 'Process discovery'] },
-                { id: 'TA0008', n: 'Lateral Movement', c: '#f59e0b', t: ['Remote services', 'SMB/Admin shares', 'Pass the hash', 'RDP', 'SSH hijack'] },
-                { id: 'TA0009', n: 'Collection', c: '#a855f7', t: ['Data staged', 'Screen capture', 'Keylogging', 'Email collection', 'Clipboard'] },
-                { id: 'TA0011', n: 'Command & Control', c: '#6366f1', t: ['Web protocols', 'DNS tunnel', 'Proxy', 'Encrypted channel', 'Remote access tools'] },
-                { id: 'TA0010', n: 'Exfiltration', c: '#dc2626', t: ['Exfil over C2', 'Exfil over web', 'Exfil to cloud', 'Scheduled transfer', 'Physical medium'] },
-                { id: 'TA0040', n: 'Impact', c: '#991b1b', t: ['Data destruction', 'Ransomware', 'Defacement', 'DoS', 'Resource hijack', 'Wiper'] }
-            ]
+        const BRICK_TYPES = {
+            entree: { key: 'entree', prefix: 'E', label: 'Entrée', short: 'Entrée', icon: '🚪', color: '#ef4444', hex: 'DC2626', fill: '#fee2e2', sgFill: '#fef2f2', stroke: '#ef4444', text: '#7f1d1d', desc: 'Accès initial, pénétration du périmètre ou franchissement air-gap' },
+            exploitation: { key: 'exploitation', prefix: 'X', label: 'Exploitation', short: 'Exploitation', icon: '⚙️', color: '#f97316', hex: 'EA580C', fill: '#ffedd5', sgFill: '#fff7ed', stroke: '#f97316', text: '#7c2d12', desc: 'Accès établi : découverte, latéralisation, prise de contrôle, sabotage, collecte' },
+            impact: { key: 'impact', prefix: 'I', label: 'Exfiltration / Impact', short: 'Exfil. / Impact', icon: '💥', color: '#a855f7', hex: '7C3AED', fill: '#f3e8ff', sgFill: '#faf5ff', stroke: '#a855f7', text: '#581c87', desc: 'Exfiltration de données, dégâts physiques, perte de sûreté/procédé, ransomware' }
+        };
+        const BRICK_ORDER = ['entree', 'exploitation', 'impact'];
+
+        const ACTION_CATALOG = {
+            ics: {
+                label: 'OT / ICS (MITRE ATT&CK for ICS)',
+                tactics: [
+                    { id: 'TA0108', n: 'Initial Access (ICS)', c: '#ef4444', stages: ['entree'], t: ['Replication Through Removable Media (USB)', 'Transient Cyber Asset (PC maintenance)', 'Supply Chain Compromise', 'Internet-Accessible Device', 'External Remote Services (VPN / Télémaintenance)', 'Rogue Master', 'Wireless Compromise', 'Drive-by / Spearphishing IT→OT', 'Exploit Public-Facing Application'] },
+                    { id: 'TA0104', n: 'Execution (ICS)', c: '#f97316', stages: ['entree', 'exploitation'], t: ['Modify Controller Tasking', 'Change Operating Mode (RUN/STOP/PROG)', 'Execution through API', 'Command-Line Interface', 'Scripting', 'User Execution', 'Hooking'] },
+                    { id: 'TA0110', n: 'Persistence (ICS)', c: '#eab308', stages: ['exploitation'], t: ['Modify Program (PLC / Automate)', 'Project File Infection', 'System Firmware', 'Module Firmware', 'Hardcoded Credentials', 'Valid Accounts'] },
+                    { id: 'TA0111', n: 'Privilege Escalation (ICS)', c: '#22c55e', stages: ['exploitation'], t: ['Exploitation for Privilege Escalation', 'Hooking'] },
+                    { id: 'TA0103', n: 'Evasion (ICS)', c: '#06b6d4', stages: ['exploitation'], t: ['Spoof Reporting Message (leurre IHM)', 'Indicator Removal on Host', 'Masquerading', 'Rootkit', 'Exploitation for Evasion'] },
+                    { id: 'TA0102', n: 'Discovery (ICS)', c: '#14b8a6', stages: ['entree', 'exploitation'], t: ['Network Sniffing (Modbus/OPC/S7/Profinet)', 'Remote System Discovery', 'Network Connection Enumeration', 'Remote System Information Discovery', 'Wireless Sniffing'] },
+                    { id: 'TA0109', n: 'Lateral Movement (ICS)', c: '#f59e0b', stages: ['exploitation'], t: ['Program Download (vers PLC)', 'Default Credentials', 'Hardcoded Credentials', 'Exploitation of Remote Services', 'Remote Services (RDP/SSH/VNC)', 'Lateral Tool Transfer', 'Valid Accounts'] },
+                    { id: 'TA0100', n: 'Collection (ICS)', c: '#a855f7', stages: ['exploitation'], t: ['Monitor Process State', 'Point & Tag Identification', 'I/O Image', 'Detect Operating Mode', 'Automated Collection', 'Data from Information Repositories', 'Screen Capture (IHM / SCADA)'] },
+                    { id: 'TA0101', n: 'Command & Control (ICS)', c: '#6366f1', stages: ['exploitation', 'impact'], t: ['Commonly Used Port', 'Connection Proxy (rebond DMZ)', 'Standard Application Layer Protocol'] },
+                    { id: 'TA0107', n: 'Inhibit Response Function (ICS)', c: '#e11d48', stages: ['exploitation', 'impact'], t: ['Suppress Safety Instrumented System (SIS)', 'Alarm Suppression', 'Modify Alarm Settings', 'Block Command Message', 'Block Reporting Message', 'Block Serial COM', 'Activate Firmware Update Mode', 'Data Destruction', 'Device Restart / Shutdown'] },
+                    { id: 'TA0106', n: 'Impair Process Control (ICS)', c: '#dc2626', stages: ['exploitation', 'impact'], t: ['Modify Parameter (consignes / seuils)', 'Unauthorized Command Message', 'Brute Force I/O', 'Module Firmware', 'Spoof Reporting Message'] },
+                    { id: 'TA0105', n: 'Impact (ICS)', c: '#991b1b', stages: ['impact'], t: ['Damage to Property (dégâts physiques / matériels)', 'Loss of Safety (risque personnes / HSE)', 'Manipulation of Control (sabotage procédé)', 'Manipulation of View (falsification supervision)', 'Loss of Control (perte de commande)', 'Loss of View (perte de visibilité)', 'Denial of Control', 'Denial of View', 'Loss of Availability (arrêt production)', 'Loss of Productivity and Revenue', 'Theft of Operational Information (recettes / plans)'] }
+                ]
+            },
+            airgap: {
+                label: 'Air-Gap & Physique',
+                tactics: [
+                    { id: 'AG-ENT', n: 'Franchissement Air-Gap & Accès Physique', c: '#ef4444', stages: ['entree'], t: ['Clé USB / support amovible (maintenance, transfert)', 'PC portable prestataire / ingénieur (pont air-gap)', 'Accès physique local (armoire automate, baie, port console)', 'Équipement ou firmware pré-compromis (supply chain / OEM)', 'Contournement diode / passerelle de transfert mal configurée', 'Rebond IT → DMZ → OT', 'Branchement matériel pirate (implant réseau, modem 4G/Wi-Fi)', 'Complice interne / ingénierie sociale sur site'] },
+                    { id: 'AG-EXP', n: 'Exploitation Locale / Hors-Ligne', c: '#f97316', stages: ['exploitation'], t: ['Malware autonome pré-programmé (sans C2)', 'Reprogrammation directe automate (série / console / JTAG)', 'Modification physique câblage / capteurs / actionneurs', 'Contournement verrouillage physique / clé de mode automate', 'Propagation ver autonome sur réseau OT isolé'] },
+                    { id: 'AG-EXF', n: 'Exfiltration Air-Gap & Sortie Physique', c: '#a855f7', stages: ['impact'], t: ['Exfiltration sur support amovible (clé USB, disque, PC maintenance)', 'Exfiltration physique (photo écran, impression, vol support)', 'Exfiltration par canal caché (RF, GSM/4G, optique, acoustique)', 'Exfiltration différée par rebond (serveur tampon / sas / DMZ)'] },
+                    { id: 'AG-IMP', n: 'Impacts Physiques & Sûreté', c: '#991b1b', stages: ['impact'], t: ['Dégradation / destruction équipement (surpression, surchauffe, emballement)', 'Mise en danger des personnes / accident HSE / rejet environnemental', 'Altération qualité produit / sabotage discret de recette', 'Arrêt prolongé de ligne ou d\'installation critique'] }
+                ]
+            },
+            it: {
+                label: 'IT (MITRE ATT&CK Enterprise)',
+                tactics: [
+                    { id: 'TA0043', n: 'Reconnaissance', c: '#64748b', stages: ['entree'], t: ['Scan actif', 'Collecte infos', 'OSINT', 'Phishing recon'] },
+                    { id: 'TA0042', n: 'Resource Development', c: '#475569', stages: ['entree'], t: ['Infrastructure acquisition', 'Compromise accounts', 'Develop capabilities', 'Stage capabilities'] },
+                    { id: 'TA0001', n: 'Initial Access', c: '#ef4444', stages: ['entree'], t: ['Drive-by', 'Exploit public app', 'Phishing', 'Supply chain', 'Valid accounts', 'Hardware', 'Trusted relationship'] },
+                    { id: 'TA0002', n: 'Execution', c: '#f97316', stages: ['entree', 'exploitation'], t: ['Command line', 'PowerShell', 'Scripting', 'WMI', 'Scheduled task', 'User execution'] },
+                    { id: 'TA0003', n: 'Persistence', c: '#eab308', stages: ['exploitation'], t: ['Boot autostart', 'Create account', 'Scheduled task', 'Registry', 'Services', 'Startup folder'] },
+                    { id: 'TA0004', n: 'Privilege Escalation', c: '#22c55e', stages: ['exploitation'], t: ['Exploit vuln', 'Access token', 'Sudo exploit', 'DLL hijack', 'Setuid/Setgid'] },
+                    { id: 'TA0005', n: 'Defense Evasion', c: '#06b6d4', stages: ['exploitation'], t: ['Obfuscation', 'Disable AV', 'Clear logs', 'Masquerading', 'Rootkit', 'Process injection'] },
+                    { id: 'TA0006', n: 'Credential Access', c: '#ec4899', stages: ['exploitation'], t: ['Brute force', 'Credential dump', 'Keylogger', 'MitM', 'Password spray', 'Kerberoasting'] },
+                    { id: 'TA0007', n: 'Discovery', c: '#14b8a6', stages: ['exploitation'], t: ['Account discovery', 'Network scan', 'System info', 'File discovery', 'Process discovery'] },
+                    { id: 'TA0008', n: 'Lateral Movement', c: '#f59e0b', stages: ['exploitation'], t: ['Remote services', 'SMB/Admin shares', 'Pass the hash', 'RDP', 'SSH hijack'] },
+                    { id: 'TA0009', n: 'Collection', c: '#a855f7', stages: ['exploitation', 'impact'], t: ['Data staged', 'Screen capture', 'Keylogging', 'Email collection', 'Clipboard'] },
+                    { id: 'TA0011', n: 'Command & Control', c: '#6366f1', stages: ['exploitation', 'impact'], t: ['Web protocols', 'DNS tunnel', 'Proxy', 'Encrypted channel', 'Remote access tools'] },
+                    { id: 'TA0010', n: 'Exfiltration', c: '#dc2626', stages: ['impact'], t: ['Exfil over C2', 'Exfil over web', 'Exfil to cloud', 'Scheduled transfer', 'Physical medium'] },
+                    { id: 'TA0040', n: 'Impact', c: '#991b1b', stages: ['impact'], t: ['Data destruction', 'Ransomware', 'Defacement', 'DoS', 'Resource hijack', 'Wiper'] }
+                ]
+            }
         };
 
         const BDC = {
@@ -550,17 +620,7 @@
             return { key: 'danger', n: 'Danger', c: '#dc2626', hex: 'DC2626' };
         }
 
-        // Mapping canonique d'une tactique MITRE ATT&CK vers une phase opératoire
-        // EBIOS RM : 0=Connaître, 1=Rentrer, 2=Trouver, 3=Exploiter. Source de
-        // vérité unique partagée par renderMitre, w4, moveAction, genGraph et
-        // l'export Word (tableau 4 phases + graphe Mermaid) pour éviter toute
-        // divergence entre vues.
-        function mitrePhase(tactic) {
-            if (tactic === 'Reconnaissance') return 0;
-            if (['Initial Access', 'Execution', 'Persistence', 'Privilege Escalation', 'Defense Evasion'].includes(tactic)) return 1;
-            if (['Credential Access', 'Discovery', 'Lateral Movement', 'Collection'].includes(tactic)) return 2;
-            return 3;
-        }
+        // (Les phases opératoires sont désormais structurées en 3 briques réutilisables : Entrée, Exploitation, Exfiltration / Impact)
 
         // ============ SÉCURITÉ ============
         // Fonction d'échappement HTML (contenu + attributs)
@@ -610,8 +670,8 @@
             return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
         }
         // Couleurs de fond et de texte des cases des graphes exportés (classDef/style)
-        const MERMAID_GAP_FILLS = ['#ede9fe', '#fee2e2', '#e0f2fe', '#f1f5f9', '#93c5f5', '#fef3c7', '#f8fafc'].map(__hex2rgb);
-        const MERMAID_GAP_TEXTS = ['#4c1d95', '#7f1d1d', '#0c4a6e', '#0f172a', '#92400e'].map(__hex2rgb);
+        const MERMAID_GAP_FILLS = ['#ede9fe', '#fee2e2', '#e0f2fe', '#f1f5f9', '#93c5f5', '#fef3c7', '#f8fafc', '#ffedd5', '#f3e8ff', '#fef2f2', '#fff7ed', '#faf5ff'].map(__hex2rgb);
+        const MERMAID_GAP_TEXTS = ['#4c1d95', '#7f1d1d', '#0c4a6e', '#0f172a', '#92400e', '#7c2d12', '#581c87'].map(__hex2rgb);
 
         function __paletteDist(palette, r, g, b) {
             let m = Infinity;
@@ -772,6 +832,7 @@
             rs: { type: 'array', itemProps: ['id', 'type', 'mot', 'res'] },
             pp: { type: 'array', itemProps: ['id', 'name', 'cat'] },
             ss: { type: 'array', itemProps: ['id', 'srIds', 'g'] },
+            bricks: { type: 'array', itemProps: ['id', 'type', 'name', 'v'] },
             os: { type: 'array', itemProps: ['id', 'ss', 'v'] },
             measures: { type: 'array', itemProps: ['id', 'measure', 'cat'] },
             erToSr: { type: 'array', itemProps: ['er', 'sr'] },
@@ -820,10 +881,14 @@
         }
 
         let D = {
-            meta: { studyName: '', organization: '', scope: '', version: '1.0' },
-            missions: [], bv: [], fe: [], baseline: [], rs: [], pp: [], ss: [], os: [], measures: [], erToSr: [], customSources: [], objectifsVises: [], risquesResiduels: []
+            meta: { studyName: '', organization: '', scope: '', version: '1.0', wordDetailedGraphs: false },
+            missions: [], bv: [], fe: [], baseline: [], rs: [], pp: [], ss: [], bricks: [], os: [], measures: [], erToSr: [], customSources: [], objectifsVises: [], risquesResiduels: []
         };
-        let ID = 1, W = 1, editT = null, editI = null, mitreTargetOS = null, radarMode = 'init', exportingWord = false; let charts = [], chartTimer = null;
+        const DATA_ARRAYS = ['missions', 'bv', 'fe', 'baseline', 'rs', 'pp', 'ss', 'bricks', 'os', 'measures', 'erToSr', 'customSources', 'objectifsVises', 'risquesResiduels'];
+        let ID = 1, W = 1, editT = null, editI = null, mitreTargetBrick = null, mitreTab = 'ics', radarMode = 'init', exportingWord = false;
+        let graphState = { type: null, id: null, mode: 'synth' };
+        let osModalDraft = null;
+        let charts = [], chartTimer = null;
         const gid = () => ID++;
 
         // ============ SAVE/LOAD ============
@@ -850,8 +915,9 @@
                 let data = JSON.parse(s);
                 data = validateJSON(data);
                 D = data;
-                ['missions', 'bv', 'fe', 'baseline', 'rs', 'pp', 'ss', 'os', 'measures', 'erToSr', 'customSources', 'objectifsVises', 'risquesResiduels'].forEach(k => { if (!D[k]) D[k] = []; });
+                DATA_ARRAYS.forEach(k => { if (!D[k]) D[k] = []; });
                 recomputeSSGravity();
+                recomputeOSLikelihood();
                 ID = Math.max(...Object.values(D).flat().filter(x => x?.id).map(x => x.id), 0) + 1;
                 closeStart(); updUI(); render();
             } catch (e) {
@@ -860,7 +926,7 @@
             }
         }
 
-        function startNew() { if (localStorage.getItem('ebios5') && !confirm('Effacer l\'analyse?')) return; localStorage.removeItem('ebios5'); localStorage.removeItem('ebios5id'); D = { meta: { studyName: '', organization: '', scope: '', version: '1.0' }, missions: [], bv: [], fe: [], baseline: [], rs: [], pp: [], ss: [], os: [], measures: [], erToSr: [], customSources: [], objectifsVises: [], risquesResiduels: [] }; ID = 1; closeStart(); updUI(); render(); }
+        function startNew() { if (localStorage.getItem('ebios5') && !confirm('Effacer l\'analyse?')) return; localStorage.removeItem('ebios5'); localStorage.removeItem('ebios5id'); D = { meta: { studyName: '', organization: '', scope: '', version: '1.0', wordDetailedGraphs: false }, missions: [], bv: [], fe: [], baseline: [], rs: [], pp: [], ss: [], bricks: [], os: [], measures: [], erToSr: [], customSources: [], objectifsVises: [], risquesResiduels: [] }; ID = 1; closeStart(); updUI(); render(); }
 
         function impJSON(e) {
             const f = e.target.files[0];
@@ -879,8 +945,9 @@
                         throw new Error('Contenu suspect détecté dans le fichier');
                     }
                     D = data;
-                    ['missions', 'bv', 'fe', 'baseline', 'rs', 'pp', 'ss', 'os', 'measures', 'erToSr', 'customSources', 'objectifsVises', 'risquesResiduels'].forEach(k => { if (!D[k]) D[k] = []; });
+                    DATA_ARRAYS.forEach(k => { if (!D[k]) D[k] = []; });
                     recomputeSSGravity();
+                    recomputeOSLikelihood();
                     ID = Math.max(...Object.values(D).flat().filter(x => x?.id).map(x => x.id), 0) + 1;
                     save(); closeStart(); updUI(); render();
                     console.log('✅ Import JSON validé et sécurisé');
@@ -909,7 +976,7 @@
         // ============ NAV ============
         function goW(n) {
             W = n; document.querySelectorAll('.wnav').forEach(b => { b.classList.remove('active'); if (b.dataset.w == n) b.classList.add('active'); });
-            const t = { 1: ['Atelier 1: Cadrage', 'Périmètre, valeurs métier, événements redoutés'], 2: ['Atelier 2: Sources de Risque', 'Couples SR/OV et pertinence'], 3: ['Atelier 3: Scénarios Stratégiques', 'Écosystème et chemins d\'attaque'], 4: ['Atelier 4: Scénarios Opérationnels', 'Modes opératoires MITRE ATT&CK'], 5: ['Atelier 5: Traitement', 'Évaluation et PACS multi-jalons'], 6: ['Dashboard', 'Synthèse et indicateurs'] };
+            const t = { 1: ['Atelier 1: Cadrage', 'Périmètre, valeurs métier, événements redoutés'], 2: ['Atelier 2: Sources de Risque', 'Couples SR/OV et pertinence'], 3: ['Atelier 3: Scénarios Stratégiques', 'Écosystème et chemins d\'attaque'], '4a': ['Atelier 4a: Briques Opérationnelles', 'Sous-scénarios réutilisables (Entrée, Exploitation, Exfiltration / Impact)'], '4b': ['Atelier 4b: Scénarios Opérationnels', 'Graphes d\'attaque consolidés, exclusions et vraisemblance'], 5: ['Atelier 5: Traitement', 'Évaluation et PACS multi-jalons'], 6: ['Dashboard', 'Synthèse et indicateurs'] };
             document.getElementById('pageTitle').textContent = t[n]?.[0] || ''; document.getElementById('pageDesc').textContent = t[n]?.[1] || ''; render();
         }
 
@@ -918,38 +985,79 @@
             // Nettoyage des graphiques Chart.js avant changement de vue (évite fuites et double-enregistrement)
             clearTimeout(chartTimer);
             if (charts.length) { charts.forEach(c => { try { c.destroy() } catch (e) { } }); charts = []; }
-            switch (W) { case 1: m.innerHTML = w1(); break; case 2: m.innerHTML = w2(); break; case 3: m.innerHTML = w3(); setTimeout(initRadar, 50); break; case 4: m.innerHTML = w4(); break; case 5: m.innerHTML = w5(); break; case 6: m.innerHTML = w6(); chartTimer = setTimeout(initCharts, 50); break; }
+            switch (W) { case 1: m.innerHTML = w1(); break; case 2: m.innerHTML = w2(); break; case 3: m.innerHTML = w3(); setTimeout(initRadar, 50); break; case '4a': m.innerHTML = w4a(); break; case '4b': m.innerHTML = w4b(); break; case 5: m.innerHTML = w5(); break; case 6: m.innerHTML = w6(); chartTimer = setTimeout(initCharts, 50); break; }
         }
 
         function toggleSB() { document.getElementById('sidebar').classList.toggle('collapsed'); }
 
         // ============ MODALS ============
-        function showMitre(osId = null) { mitreTargetOS = osId; document.getElementById('mitreModal').classList.add('active'); renderMitre(); }
-        function closeMitre() { document.getElementById('mitreModal').classList.remove('active'); mitreTargetOS = null; }
+        function showMitre(brickId = null) {
+            mitreTargetBrick = brickId;
+            const b = brickId ? brickById(brickId) : null;
+            const titleEl = document.getElementById('mitreModalTitle');
+            const customBar = document.getElementById('customActionBar');
+            const recWrap = document.getElementById('mitreFilterRecWrap');
+            const recCb = document.getElementById('mitreFilterRec');
+            if (b) {
+                const bt = BRICK_TYPES[b.type] || BRICK_TYPES.entree;
+                titleEl.textContent = `⚔️ Ajouter une action à ${brickCode(b)} : ${b.name} (${bt.label})`;
+                customBar.classList.remove('hidden');
+                recWrap.classList.remove('hidden');
+                recCb.checked = true;
+                document.getElementById('customActTech').value = '';
+            } else {
+                titleEl.textContent = '⚔️ Référentiel d\'Actions (IT / OT-ICS / Air-Gap)';
+                customBar.classList.add('hidden');
+                recWrap.classList.add('hidden');
+                recCb.checked = false;
+            }
+            document.getElementById('mitreQ').value = '';
+            document.getElementById('mitreModal').classList.add('active');
+            renderMitre();
+        }
+        function closeMitre() { document.getElementById('mitreModal').classList.remove('active'); mitreTargetBrick = null; }
+        function setMitreTab(tab) {
+            mitreTab = tab;
+            renderMitre();
+        }
         function showBDC() { document.getElementById('bdcModal').classList.add('active'); renderBDC(); }
         function closeBDC() { document.getElementById('bdcModal').classList.remove('active'); }
-        function showSettings() { document.getElementById('settingsModal').classList.add('active'); document.getElementById('setName').value = D.meta.studyName || ''; document.getElementById('setOrg').value = D.meta.organization || ''; }
+        function showSettings() {
+            document.getElementById('settingsModal').classList.add('active');
+            document.getElementById('setName').value = D.meta.studyName || '';
+            document.getElementById('setOrg').value = D.meta.organization || '';
+            const wd = document.getElementById('setWordDetailed');
+            if (wd) wd.checked = Boolean(D.meta.wordDetailedGraphs);
+        }
         function closeSettings() { document.getElementById('settingsModal').classList.remove('active'); }
 
         function renderMitre() {
-            const phases = [{ n: 'Connaître', tacs: [] }, { n: 'Rentrer', tacs: [] }, { n: 'Trouver', tacs: [] }, { n: 'Exploiter', tacs: [] }];
-            MITRE.tactics.forEach(tac => {
-                phases[mitrePhase(tac.n)].tacs.push(tac);
+            document.querySelectorAll('#mitreTabs [data-mtab]').forEach(btn => {
+                const active = btn.dataset.mtab === mitreTab;
+                const activeCls = mitreTab === 'ics' ? 'bg-orange-600 text-white' : mitreTab === 'airgap' ? 'bg-purple-600 text-white' : 'bg-blue-600 text-white';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold ' + (active ? activeCls : 'bg-slate-700 text-slate-300 hover:bg-slate-600');
             });
-            let h = phases.map(p => `
-                <div class="bg-slate-900/40 rounded p-2 border border-slate-700/50">
-                    <div class="text-center text-[11px] font-bold text-slate-400 mb-2 border-b border-slate-700 pb-1 uppercase">${p.n}</div>
-                    <div class="flex flex-col gap-2">
-                        ${p.tacs.map(tac => `<div class="bg-slate-900 rounded-lg p-2 border-l-4" style="border-color:${tac.c}" data-tac="${tac.id}"><div class="flex items-center gap-1 mb-1"><span class="w-3 h-3 rounded-full" style="background:${tac.c}"></span><span class="text-white text-[11px] font-bold">${tac.n}</span></div><div class="space-y-0.5">${tac.t.map(t => `<div class="mitre-t text-[10px] text-white py-0.5 px-1 rounded hover:bg-slate-800 cursor-pointer transition-colors" style="border-left:2px solid ${tac.c}" onclick="addAction('${tac.n}','${t}','${tac.c}')">${t}</div>`).join('')}</div></div>`).join('')}
+            const cat = ACTION_CATALOG[mitreTab] || ACTION_CATALOG.ics;
+            const targetBrick = mitreTargetBrick ? brickById(mitreTargetBrick) : null;
+            const filterRec = Boolean(targetBrick && document.getElementById('mitreFilterRec')?.checked);
+            const tactics = cat.tactics.map((tac, ti) => ({ tac, ti })).filter(({ tac }) => !filterRec || !tac.stages || tac.stages.includes(targetBrick.type));
+            const clickable = Boolean(targetBrick);
+            const h = tactics.map(({ tac, ti }) => `
+                <div class="bg-slate-900 rounded-lg p-2.5 border-l-4 flex flex-col" style="border-color:${tac.c}" data-tac="${tac.id}">
+                    <div class="flex items-center justify-between gap-1 mb-1.5 border-b border-slate-800 pb-1">
+                        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${tac.c}"></span><span class="text-white text-xs font-bold">${esc(tac.n)}</span></div>
+                        <span class="text-[10px] font-mono text-slate-500">${esc(tac.id)}</span>
                     </div>
+                    <div class="space-y-0.5">${tac.t.map((t, ki) => `<div class="mitre-t text-[11px] text-white py-1 px-1.5 rounded ${clickable ? 'hover:bg-slate-800 cursor-pointer' : ''} transition-colors" style="border-left:2px solid ${tac.c}" ${clickable ? `onclick="addBrickActionFromCatalog('${mitreTab}',${ti},${ki})"` : ''}>${esc(t)}</div>`).join('')}</div>
                 </div>
             `).join('');
-            document.getElementById('mitreGrid').innerHTML = h;
+            document.getElementById('mitreGrid').innerHTML = h || '<div class="col-span-full text-center py-8 text-slate-500 text-sm">Aucune tactique filtrée dans cet onglet — décochez « Pertinentes pour cette brique » pour tout afficher.</div>';
+            filterMitre();
         }
 
         function filterMitre() {
-            const q = document.getElementById('mitreQ').value.toLowerCase();
-            document.querySelectorAll('[data-tac]').forEach(card => {
+            const q = (document.getElementById('mitreQ')?.value || '').toLowerCase();
+            document.querySelectorAll('#mitreGrid [data-tac]').forEach(card => {
                 const tacName = (card.querySelector('span.font-bold')?.textContent || '').toLowerCase();
                 const tacId = (card.dataset.tac || '').toLowerCase();
                 const tacMatch = q && (tacName.includes(q) || tacId.includes(q));
@@ -963,14 +1071,32 @@
             });
         }
 
-        function addAction(tac, tech, color) {
-            if (mitreTargetOS === null) return;
-            if (!D.os || D.os.length === 0) { alert('Créez d\'abord un scénario opérationnel (Atelier 4)'); return; }
-            let target = D.os.find(o => o.id === mitreTargetOS);
-            if (!target) { alert('Scénario non trouvé'); return; }
-            if (!target.actions) target.actions = [];
-            target.actions.push({ tactic: tac, technique: tech, v: 2, color: color });
-            save(); closeMitre(); if (W === 4) render();
+        function addBrickActionFromCatalog(tabKey, tacIdx, techIdx) {
+            if (mitreTargetBrick === null) return;
+            const b = brickById(mitreTargetBrick);
+            if (!b) return alert('Brique non trouvée');
+            const tac = ACTION_CATALOG[tabKey]?.tactics?.[tacIdx];
+            const tech = tac?.t?.[techIdx];
+            if (!tac || !tech) return;
+            if (!b.actions) b.actions = [];
+            b.actions.push({ source: tabKey, tactic: tac.n, technique: tech, color: tac.c, bs: '' });
+            save();
+            if (W === '4a' || W === '4b') render();
+            // Ferme après ajout pour un flux rapide (l'utilisateur voit immédiatement l'action apparaître)
+            closeMitre();
+        }
+
+        function addCustomBrickAction() {
+            if (mitreTargetBrick === null) return;
+            const b = brickById(mitreTargetBrick);
+            if (!b) return alert('Brique non trouvée');
+            const tech = sanitizeStr(document.getElementById('customActTech').value.trim(), 250);
+            if (!tech) return alert('Indiquez l\'intitulé de l\'action');
+            if (hasInjection(tech)) return alert('Caractères non autorisés');
+            const bt = BRICK_TYPES[b.type] || BRICK_TYPES.entree;
+            if (!b.actions) b.actions = [];
+            b.actions.push({ source: 'custom', tactic: 'Action personnalisée', technique: tech, color: bt.color, bs: '' });
+            save(); closeMitre(); if (W === '4a' || W === '4b') render();
         }
 
         function renderBDC() {
@@ -1244,157 +1370,583 @@ ${s.desc ? `<p class="text-white text-sm bg-slate-800/50 p-2 rounded">${esc(s.de
             box.innerHTML = h;
         }
 
-        // ============ ATELIER 4 ============
-        function renderOSPP(ssSelectId, boxId) {
-            const ssId = +document.getElementById(ssSelectId)?.value;
-            const box = document.getElementById(boxId);
-            if (!box) return;
-            const ss = D.ss.find(s => s.id === ssId);
-            const ppIds = ss?.ppIds || [];
-            if (!ppIds.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
-            const checkedPPs = editI ? (D.os.find(o => o.id === editI)?.ppIds || []) : [];
-            const hasExplicitPP = checkedPPs.some(pid => pid !== 'direct' && ppIds.includes(pid));
-            const directChecked = checkedPPs.includes('direct') || !hasExplicitPP;
-            box.innerHTML = `<div class="text-slate-400 text-xs mb-2">Parties prenantes (optionnel)</div>
-                <label class="flex items-center gap-1 text-white text-xs py-0.5 cursor-pointer hover:bg-slate-800 px-1 rounded mb-1"><input type="checkbox" class="osPPDirect" value="direct" ${directChecked ? 'checked' : ''}> <span class="text-cyan-400">Aucune (en direct)</span></label>
-                ${ppIds.map(pid => { const p = D.pp.find(x => x.id === pid); if (!p) return ''; const pi = D.pp.indexOf(p); const checked = checkedPPs.includes(pid) ? 'checked' : ''; return `<label class="flex items-center gap-1 text-white text-xs py-0.5 cursor-pointer hover:bg-slate-800 px-1 rounded"><input type="checkbox" class="osPP" value="${p.id}" ${checked}>PP${pi + 1}: ${esc(p.name)}</label>`; }).join('')}`;
-            box.classList.remove('hidden');
-            const direct = box.querySelector('.osPPDirect');
-            box.querySelectorAll('.osPP').forEach(cb => cb.addEventListener('change', () => {
-                const pps = box.querySelectorAll('.osPP:checked');
-                if (cb.checked && direct) direct.checked = false;
-                else if (pps.length === 0 && direct) direct.checked = true;
-                checkPPThreat('eSS', 'eV', 'eOSWarning');
-            }));
-            if (direct) direct.addEventListener('change', () => {
-                const pps = box.querySelectorAll('.osPP:checked');
-                if (!direct.checked && pps.length === 0) direct.checked = true;
-                checkPPThreat('eSS', 'eV', 'eOSWarning');
+        // ============ ATELIER 4 : BRIQUES & GRAPHES D'ATTAQUE ============
+        let openSODetails = new Set();
+
+        function brickById(id, expectedType = null) {
+            const b = (D.bricks || []).find(x => x.id === id);
+            if (!b) return null;
+            if (expectedType && b.type !== expectedType) return null;
+            return b;
+        }
+
+        function brickCode(b) {
+            if (!b) return '?';
+            const bt = BRICK_TYPES[b.type] || BRICK_TYPES.entree;
+            const list = (D.bricks || []).filter(x => x.type === b.type);
+            const idx = list.indexOf(b);
+            return bt.prefix + (idx >= 0 ? idx + 1 : '?');
+        }
+
+        function getAllSupports() {
+            return [...new Set((D.bv || []).flatMap(b => (b.support || '').split(',')).map(s => s.trim()).filter(Boolean))];
+        }
+
+        function brickUsageCount(brickId) {
+            return (D.os || []).filter(o =>
+                (o.entryIds || []).includes(brickId) ||
+                (o.exploitIds || []).includes(brickId) ||
+                (o.impactIds || []).includes(brickId)
+            ).length;
+        }
+
+        // Calcule toutes les combinaisons (Entrée × Exploitation × Exfiltration/Impact) d'un SO,
+        // filtre les exclusions et déduit la vraisemblance : ET en série = min, OU en parallèle = max.
+        function calcSOPaths(o) {
+            const eIds = (o?.entryIds || []).filter(id => brickById(id, 'entree'));
+            const xIds = (o?.exploitIds || []).filter(id => brickById(id, 'exploitation'));
+            const iIds = (o?.impactIds || []).filter(id => brickById(id, 'impact'));
+            const exclSet = new Set(o?.excludedPaths || []);
+            const allPaths = [];
+
+            if (eIds.length || xIds.length || iIds.length) {
+                const E = eIds.length ? eIds : [null];
+                const X = xIds.length ? xIds : [null];
+                const I = iIds.length ? iIds : [null];
+                E.forEach(eId => {
+                    X.forEach(xId => {
+                        I.forEach(iId => {
+                            if (eId === null && xId === null && iId === null) return;
+                            const e = eId ? brickById(eId, 'entree') : null;
+                            const x = xId ? brickById(xId, 'exploitation') : null;
+                            const i = iId ? brickById(iId, 'impact') : null;
+                            const bricks = [e, x, i].filter(Boolean);
+                            const v = Math.min(...bricks.map(b => sanitizeNum(b.v, 1, 4)));
+                            const key = `${eId || 0}|${xId || 0}|${iId || 0}`;
+                            allPaths.push({ key, eId, xId, iId, e, x, i, bricks, v, excluded: exclSet.has(key) });
+                        });
+                    });
+                });
+            }
+
+            const retainedPaths = allPaths.filter(p => !p.excluded);
+            const autoV = retainedPaths.length ? Math.max(...retainedPaths.map(p => p.v)) : null;
+            const effectiveV = o?.vOverride ? sanitizeNum(o.vOverride, 1, 4) : (autoV || sanitizeNum(o?.v || 1, 1, 4));
+            const activeEntryIds = eIds.filter(id => retainedPaths.some(p => p.eId === id));
+            const activeExploitIds = xIds.filter(id => retainedPaths.some(p => p.xId === id));
+            const activeImpactIds = iIds.filter(id => retainedPaths.some(p => p.iId === id));
+            return { allPaths, retainedPaths, autoV, effectiveV, eIds, xIds, iIds, activeEntryIds, activeExploitIds, activeImpactIds };
+        }
+
+        function recomputeOSLikelihood() {
+            (D.os || []).forEach(o => {
+                const calc = calcSOPaths(o);
+                o.v = String(calc.effectiveV);
             });
         }
 
-        function checkPPThreat(ssSelectId, vSelectId, warningDivId) {
-            const ssId = +document.getElementById(ssSelectId)?.value;
-            const v = parseInt(document.getElementById(vSelectId)?.value);
-            const wDiv = document.getElementById(warningDivId);
-            if (!wDiv) return;
-            if (!ssId || !v) { wDiv.classList.add('hidden'); return; }
-            const ss = D.ss.find(s => s.id === ssId);
-            if (!ss) { wDiv.classList.add('hidden'); return; }
-            const ppBox = document.getElementById('eOSPPBox');
-            const selectedPPIds = ppBox && !ppBox.classList.contains('hidden')
-                ? [...ppBox.querySelectorAll('.osPP:checked')].map(c => +c.value)
-                : (ss.ppIds || []);
-            const pps = selectedPPIds.map(pid => D.pp.find(p => p.id === pid)).filter(Boolean);
-            const isDanger = pps.some(p => ppEffectiveThreat(p) >= 2);
-            if (isDanger && v <= 2) {
-                wDiv.innerHTML = '⚠️ Attention: Vraisemblance faible face à une Partie Prenante évaluée en "Danger".';
-                wDiv.classList.remove('hidden');
-            } else {
-                wDiv.classList.add('hidden');
-            }
+        function getEntryPPs(o, eId, ss) {
+            const ssPPs = (ss?.ppIds || []).filter(pid => D.pp.some(p => p.id === pid));
+            if (!ssPPs.length) return { direct: true, ppIds: [] };
+            const raw = (o?.entryPP && o.entryPP[String(eId)]) || [];
+            const ppIds = raw.filter(pid => pid !== 'direct' && ssPPs.includes(pid));
+            const direct = raw.includes('direct') || ppIds.length === 0;
+            return { direct, ppIds };
         }
-        function w4() {
+
+        function getOSUsedPPs(o, ss) {
+            const calc = calcSOPaths(o);
+            const targetEntries = calc.activeEntryIds.length ? calc.activeEntryIds : calc.eIds;
+            if (!targetEntries.length) return { direct: true, ppIds: [] };
+            let direct = false;
+            const ppSet = new Set();
+            targetEntries.forEach(eId => {
+                const ep = getEntryPPs(o, eId, ss);
+                if (ep.direct) direct = true;
+                ep.ppIds.forEach(pid => ppSet.add(pid));
+            });
+            if (!direct && ppSet.size === 0) direct = true;
+            return { direct, ppIds: [...ppSet] };
+        }
+
+        function soAutoSummary(o) {
+            const calc = calcSOPaths(o);
+            const fmt = (ids, t) => ids.map(id => { const b = brickById(id, t); return b ? `${brickCode(b)} (${b.name})` : null; }).filter(Boolean).join(' / ');
+            const parts = [
+                fmt(calc.activeEntryIds.length ? calc.activeEntryIds : calc.eIds, 'entree'),
+                fmt(calc.activeExploitIds.length ? calc.activeExploitIds : calc.xIds, 'exploitation'),
+                fmt(calc.activeImpactIds.length ? calc.activeImpactIds : calc.iIds, 'impact')
+            ].filter(Boolean);
+            return parts.join(' → ');
+        }
+
+        function w4a() {
+            const allSupports = getAllSupports();
+            const bricksByType = {
+                entree: (D.bricks || []).filter(b => b.type === 'entree'),
+                exploitation: (D.bricks || []).filter(b => b.type === 'exploitation'),
+                impact: (D.bricks || []).filter(b => b.type === 'impact')
+            };
+            const btnCls = { entree: 'btn-red', exploitation: 'btn-orange', impact: 'btn-purple' };
+            const srcTag = s => s === 'ics' ? { t: 'OT/ICS', c: 'bg-orange-500/20 text-orange-300' } : s === 'airgap' ? { t: 'Air-Gap', c: 'bg-purple-500/20 text-purple-300' } : s === 'custom' ? { t: 'Libre', c: 'bg-cyan-500/20 text-cyan-300' } : { t: 'IT', c: 'bg-blue-500/20 text-blue-300' };
+
+            return `
+<datalist id="w4SupportsList">${allSupports.map(s => `<option value="${esc(s)}">`).join('')}</datalist>
+
+<div class="flex items-center justify-between mb-4 gap-3 flex-wrap bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3">
+    <div>
+        <div class="text-white font-bold text-sm">🧱 Bibliothèque de Briques <span class="text-slate-400 font-normal">(${D.bricks.length} au total)</span></div>
+        <div class="text-slate-400 text-xs mt-0.5">Écrivez chaque sous-scénario une seule fois (IT, OT/ICS, Air-Gap ou action libre) avec sa vraisemblance élémentaire, puis assemblez vos graphes dans l'Atelier 4b.</div>
+    </div>
+    <button onclick="goW('4b')" class="btn btn-orange text-xs py-1.5 px-3 shrink-0">🗺️ Aller aux Scénarios (4b) →</button>
+</div>
+
+<div class="space-y-4">
+${BRICK_ORDER.map(typeKey => {
+    const bt = BRICK_TYPES[typeKey];
+    const list = bricksByType[typeKey];
+    return `<section class="card">
+        <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+            <div>
+                <h3 class="text-white text-base font-bold flex items-center gap-2">${bt.icon} Briques — ${bt.label} <span class="text-slate-400 font-normal text-sm">(${list.length})</span></h3>
+                <p class="text-slate-400 text-xs mt-0.5">${bt.desc}</p>
+            </div>
+            <button onclick="openBrickModal('${typeKey}')" class="btn ${btnCls[typeKey]} text-xs py-1.5 px-3 shrink-0">+ Ajouter ${bt.short}</button>
+        </div>
+        ${list.length ? `<div class="grid grid-cols-1 xl:grid-cols-2 gap-3">${list.map((b, idx) => {
+            const v = sanitizeNum(b.v, 1, 4);
+            const acts = b.actions || [];
+            return `<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-3 flex flex-col" style="border-left:3px solid ${bt.color}">
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2 flex-wrap min-w-0">
+                        <span class="font-mono font-bold text-xs px-1.5 py-0.5 rounded" style="background:${bt.color}25;color:${bt.color}">${bt.prefix}${idx + 1}</span>
+                        <span class="badge text-white" style="background:${BDC.vrais[v - 1]?.c || '#666'}">V${v}</span>
+                        <span class="text-white text-sm font-bold break-words">${esc(b.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openBrickModal('${typeKey}',${b.id})" class="text-blue-400 hover:text-blue-300 text-xs" title="Modifier">✏️</button>
+                        <button onclick="dupBrick(${b.id})" class="text-slate-400 hover:text-white text-xs" title="Dupliquer">📋</button>
+                        <button onclick="delBrick(${b.id})" class="text-red-400 hover:text-red-300 text-xs" title="Supprimer">🗑️</button>
+                    </div>
+                </div>
+                ${b.desc ? `<p class="text-slate-300 text-xs mb-2.5 leading-snug">${esc(b.desc)}</p>` : ''}
+                ${acts.length ? `<div class="space-y-1.5 mb-2.5">${acts.map((a, ai) => {
+                    const st = srcTag(a.source);
+                    return `<div class="bg-slate-800/80 px-2 py-1.5 rounded flex items-center gap-2 flex-wrap sm:flex-nowrap group" style="border-left:2px solid ${a.color || bt.color}">
+                        <span class="text-[9px] px-1.5 py-0.5 rounded ${st.c} shrink-0">${st.t}</span>
+                        <span class="text-white text-xs font-medium flex-1 min-w-[140px] break-words" title="${esc(a.tactic || '')}">${esc(a.technique)}</span>
+                        <input type="text" list="w4SupportsList" value="${esc(a.bs || '')}" onchange="updateBrickActionBS(${b.id},${ai},this.value)" placeholder="Bien support..." class="text-[11px] bg-slate-900 text-slate-200 w-full sm:w-44 shrink-0 border border-slate-700 rounded px-2 py-0.5">
+                        <div class="flex gap-0.5 shrink-0">
+                            <button onclick="moveBrickAction(${b.id},${ai},-1)" class="text-slate-400 hover:text-white bg-slate-700 rounded px-1.5 py-0.5 text-[10px]" title="Monter">&uarr;</button>
+                            <button onclick="moveBrickAction(${b.id},${ai},1)" class="text-slate-400 hover:text-white bg-slate-700 rounded px-1.5 py-0.5 text-[10px]" title="Descendre">&darr;</button>
+                            <button onclick="delBrickAction(${b.id},${ai})" class="text-red-400 hover:text-white bg-red-900/50 hover:bg-red-600 rounded px-1.5 py-0.5 text-[10px]" title="Supprimer">&times;</button>
+                        </div>
+                    </div>`;
+                }).join('')}</div>` : '<div class="text-slate-500 text-[11px] italic mb-2">Aucune action élémentaire définie</div>'}
+                <button onclick="showMitre(${b.id})" class="mt-auto w-full text-xs text-blue-400 hover:text-blue-300 hover:bg-slate-800/60 py-1.5 rounded border border-dashed border-blue-500/30 transition-colors">+ Ajouter une action (OT / IT / Air-Gap / Libre)</button>
+            </div>`;
+        }).join('')}</div>` : `<div class="text-center py-5 text-slate-500 text-xs bg-slate-900/30 rounded-lg border border-dashed border-slate-700">Aucune brique ${bt.short.toLowerCase()} pour le moment</div>`}
+    </section>`;
+}).join('')}
+</div>`;
+        }
+
+        function w4b() {
             return `
 <section class="card">
-<div class="flex items-center justify-between mb-3">
-<h3 class="text-white font-bold">📋 Scénarios Opérationnels (${D.os.length})</h3>
-${D.ss.length > 0 ? `<button onclick="openOSModal()" class="btn btn-orange text-sm">+ Créer Scénario Opérationnel</button>` : ''}
+<div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+    <div>
+        <h3 class="text-white font-bold">🗺️ Scénarios Opérationnels — Graphes d'Attaque (${D.os.length})</h3>
+        <p class="text-slate-400 text-xs mt-0.5">Chaque SO assemble des briques de l'Atelier 4a, génère toutes les combinaisons possibles (min sur un chemin, max entre chemins retenus) et permet d'exclure les chemins improbables.</p>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="goW('4a')" class="btn btn-gray text-xs py-1.5 px-3">🧱 Gérer les briques (4a)</button>
+        ${D.ss.length > 0 ? `<button onclick="openOSModal()" class="btn btn-orange text-sm">+ Créer Scénario Opérationnel</button>` : ''}
+    </div>
 </div>
-${D.ss.length === 0 ? '<div class="bg-yellow-500/20 border border-yellow-500 rounded-lg p-3 mb-3 text-yellow-300 text-sm">⚠️ Créez des scénarios stratégiques (Atelier 3)</div>' : ''}
+${D.ss.length === 0 ? '<div class="bg-yellow-500/20 border border-yellow-500 rounded-lg p-3 mb-3 text-yellow-300 text-sm">⚠️ Créez d\'abord des scénarios stratégiques (Atelier 3)</div>' : ''}
+${D.ss.length > 0 && D.bricks.length === 0 ? '<div class="bg-blue-500/15 border border-blue-500/40 rounded-lg p-3 mb-3 text-blue-200 text-xs flex items-center justify-between gap-2 flex-wrap"><span>ℹ️ Commencez par créer vos briques (Entrée, Exploitation, Exfiltration / Impact) dans l\'Atelier 4a, puis assemblez-les ici.</span><button onclick="goW(\'4a\')" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs">Ouvrir 4a →</button></div>' : ''}
+
 ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
-                const ss = D.ss.find(s => s.id === o.ss); const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
-                const v = parseInt(o.v);
-                const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? `C${D.rs.indexOf(r) + 1}: ${esc(trunc(r.type))}` : null; }).filter(Boolean).join(', ') : '-';
-                const osPP = (o.ppIds || []).filter(pid => pid !== 'direct');
-                const direct = (o.ppIds || []).includes('direct');
-                const ppList = osPP.map(pid => { const p = D.pp.find(x => x.id === pid); return p ? `PP${D.pp.indexOf(p) + 1}: ${esc(trunc(p.name))}` : null; }).filter(Boolean);
-                const ppCodes = [direct ? 'Direct' : null, ...ppList].filter(Boolean).join(', ') || '-';
-                const erCodes = (ss?.erIds || []).map(eid => { const f = D.fe.find(x => x.id === eid); return f ? `ER${D.fe.indexOf(f) + 1}: ${esc(trunc(f.desc))}` : null; }).filter(Boolean).join(', ') || '-';
-                const phases = [[], [], [], []];
-                (o.actions || []).forEach((a, ai) => { phases[mitrePhase(a.tactic)].push({ ...a, ai }); });
-                const erIds = ss ? (ss.erIds || []).filter(Boolean) : [];
-                const bsList = [...new Set(erIds.map(eid => D.fe.find(f => f.id === eid)).filter(Boolean).map(f => D.bv.find(b => b.id === f.bv)).filter(Boolean).flatMap(b => (b.support || '').split(',')).map(s => s.trim()).filter(Boolean))];
-                return `<div class="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
-<div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2 flex-wrap"><span class="text-orange-400 font-mono font-bold">SO${i + 1}</span><span class="badge" style="background:${BDC.vrais[v - 1]?.c || '#666'}">${BDC.vrais[v - 1]?.id || '?'}</span></div><div><button onclick="openOSModal(${o.id})" class="text-blue-400 text-xs mr-1">✏️</button><button onclick="delOS(${o.id})" class="text-red-400 text-xs">🗑️</button></div></div>
-<div class="text-xs text-slate-400 mb-2"><span class="text-purple-400">SS${ssi}: ${esc(trunc(ss?.desc))}</span> <span class="text-slate-400">→</span> <span class="text-red-400">${srCodes}</span> <span class="text-slate-400">→</span> <span class="text-cyan-400">${ppCodes}</span> <span class="text-slate-400">→</span> <span class="text-orange-300">${erCodes}</span></div>
-${o.desc ? `<p class="text-white text-sm mb-2 bg-slate-800/50 p-2 rounded">${esc(o.desc)}</p>` : ''}
-<div class="flex items-center justify-between mb-2"><span class="text-slate-400 text-xs font-bold uppercase">Actions MITRE & Graphe d'attaque</span>${o.actions?.length ? `<button onclick="genGraph(${o.id})" class="text-xs text-purple-400 hover:text-purple-300 ml-auto font-bold bg-slate-800 border border-purple-500/30 px-3 py-1.5 rounded transition-colors">🗺️ Générer le Graphe</button>` : ''}</div>
-<div class="grid grid-cols-4 gap-2 items-stretch">${['Connaître', 'Rentrer', 'Trouver', 'Exploiter'].map((pName, pi) => `<div class="bg-slate-900/40 border border-slate-700/50 rounded p-1.5 flex flex-col h-full"><div class="text-center text-[10px] uppercase font-bold text-slate-400 mb-1.5 border-b border-slate-700 pb-1">${pName}</div><div class="flex flex-col gap-1 mb-2">${phases[pi].map(a => `<div class="bg-slate-800 p-1.5 rounded relative group" style="border-left:3px solid ${a.color || '#be123c'}"><div class="text-white text-[10px] font-bold leading-tight pr-10 break-words" title="${esc(a.technique)}">${esc(a.technique)}</div><select onchange="updateActionBS(${o.id}, ${a.ai}, this.value)" class="text-[9px] bg-slate-900 text-slate-300 w-full mt-1.5 border border-slate-600 rounded py-0.5"><option value="">- Support -</option>${bsList.map(bs => `<option value="${esc(bs)}" ${a.bs === bs ? 'selected' : ''}>${esc(trunc(bs, 15))}</option>`).join('')}</select><div class="absolute top-0.5 right-0.5 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity"><button onclick="moveAction(${o.id},${a.ai},-1)" class="text-slate-400 hover:text-white bg-slate-700 rounded px-1 text-[10px]">&uarr;</button><button onclick="moveAction(${o.id},${a.ai},1)" class="text-slate-400 hover:text-white bg-slate-700 rounded px-1 text-[10px]">&darr;</button><button onclick="delAction(${o.id},${a.ai})" class="text-red-400 hover:text-white bg-red-900/50 hover:bg-red-600 rounded px-1 text-[10px]">&times;</button></div></div>`).join('')}</div><button onclick="showMitre(${o.id})" class="mt-auto w-full text-[10px] text-blue-400 hover:text-blue-300 hover:bg-slate-800/50 py-1.5 rounded border border-dashed border-blue-500/30 transition-colors">+ Ajouter</button></div>`).join('')}</div>
-</div>`;
-            }).join('')}</div>` : '<div class="text-center py-6 text-slate-500">Aucun scénario opérationnel</div>'}
+    const ss = D.ss.find(s => s.id === o.ss);
+    const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
+    const calc = calcSOPaths(o);
+    const v = calc.effectiveV;
+    const isOverridden = Boolean(o.vOverride);
+    const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? `C${D.rs.indexOf(r) + 1}: ${esc(trunc(r.type, 30))}` : null; }).filter(Boolean).join(', ') : '-';
+    const usedPP = getOSUsedPPs(o, ss);
+    const ppCodes = [usedPP.direct ? 'Direct' : null, ...usedPP.ppIds.map(pid => { const p = D.pp.find(x => x.id === pid); return p ? `PP${D.pp.indexOf(p) + 1}: ${esc(trunc(p.name, 25))}` : null; })].filter(Boolean).join(', ') || 'Direct';
+    const erCodes = (ss?.erIds || []).map(eid => { const f = D.fe.find(x => x.id === eid); return f ? `ER${D.fe.indexOf(f) + 1}: ${esc(trunc(f.desc, 35))}` : null; }).filter(Boolean).join(', ') || '-';
+    const detailsOpen = openSODetails.has(o.id) ? 'open' : '';
+
+    const renderBrickChips = (ids, typeKey) => {
+        const bt = BRICK_TYPES[typeKey];
+        if (!ids.length) return '<span class="text-slate-600 text-[11px] italic">—</span>';
+        return ids.map(id => {
+            const b = brickById(id, typeKey);
+            if (!b) return '';
+            const active = calc.retainedPaths.some(p => (typeKey === 'entree' ? p.eId : typeKey === 'exploitation' ? p.xId : p.iId) === id);
+            let ppTag = '';
+            if (typeKey === 'entree' && ss && (ss.ppIds || []).length) {
+                const ep = getEntryPPs(o, id, ss);
+                const lbls = [ep.direct ? 'Direct' : null, ...ep.ppIds.map(pid => { const p = D.pp.find(x => x.id === pid); return p ? `PP${D.pp.indexOf(p) + 1}` : null; })].filter(Boolean).join('+');
+                if (lbls) ppTag = `<span class="text-[9px] text-cyan-300 ml-1">[${lbls}]</span>`;
+            }
+            return `<div class="text-xs px-2 py-1 rounded border mb-1 ${active ? 'bg-slate-800/90 border-slate-600' : 'bg-slate-900/40 border-slate-800 opacity-45 line-through'}" style="border-left:3px solid ${bt.color}">
+                <span class="font-mono font-bold mr-1" style="color:${bt.color}">${brickCode(b)}</span>
+                <span class="text-white">${esc(b.name)}</span>
+                <span class="badge ml-1 text-[10px]" style="background:${BDC.vrais[sanitizeNum(b.v) - 1]?.c}30;color:${BDC.vrais[sanitizeNum(b.v) - 1]?.c}">V${b.v}</span>${ppTag}
+            </div>`;
+        }).join('');
+    };
+
+    return `<div class="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
+        <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-orange-400 font-mono font-bold">SO${i + 1}</span>
+                <span class="badge text-white" style="background:${BDC.vrais[v - 1]?.c || '#666'}">V${v} • ${BDC.vrais[v - 1]?.n || '?'}</span>
+                <span class="text-[11px] ${isOverridden ? 'text-yellow-300' : 'text-slate-400'}">${isOverridden ? `(forcée — auto V${calc.autoV || '?'})` : '(auto)'}</span>
+                <span class="badge ${calc.retainedPaths.length ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300'}">${calc.retainedPaths.length}/${calc.allPaths.length} chemin${calc.retainedPaths.length > 1 ? 's' : ''} retenu${calc.retainedPaths.length > 1 ? 's' : ''}</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="genGraph(${o.id},'synth')" class="text-xs text-purple-300 hover:text-purple-200 font-bold bg-slate-800 border border-purple-500/40 px-2.5 py-1 rounded transition-colors">🗺️ Graphe</button>
+                <button onclick="genGraph(${o.id},'detail')" class="text-xs text-cyan-300 hover:text-cyan-200 font-bold bg-slate-800 border border-cyan-500/40 px-2.5 py-1 rounded transition-colors">🔬 Détaillé</button>
+                <button onclick="openOSModal(${o.id})" class="text-blue-400 hover:text-blue-300 text-xs" title="Modifier / Exclusions">✏️</button>
+                <button onclick="delOS(${o.id})" class="text-red-400 hover:text-red-300 text-xs" title="Supprimer">🗑️</button>
+            </div>
+        </div>
+        <div class="text-xs text-slate-400 mb-2"><span class="text-purple-400">SS${ssi}: ${esc(trunc(ss?.desc, 50))}</span> <span class="text-slate-500">→</span> <span class="text-red-400">${srCodes}</span> <span class="text-slate-500">→</span> <span class="text-cyan-400">${ppCodes}</span> <span class="text-slate-500">→</span> <span class="text-orange-300">${erCodes}</span></div>
+        ${o.desc ? `<p class="text-white text-sm mb-3 bg-slate-800/50 p-2 rounded">${esc(o.desc)}</p>` : ''}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2">
+            <div class="bg-slate-900/60 border border-slate-700/60 rounded p-2"><div class="text-[10px] uppercase font-bold text-white mb-1.5">🚪 Entrée (${calc.eIds.length})</div>${renderBrickChips(calc.eIds, 'entree')}</div>
+            <div class="bg-slate-900/60 border border-slate-700/60 rounded p-2"><div class="text-[10px] uppercase font-bold text-white mb-1.5">⚙️ Exploitation (${calc.xIds.length})</div>${renderBrickChips(calc.xIds, 'exploitation')}</div>
+            <div class="bg-slate-900/60 border border-slate-700/60 rounded p-2"><div class="text-[10px] uppercase font-bold text-white mb-1.5">💥 Exfiltration / Impact (${calc.iIds.length})</div>${renderBrickChips(calc.iIds, 'impact')}</div>
+        </div>
+        ${calc.allPaths.length ? `<details class="bg-slate-900/40 border border-slate-700/50 rounded p-2 mt-2" ${detailsOpen} ontoggle="if(this.open)openSODetails.add(${o.id});else openSODetails.delete(${o.id})">
+            <summary class="text-xs text-slate-300 cursor-pointer select-none font-medium">🔀 Combinaisons générées (${calc.retainedPaths.length}/${calc.allPaths.length} retenues — cocher/décocher pour exclure en 1 clic)</summary>
+            <div class="mt-2 space-y-1 max-h-56 overflow-y-auto">
+            ${calc.allPaths.map(p => {
+                const vc = BDC.vrais[p.v - 1]?.c || '#666';
+                const chain = p.bricks.map(b => `<span class="font-mono font-bold" style="color:${BRICK_TYPES[b.type].color}">${brickCode(b)}</span> ${esc(trunc(b.name, 28))}`).join(' <span class="text-slate-500">→</span> ');
+                return `<label class="flex items-center justify-between gap-2 px-2 py-1 rounded text-xs cursor-pointer hover:bg-slate-800/70 ${p.excluded ? 'opacity-45 bg-slate-950/40' : 'bg-slate-800/40'}">
+                    <span class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" ${p.excluded ? '' : 'checked'} onchange="toggleSOPath(${o.id},'${p.key}')">
+                        <span class="${p.excluded ? 'line-through text-slate-400' : 'text-white'}">${chain}</span>
+                    </span>
+                    <span class="badge shrink-0" style="background:${vc}25;color:${vc}">V${p.v}</span>
+                </label>`;
+            }).join('')}
+            </div>
+        </details>` : `<div class="text-xs text-yellow-400 mt-1">⚠️ Aucune brique sélectionnée — cliquez sur ✏️ pour assembler ce scénario.</div>`}
+    </div>`;
+}).join('')}</div>` : '<div class="text-center py-6 text-slate-500">Aucun scénario opérationnel</div>'}
 </section>`;
         }
 
-        function delAction(osId, ai) { const os = D.os.find(o => o.id === osId); if (os?.actions) os.actions.splice(ai, 1); save(); render(); }
-        function moveAction(osId, ai, dir) {
-            const o = D.os.find(x => x.id === osId);
-            if (!o || !o.actions) return;
-            const getPhase = mitrePhase;
-            const tP = getPhase(o.actions[ai].tactic);
-            const pIdx = []; o.actions.forEach((a, i) => { if (getPhase(a.tactic) === tP) pIdx.push(i); });
-            const cI = pIdx.indexOf(ai); const sI = cI + dir;
-            if (sI >= 0 && sI < pIdx.length) {
-                const sAi = pIdx[sI]; const temp = o.actions[ai]; o.actions[ai] = o.actions[sAi]; o.actions[sAi] = temp; save(); render();
+        // ============ CRUD BRIQUES & CHEMINS SO ============
+        function openBrickModal(defaultType = 'entree', id = null) {
+            editT = 'brick';
+            const isNew = !id;
+            editI = isNew ? null : id;
+            const item = isNew ? { type: defaultType, name: '', desc: '', v: '2', actions: [] } : brickById(id);
+            if (!item) return;
+            const used = !isNew && brickUsageCount(id) > 0;
+            document.getElementById('editTitle').textContent = isNew ? 'Créer une Brique (Sous-scénario)' : `Modifier ${brickCode(item)}`;
+            document.getElementById('editBody').innerHTML = `<div class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-slate-400 text-xs">Type de brique</label>
+                        <select id="bType" ${used ? 'disabled' : ''} class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1 ${used ? 'opacity-60' : ''}">
+                            ${BRICK_ORDER.map(k => `<option value="${k}" ${item.type === k ? 'selected' : ''}>${BRICK_TYPES[k].icon} ${BRICK_TYPES[k].label}</option>`).join('')}
+                        </select>
+                        ${used ? '<div class="text-[10px] text-slate-500 mt-0.5">Type verrouillé (utilisée dans un SO)</div>' : ''}
+                    </div>
+                    <div>
+                        <label class="text-slate-400 text-xs">Vraisemblance élémentaire</label>
+                        <select id="bV" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1">
+                            ${BDC.vrais.map(v => `<option value="${v.id.charAt(1)}" ${v.id.charAt(1) == item.v ? 'selected' : ''} style="color:${v.c}">${v.id} - ${v.n}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-slate-400 text-xs">Nom court * <span class="text-slate-500">(affiché dans le graphe synthétique)</span></label>
+                    <input type="text" id="bName" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1" value="${esc(item.name || '')}" placeholder="Ex : Clé USB de maintenance air-gap, Sabotage automate PLC...">
+                </div>
+                <div>
+                    <label class="text-slate-400 text-xs">Description détaillée</label>
+                    <textarea id="bDesc" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1" rows="3" placeholder="Hypothèses, conditions de réussite, contexte IT/OT...">${esc(item.desc || '')}</textarea>
+                </div>
+                <div class="text-[11px] text-slate-400 bg-slate-900/60 border border-slate-700 rounded p-2">💡 Après création, cliquez sur <b>+ Ajouter une action</b> sur la carte de la brique pour détailler ses étapes (OT/ICS, Air-Gap, IT ou libres).</div>
+            </div>`;
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function dupBrick(id) {
+            const b = brickById(id);
+            if (!b) return;
+            const copy = {
+                id: gid(),
+                type: b.type,
+                name: sanitizeStr(b.name + ' (copie)', 120),
+                desc: b.desc || '',
+                v: b.v || '2',
+                actions: (b.actions || []).map(a => ({ ...a }))
+            };
+            D.bricks.push(copy);
+            save(); render();
+        }
+
+        function delBrick(id) {
+            const b = brickById(id);
+            if (!b) return;
+            const used = brickUsageCount(id);
+            const msg = used
+                ? `Supprimer la brique ${brickCode(b)} « ${b.name} » ?\nElle est utilisée dans ${used} scénario(s) opérationnel(s) qui seront mis à jour.`
+                : `Supprimer la brique ${brickCode(b)} « ${b.name} » ?`;
+            if (!confirm(msg)) return;
+            D.bricks = D.bricks.filter(x => x.id !== id);
+            D.os.forEach(o => {
+                o.entryIds = (o.entryIds || []).filter(x => x !== id);
+                o.exploitIds = (o.exploitIds || []).filter(x => x !== id);
+                o.impactIds = (o.impactIds || []).filter(x => x !== id);
+                if (o.entryPP) delete o.entryPP[String(id)];
+                const validKeys = new Set(calcSOPaths(o).allPaths.map(p => p.key));
+                o.excludedPaths = (o.excludedPaths || []).filter(k => validKeys.has(k));
+            });
+            recomputeOSLikelihood();
+            save(); render();
+        }
+
+        function delBrickAction(brickId, ai) {
+            const b = brickById(brickId);
+            if (b?.actions) { b.actions.splice(ai, 1); save(); render(); }
+        }
+
+        function moveBrickAction(brickId, ai, dir) {
+            const b = brickById(brickId);
+            if (!b || !b.actions) return;
+            const ni = ai + dir;
+            if (ni >= 0 && ni < b.actions.length) {
+                const tmp = b.actions[ai]; b.actions[ai] = b.actions[ni]; b.actions[ni] = tmp;
+                save(); render();
             }
+        }
+
+        function updateBrickActionBS(brickId, ai, val) {
+            const b = brickById(brickId);
+            if (!b || !b.actions?.[ai]) return;
+            const clean = sanitizeStr(val.trim(), 120);
+            if (hasInjection(clean)) return alert('Caractères non autorisés');
+            b.actions[ai].bs = clean;
+            save();
+        }
+
+        function toggleSOPath(osId, key) {
+            const o = D.os.find(x => x.id === osId);
+            if (!o) return;
+            if (!Array.isArray(o.excludedPaths)) o.excludedPaths = [];
+            const idx = o.excludedPaths.indexOf(key);
+            if (idx >= 0) o.excludedPaths.splice(idx, 1);
+            else o.excludedPaths.push(key);
+            recomputeOSLikelihood();
+            save(); render();
         }
 
         function mEsc(str) {
             return esc(str).replace(/&quot;|&#39;|["']/g, '');
         }
 
-        async function genGraph(osId) {
-            const o = D.os.find(x => x.id === osId);
-            if (!o) return;
-            const oi = D.os.indexOf(o) + 1;
-            const ss = D.ss.find(s => s.id === o.ss);
-            const srCodes = ss ? (ss.srIds || []).map(sid => { const rs = D.rs.find(x => x.id === sid); return rs ? mEsc(rs.type) + (rs.objs && rs.objs.length ? `<br><i>(OV: ${mEsc(rs.objs.join(', '))})</i>` : '') : ''; }).filter(Boolean).join('<br><br>') : 'Source Inconnue';
-            const erCodes = ss ? (ss.erIds || []).map(eid => mEsc(D.fe.find(x => x.id === eid)?.desc || '')).filter(Boolean).join('<br>') : 'Événement Redouté';
+        function mClean(str, forWord, maxLen = 40) {
+            const raw = String(str || '').replace(/'/g, '’').replace(/["`[\]{}<>]/g, '');
+            if (forWord) return wrapLabel(raw, maxLen);
+            return mEsc(raw);
+        }
 
-            // PP choisies pour ce SO
-            const osPP = (o.ppIds || []).filter(pid => pid !== 'direct');
-            const ppCodes = osPP.map(pid => mEsc(D.pp.find(x => x.id === pid)?.name || '')).filter(Boolean).join('<br>');
-            const directEnabled = (o.ppIds || []).includes('direct') || !ppCodes;
+        function mSubgraphTitle(str, forWord) {
+            const clean = String(str || '').replace(/'/g, '’').replace(/["`[\]{}<>\r\n]/g, ' ').replace(/\s+/g, ' ').trim();
+            return forWord ? clean : esc(clean);
+        }
+
+        // Construit le graphe Mermaid d'un Scénario Opérationnel à partir de ses chemins retenus.
+        // Factorisation exacte : aucun chemin exclu n'apparaît jamais comme "faux chemin" dans le DAG
+        // (si une exclusion lie Entrée et Impact à travers une Exploitation partagée, seul le nœud
+        // Exploitation en conflit est dédoublé par signature de sorties).
+        function buildSOMermaid(o, opts = {}) {
+            const detailed = Boolean(opts.detailed);
+            const forWord = Boolean(opts.forWord);
+            const NL = forWord ? '\\n' : '<br>';
+            const B = s => forWord ? s : `<b>${s}</b>`;
+            const IT = s => forWord ? s : `<i>${s}</i>`;
+
+            const ss = D.ss.find(s => s.id === o.ss);
+            const srCodes = ss ? (ss.srIds || []).map(sid => {
+                const rs = D.rs.find(x => x.id === sid);
+                if (!rs) return '';
+                const ov = rs.objs && rs.objs.length ? `${NL}${IT('(OV: ' + mClean(rs.objs.join(', '), forWord, 40) + ')')}` : '';
+                return mClean(rs.type, forWord, 40) + ov;
+            }).filter(Boolean).join(NL + NL) : 'Source Inconnue';
+            const erCodes = ss ? (ss.erIds || []).map(eid => mClean(D.fe.find(x => x.id === eid)?.desc || '', forWord, 52)).filter(Boolean).join(NL) : 'Événement Redouté';
 
             let md = "flowchart TD\n";
             md += `  classDef attack fill:#fee2e2,stroke:#ef4444,color:#7f1d1d;\n`;
+            md += `  classDef pp fill:#e0f2fe,stroke:#0ea5e9,color:#0c4a6e;\n`;
             md += `  classDef impact fill:#fef3c7,stroke:#f59e0b,color:#92400e;\n`;
-
             md += `  SR["${srCodes}"]:::attack\n`;
-            let prevPP = null;
-
-            if (ppCodes) {
-                const ppLabel = `<b>Via Parties Prenantes :</b><br>${ppCodes}`;
-                md += `  PP["${ppLabel}"]\n`;
-                md += `  style PP fill:#f8fafc,stroke:#0ea5e9,stroke-width:3px,color:#0f172a\n`;
-                md += `  SR --> PP\n`;
-                prevPP = "PP";
-            }
-
             md += `  ER["${erCodes}"]:::impact\n`;
-            if (o.actions && o.actions.length > 0) {
-                const phases = [[], [], [], []];
-                o.actions.forEach(a => {
-                    phases[mitrePhase(a.tactic)].push(a);
-                });
-                const sortedActions = [...phases[0], ...phases[1], ...phases[2], ...phases[3]];
 
-                if (directEnabled) md += `  SR --> A0\n`;
-                if (prevPP) md += `  ${prevPP} --> A0\n`;
+            const edges = new Set();
+            const addEdge = (a, b) => {
+                const e = `  ${a} --> ${b}\n`;
+                if (!edges.has(e)) { edges.add(e); md += e; }
+            };
 
-                sortedActions.forEach((a, i) => {
-                    const label = `${mEsc(a.technique)}${a.bs ? `<br>[ ${mEsc(a.bs)} ]` : ''}`;
-                    md += `  A${i}["${label}"]\n`;
-                    md += `  style A${i} fill:#f8fafc,stroke:${a.color || '#64748b'},stroke-width:3px,color:#0f172a\n`;
-                    if (i > 0) md += `  A${i - 1} --> A${i}\n`;
-                });
-                md += `  A${sortedActions.length - 1} --> ER\n`;
-            } else {
-                if (directEnabled) md += `  SR --> ER\n`;
-                if (prevPP) md += `  ${prevPP} --> ER\n`;
+            const emitBrick = (nodeId, b) => {
+                const bt = BRICK_TYPES[b.type] || BRICK_TYPES.entree;
+                const code = brickCode(b);
+                const acts = b.actions || [];
+                if (detailed && acts.length > 0) {
+                    const sgTitle = mSubgraphTitle(`${code}: ${trunc(b.name, 42)} (V${b.v})`, forWord);
+                    md += `  subgraph SG_${nodeId}["${sgTitle}"]\n`;
+                    md += `    direction TB\n`;
+                    acts.forEach((a, k) => {
+                        const aId = `${nodeId}_A${k}`;
+                        const aLbl = `${mClean(a.technique, forWord, 36)}${a.bs ? `${NL}[ ${mClean(a.bs, forWord, 32)} ]` : ''}`;
+                        md += `    ${aId}["${aLbl}"]\n`;
+                        md += `    style ${aId} fill:#f8fafc,stroke:${a.color || bt.stroke},stroke-width:2px,color:#0f172a\n`;
+                        if (k > 0) md += `    ${nodeId}_A${k - 1} --> ${aId}\n`;
+                    });
+                    md += `  end\n`;
+                    md += `  style SG_${nodeId} fill:${bt.sgFill},stroke:${bt.stroke},stroke-width:2px,color:${bt.text}\n`;
+                    return { inPort: `${nodeId}_A0`, outPort: `${nodeId}_A${acts.length - 1}` };
+                }
+                const label = `${B(`${code} • V${b.v}`)}${NL}${mClean(b.name, forWord, 34)}`;
+                md += `  ${nodeId}["${label}"]\n`;
+                md += `  style ${nodeId} fill:${bt.fill},stroke:${bt.stroke},stroke-width:2px,color:${bt.text}\n`;
+                return { inPort: nodeId, outPort: nodeId };
+            };
+
+            const calc = calcSOPaths(o);
+            const paths = calc.retainedPaths;
+            if (!paths.length) {
+                md += `  EMPTY["Aucun chemin retenu"]\n`;
+                md += `  style EMPTY fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a\n`;
+                addEdge('SR', 'EMPTY');
+                addEdge('EMPTY', 'ER');
+                return md;
             }
 
-            document.getElementById('graphModalTitle').textContent = `🗺️ Scénario Opérationnel SO${oi}`;
+            const hasE = calc.activeEntryIds.length > 0;
+            const hasX = calc.activeExploitIds.length > 0;
+            const hasI = calc.activeImpactIds.length > 0;
+
+            const ePorts = {};
+            const xPorts = {};
+            const iPorts = {};
+
+            if (hasE) {
+                // Émission des nœuds Parties Prenantes utilisés par les entrées actives
+                const ppEmitted = new Set();
+                calc.activeEntryIds.forEach(eId => {
+                    const ep = getEntryPPs(o, eId, ss);
+                    ep.ppIds.forEach(pid => {
+                        if (ppEmitted.has(pid)) return;
+                        const p = D.pp.find(x => x.id === pid);
+                        if (!p) return;
+                        ppEmitted.add(pid);
+                        const pi = D.pp.indexOf(p) + 1;
+                        md += `  PP_${pid}["${B('PP' + pi)}${NL}${mClean(p.name, forWord, 30)}"]:::pp\n`;
+                        addEdge('SR', `PP_${pid}`);
+                    });
+                });
+                calc.activeEntryIds.forEach(eId => {
+                    const b = brickById(eId, 'entree');
+                    ePorts[eId] = emitBrick(`E_${eId}`, b);
+                    const ep = getEntryPPs(o, eId, ss);
+                    if (ep.direct) addEdge('SR', ePorts[eId].inPort);
+                    ep.ppIds.forEach(pid => { if (ppEmitted.has(pid)) addEdge(`PP_${pid}`, ePorts[eId].inPort); });
+                });
+            }
+
+            if (hasE && hasX && hasI) {
+                calc.activeImpactIds.forEach(iId => {
+                    iPorts[iId] = emitBrick(`I_${iId}`, brickById(iId, 'impact'));
+                });
+                // Factorisation exacte sur la couche centrale X (dédoublement minimal si contrainte croisée E ↔ I)
+                calc.activeExploitIds.forEach(xId => {
+                    const eToI = new Map();
+                    paths.filter(p => p.xId === xId).forEach(p => {
+                        if (!eToI.has(p.eId)) eToI.set(p.eId, new Set());
+                        eToI.get(p.eId).add(p.iId);
+                    });
+                    const groups = [];
+                    const sigMap = new Map();
+                    calc.activeEntryIds.forEach(eId => {
+                        if (!eToI.has(eId)) return;
+                        const iList = calc.activeImpactIds.filter(iId => eToI.get(eId).has(iId));
+                        const sig = iList.join(',');
+                        if (!sigMap.has(sig)) {
+                            const g = { eIds: [], iIds: iList };
+                            sigMap.set(sig, g);
+                            groups.push(g);
+                        }
+                        sigMap.get(sig).eIds.push(eId);
+                    });
+                    const xBrick = brickById(xId, 'exploitation');
+                    groups.forEach((g, gi) => {
+                        const xNodeId = groups.length === 1 ? `X_${xId}` : `X_${xId}_g${gi}`;
+                        const xp = emitBrick(xNodeId, xBrick);
+                        g.eIds.forEach(eId => addEdge(ePorts[eId].outPort, xp.inPort));
+                        g.iIds.forEach(iId => addEdge(xp.outPort, iPorts[iId].inPort));
+                    });
+                });
+                calc.activeImpactIds.forEach(iId => addEdge(iPorts[iId].outPort, 'ER'));
+            } else {
+                // 1 ou 2 couches actives : un DAG 1-nœud-par-brique est toujours mathématiquement exact
+                if (hasX) {
+                    calc.activeExploitIds.forEach(xId => {
+                        xPorts[xId] = emitBrick(`X_${xId}`, brickById(xId, 'exploitation'));
+                        if (!hasE) addEdge('SR', xPorts[xId].inPort);
+                    });
+                }
+                if (hasI) {
+                    calc.activeImpactIds.forEach(iId => {
+                        iPorts[iId] = emitBrick(`I_${iId}`, brickById(iId, 'impact'));
+                        if (!hasE && !hasX) addEdge('SR', iPorts[iId].inPort);
+                    });
+                }
+                paths.forEach(p => {
+                    const seq = [
+                        p.eId ? ePorts[p.eId] : null,
+                        p.xId ? xPorts[p.xId] : null,
+                        p.iId ? iPorts[p.iId] : null
+                    ].filter(Boolean);
+                    for (let k = 0; k < seq.length - 1; k++) addEdge(seq[k].outPort, seq[k + 1].inPort);
+                    if (seq.length) addEdge(seq[seq.length - 1].outPort, 'ER');
+                });
+            }
+
+            return md;
+        }
+
+        async function genGraph(osId, mode = 'synth') {
+            const o = D.os.find(x => x.id === osId);
+            if (!o) return;
+            const oi = D.os.indexOf(o) + 1;
+            graphState = { type: 'os', id: osId, mode: mode === 'detail' ? 'detail' : 'synth' };
+            const isDetail = graphState.mode === 'detail';
+
+            const modeBar = document.getElementById('graphModeBar');
+            if (modeBar) {
+                modeBar.classList.remove('hidden');
+                const bs = document.getElementById('btnGraphSynth');
+                const bd = document.getElementById('btnGraphDetail');
+                if (bs) bs.className = 'px-2.5 py-1 rounded text-xs font-bold ' + (!isDetail ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-white');
+                if (bd) bd.className = 'px-2.5 py-1 rounded text-xs font-bold ' + (isDetail ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-white');
+            }
+
+            const md = buildSOMermaid(o, { detailed: isDetail, forWord: false });
+            const calc = calcSOPaths(o);
+            document.getElementById('graphModalTitle').textContent = `🗺️ Scénario Opérationnel SO${oi} (V${calc.effectiveV}) — ${isDetail ? 'Vue détaillée' : 'Vue synthétique'}`;
             const box = document.getElementById('graphBox');
             box.innerHTML = `<div class="inline-block text-left"><pre class="mermaid">${md}</pre></div>`;
             document.getElementById('graphModal').classList.add('active');
@@ -1407,6 +1959,10 @@ ${o.desc ? `<p class="text-white text-sm mb-2 bg-slate-800/50 p-2 rounded">${esc
             } catch (e) {
                 console.error(e);
             }
+        }
+
+        function switchGraphMode(mode) {
+            if (graphState.type === 'os' && graphState.id) genGraph(graphState.id, mode);
         }
 
         async function genGraphSS(ssId) {
@@ -1477,6 +2033,9 @@ ${o.desc ? `<p class="text-white text-sm mb-2 bg-slate-800/50 p-2 rounded">${esc
                 });
             }
 
+            graphState = { type: 'ss', id: ssId, mode: 'synth' };
+            const modeBar = document.getElementById('graphModeBar');
+            if (modeBar) modeBar.classList.add('hidden');
             document.getElementById('graphModalTitle').textContent = `🗺️ Scénario Stratégique SS${si}${s.desc ? ' — ' + trunc(s.desc, 60) : ''}`;
             const box = document.getElementById('graphBox');
             box.innerHTML = `<div class="inline-block text-left"><pre class="mermaid">${md}</pre></div>`;
@@ -1813,9 +2372,10 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 const ss = D.ss.find(s => s.id === o.ss);
                 const srList = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type : null; }).filter(Boolean).join(', ') : '?';
                 const erList = ss ? (ss.erIds || []).map(eid => { const f = D.fe.find(x => x.id === eid); return f ? trunc(f.desc, 20) : null; }).filter(Boolean).join(', ') : '?';
-                const g = ss ? parseInt(ss.g) : 1; const v = parseInt(o.v);
+                const g = ss ? parseInt(ss.g) : 1;
+                const v = calcSOPaths(o).effectiveV;
                 const lv = getRiskLevel(g, v);
-                return { id: o.id, i: i + 1, name: `${srList} → ${erList}`, desc: (o.desc || '').trim(), g, v, level: g * v, rank: lv.rank };
+                return { id: o.id, i: i + 1, name: `${srList} → ${erList}`, desc: (o.desc || '').trim() || soAutoSummary(o), g, v, level: g * v, rank: lv.rank };
             });
         }
 
@@ -1854,14 +2414,37 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 if (Array.isArray(s.erIds)) { const b = s.erIds.length; s.erIds = s.erIds.filter(id => feIds.has(id)); n += b - s.erIds.length; }
                 if (Array.isArray(s.ppIds)) { const b = s.ppIds.length; s.ppIds = s.ppIds.filter(id => ppIds.has(id)); n += b - s.ppIds.length; }
             });
+            const brickIdsByType = {
+                entree: new Set((D.bricks || []).filter(b => b.type === 'entree').map(b => b.id)),
+                exploitation: new Set((D.bricks || []).filter(b => b.type === 'exploitation').map(b => b.id)),
+                impact: new Set((D.bricks || []).filter(b => b.type === 'impact').map(b => b.id))
+            };
             D.os.forEach(o => {
-                if (Array.isArray(o.ppIds)) {
-                    const b = o.ppIds.length;
-                    o.ppIds = o.ppIds.filter(id => id === 'direct' || ppIds.has(id));
-                    if (o.ppIds.length !== b) { n += b - o.ppIds.length; if (!o.ppIds.length) o.ppIds = ['direct']; }
+                [['entryIds', 'entree'], ['exploitIds', 'exploitation'], ['impactIds', 'impact']].forEach(([f, t]) => {
+                    if (Array.isArray(o[f])) {
+                        const b = o[f].length;
+                        o[f] = o[f].filter(id => brickIdsByType[t].has(id));
+                        n += b - o[f].length;
+                    }
+                });
+                if (o.entryPP && typeof o.entryPP === 'object') {
+                    Object.keys(o.entryPP).forEach(k => {
+                        if (!brickIdsByType.entree.has(+k)) { delete o.entryPP[k]; n++; return; }
+                        if (Array.isArray(o.entryPP[k])) {
+                            const b = o.entryPP[k].length;
+                            o.entryPP[k] = o.entryPP[k].filter(id => id === 'direct' || ppIds.has(id));
+                            if (o.entryPP[k].length !== b) { n += b - o.entryPP[k].length; if (!o.entryPP[k].length) o.entryPP[k] = ['direct']; }
+                        }
+                    });
+                }
+                if (Array.isArray(o.excludedPaths)) {
+                    const validKeys = new Set(calcSOPaths(o).allPaths.map(p => p.key));
+                    const b = o.excludedPaths.length;
+                    o.excludedPaths = o.excludedPaths.filter(k => validKeys.has(k));
+                    n += b - o.excludedPaths.length;
                 }
             });
-            if (n > 0) { recomputeSSGravity(); save(); render(); alert(n + ' référence(s) orpheline(s) nettoyée(s) — exportez le JSON pour conserver la correction.'); }
+            if (n > 0) { recomputeSSGravity(); recomputeOSLikelihood(); save(); render(); alert(n + ' référence(s) orpheline(s) nettoyée(s) — exportez le JSON pour conserver la correction.'); }
             else alert('Aucune référence orpheline à nettoyer.');
         }
 
@@ -1906,8 +2489,17 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             });
             D.os.forEach((o, i) => {
                 if (!D.ss.some(s => s.id === o.ss)) cohIssues.push({ s: 'crit', t: `SO${i + 1} — scénario opérationnel orphelin (SS lié supprimé)` });
-                const deadPp = (o.ppIds || []).filter(id => id !== 'direct' && !D.pp.some(p => p.id === id)).length;
+                const deadBricks = (o.entryIds || []).filter(id => !brickById(id, 'entree')).length
+                    + (o.exploitIds || []).filter(id => !brickById(id, 'exploitation')).length
+                    + (o.impactIds || []).filter(id => !brickById(id, 'impact')).length;
+                if (deadBricks) cohIssues.push({ s: 'warn', c: true, t: `SO${i + 1} — référence ${deadBricks} brique(s) supprimée(s)` });
+                const deadPp = Object.values(o.entryPP || {}).flat().filter(id => id !== 'direct' && !D.pp.some(p => p.id === id)).length;
                 if (deadPp) cohIssues.push({ s: 'warn', c: true, t: `SO${i + 1} — référence ${deadPp} partie(s) prenante(s) supprimée(s)` });
+                const calc = calcSOPaths(o);
+                if (!calc.retainedPaths.length) cohIssues.push({ s: 'warn', t: `SO${i + 1} — aucun chemin d'attaque retenu (${calc.allPaths.length ? 'tous exclus' : 'aucune brique sélectionnée'})` });
+            });
+            (D.bricks || []).forEach(b => {
+                if (brickUsageCount(b.id) === 0) cohIssues.push({ s: 'info', t: `${brickCode(b)} (${b.name}) — brique opérationnelle non utilisée dans un scénario opérationnel` });
             });
             risks.forEach(r => {
                 if (r.rank >= 3 && !D.measures.some(m => (m.riskIds || []).includes(r.id)) && !D.risquesResiduels.some(rr => rr.riskId === r.id)) {
@@ -2077,8 +2669,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
         function delSS(id) { if (confirm('Supprimer ce scénario stratégique ?')) { D.ss = D.ss.filter(x => x.id !== id); save(); render(); } }
 
-        function delOS(id) { if (confirm('Supprimer ce scénario opérationnel (et ses actions MITRE) ?')) { D.os = D.os.filter(x => x.id !== id); save(); render(); } }
-        function updateActionBS(osId, ai, val) { const o = D.os.find(x => x.id === osId); if (o && o.actions[ai]) o.actions[ai].bs = val; save(); }
+        function delOS(id) { if (confirm('Supprimer ce scénario opérationnel ?')) { D.os = D.os.filter(x => x.id !== id); openSODetails.delete(id); save(); render(); } }
 
         function addMeasure() {
             const m = sanitizeStr(document.getElementById('mM').value.trim(), 500); if (!m) return alert('Mesure requise'); if (hasInjection(m)) return alert('Caractères non autorisés');
@@ -2226,17 +2817,212 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             editT = 'os';
             const isNew = !id;
             editI = isNew ? null : id;
-            const item = isNew ? { ss: '', v: '1', desc: '', ppIds: ['direct'], actions: [] } : D.os.find(x => x.id === id);
-            document.getElementById('editTitle').textContent = isNew ? 'Créer Scénario Opérationnel' : 'Modifier Scénario Opérationnel';
+            const src = isNew ? null : D.os.find(x => x.id === id);
+            osModalDraft = {
+                ss: src ? src.ss : (D.ss.length === 1 ? D.ss[0].id : ''),
+                desc: src ? (src.desc || '') : '',
+                entryIds: [...(src?.entryIds || [])],
+                exploitIds: [...(src?.exploitIds || [])],
+                impactIds: [...(src?.impactIds || [])],
+                entryPP: JSON.parse(JSON.stringify(src?.entryPP || {})),
+                excludedPaths: [...(src?.excludedPaths || [])],
+                vOverride: src ? (src.vOverride || '') : ''
+            };
+            const box = document.getElementById('editModalBox');
+            if (box) { box.classList.remove('max-w-lg', 'w-full'); box.classList.add('max-w-4xl', 'w-11/12'); }
+            document.getElementById('editTitle').textContent = isNew ? 'Créer Scénario Opérationnel (Graphe)' : `Modifier Scénario Opérationnel SO${D.os.indexOf(src) + 1}`;
+
+            const renderPickerCol = (typeKey, field) => {
+                const bt = BRICK_TYPES[typeKey];
+                const list = (D.bricks || []).filter(b => b.type === typeKey);
+                const selected = osModalDraft[field] || [];
+                return `<div class="bg-slate-900 border border-slate-700 rounded-lg p-2.5">
+                    <div class="text-xs font-bold text-white mb-1.5 flex items-center justify-between">
+                        <span>${bt.icon} ${bt.label}${typeKey !== 'entree' ? ' <span class="text-slate-500 font-normal">(opt.)</span>' : ''}</span>
+                        <span class="text-[10px] text-slate-400">${list.length}</span>
+                    </div>
+                    <div class="max-h-36 overflow-y-auto space-y-1">
+                        ${list.length ? list.map((b, i) => {
+                            const checked = selected.includes(b.id) ? 'checked' : '';
+                            const vc = BDC.vrais[sanitizeNum(b.v) - 1]?.c || '#666';
+                            return `<label class="flex items-center justify-between gap-1.5 text-xs text-white py-1 px-1.5 rounded hover:bg-slate-800 cursor-pointer">
+                                <span class="flex items-center gap-1.5 min-w-0">
+                                    <input type="checkbox" value="${b.id}" ${checked} onchange="toggleOSModalBrick('${field}',${b.id},this.checked)">
+                                    <span class="font-mono font-bold shrink-0" style="color:${bt.color}">${bt.prefix}${i + 1}</span>
+                                    <span class="truncate" title="${esc(b.name)}">${esc(b.name)}</span>
+                                </span>
+                                <span class="badge text-[10px] shrink-0" style="background:${vc}25;color:${vc}">V${b.v}</span>
+                            </label>`;
+                        }).join('') : `<div class="text-slate-500 text-[11px] py-2 text-center">Aucune brique ${bt.short.toLowerCase()}</div>`}
+                    </div>
+                </div>`;
+            };
+
             document.getElementById('editBody').innerHTML = `<div class="space-y-3">
-<div><label class="text-slate-400 text-xs">Scénario Stratégique</label><select id="eSS" onchange="renderOSPP('eSS','eOSPPBox');checkPPThreat('eSS','eV','eOSWarning')" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1"><option value="">-- Choisir --</option>${D.ss.map((s, i) => `<option value="${s.id}" ${s.id == item.ss ? 'selected' : ''}>SS${i + 1} - ${esc(s.desc)}</option>`).join('')}</select></div>
-<div><label class="text-slate-400 text-xs">Vraisemblance</label><select id="eV" onchange="checkPPThreat('eSS', 'eV', 'eOSWarning')" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1">${BDC.vrais.map(v => `<option value="${v.id.charAt(1)}" ${v.id.charAt(1) == item.v ? 'selected' : ''}>${v.id} - ${v.n}</option>`).join('')}</select></div>
-<div id="eOSWarning" class="text-orange-400 text-xs mt-1 hidden"></div>
-<div id="eOSPPBox" class="bg-slate-900 border border-slate-600 rounded-lg p-2 mt-1"></div>
-<div><label class="text-slate-400 text-xs">Description</label><textarea id="eDesc" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1" rows="2">${esc(item.desc || '')}</textarea></div>
-</div>`;
+                <div class="grid md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-slate-400 text-xs">Scénario Stratégique *</label>
+                        <select id="eSS" onchange="osModalDraft.ss=+this.value||'';refreshOSModalDynamic()" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1">
+                            <option value="">-- Choisir --</option>
+                            ${D.ss.map((s, i) => `<option value="${s.id}" ${s.id == osModalDraft.ss ? 'selected' : ''}>SS${i + 1} - ${esc(trunc(s.desc, 65))}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-slate-400 text-xs">Description globale <span class="text-slate-500">(optionnelle)</span></label>
+                        <input type="text" id="eDesc" oninput="osModalDraft.desc=this.value" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1" value="${esc(osModalDraft.desc)}" placeholder="Résumé global du scénario opérationnel...">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                    ${renderPickerCol('entree', 'entryIds')}
+                    ${renderPickerCol('exploitation', 'exploitIds')}
+                    ${renderPickerCol('impact', 'impactIds')}
+                </div>
+                <div id="osModalDynamic" class="space-y-3"></div>
+            </div>`;
             document.getElementById('editModal').classList.add('active');
-            setTimeout(() => { renderOSPP('eSS', 'eOSPPBox'); checkPPThreat('eSS', 'eV', 'eOSWarning'); }, 10);
+            refreshOSModalDynamic();
+        }
+
+        function toggleOSModalBrick(field, brickId, checked) {
+            if (!osModalDraft) return;
+            const arr = osModalDraft[field] || [];
+            if (checked) { if (!arr.includes(brickId)) arr.push(brickId); }
+            else { osModalDraft[field] = arr.filter(x => x !== brickId); }
+            // Prune stale exclusions that no longer exist
+            const validKeys = new Set(calcSOPaths(osModalDraft).allPaths.map(p => p.key));
+            osModalDraft.excludedPaths = (osModalDraft.excludedPaths || []).filter(k => validKeys.has(k));
+            refreshOSModalDynamic();
+        }
+
+        function toggleOSModalEntryPP(eId, val, checked) {
+            if (!osModalDraft) return;
+            const ss = D.ss.find(s => s.id === +osModalDraft.ss);
+            const cur = getEntryPPs(osModalDraft, eId, ss);
+            let direct = cur.direct;
+            let pps = [...cur.ppIds];
+            if (val === 'direct') {
+                direct = checked;
+                if (!direct && pps.length === 0) direct = true;
+            } else {
+                const pid = +val;
+                if (checked) {
+                    if (!pps.includes(pid)) pps.push(pid);
+                    direct = false;
+                } else {
+                    pps = pps.filter(x => x !== pid);
+                    if (pps.length === 0) direct = true;
+                }
+            }
+            const next = [];
+            if (direct) next.push('direct');
+            pps.forEach(pid => next.push(pid));
+            osModalDraft.entryPP[String(eId)] = next;
+            refreshOSModalDynamic();
+        }
+
+        function toggleOSModalPath(key, retained) {
+            if (!osModalDraft) return;
+            const list = osModalDraft.excludedPaths || [];
+            if (retained) osModalDraft.excludedPaths = list.filter(k => k !== key);
+            else if (!list.includes(key)) list.push(key);
+            refreshOSModalDynamic();
+        }
+
+        function setOSModalPathsPreset(preset) {
+            if (!osModalDraft) return;
+            const calc = calcSOPaths(osModalDraft);
+            if (preset === 'all') osModalDraft.excludedPaths = [];
+            else if (preset === 'noV1') osModalDraft.excludedPaths = calc.allPaths.filter(p => p.v <= 1).map(p => p.key);
+            else if (preset === 'invert') {
+                const cur = new Set(osModalDraft.excludedPaths || []);
+                osModalDraft.excludedPaths = calc.allPaths.filter(p => !cur.has(p.key)).map(p => p.key);
+            }
+            refreshOSModalDynamic();
+        }
+
+        function refreshOSModalDynamic() {
+            const box = document.getElementById('osModalDynamic');
+            if (!box || !osModalDraft) return;
+            const ss = D.ss.find(s => s.id === +osModalDraft.ss);
+            const ssPPs = (ss?.ppIds || []).map(pid => D.pp.find(p => p.id === pid)).filter(Boolean);
+            const calc = calcSOPaths(osModalDraft);
+
+            // 1. Parties Prenantes par brique d'Entrée (si le SS comporte des PP)
+            let ppHtml = '';
+            if (ssPPs.length && calc.eIds.length) {
+                ppHtml = `<div class="bg-slate-900/70 border border-slate-700 rounded-lg p-2.5">
+                    <div class="text-xs font-bold text-cyan-400 mb-1.5">👥 Vecteur d'accès par brique d'Entrée (Direct / Parties Prenantes du SS)</div>
+                    <div class="space-y-1.5">
+                    ${calc.eIds.map(eId => {
+                        const b = brickById(eId, 'entree');
+                        const ep = getEntryPPs(osModalDraft, eId, ss);
+                        return `<div class="flex items-center gap-3 flex-wrap text-xs bg-slate-800/60 rounded px-2 py-1">
+                            <span class="font-mono font-bold text-red-400 shrink-0">${brickCode(b)}: ${esc(trunc(b.name, 26))}</span>
+                            <label class="flex items-center gap-1 text-cyan-300 cursor-pointer"><input type="checkbox" ${ep.direct ? 'checked' : ''} onchange="toggleOSModalEntryPP(${eId},'direct',this.checked)"> Direct</label>
+                            ${ssPPs.map(p => {
+                                const pi = D.pp.indexOf(p) + 1;
+                                const chk = ep.ppIds.includes(p.id) ? 'checked' : '';
+                                return `<label class="flex items-center gap-1 text-white cursor-pointer"><input type="checkbox" ${chk} onchange="toggleOSModalEntryPP(${eId},${p.id},this.checked)"> PP${pi}: ${esc(trunc(p.name, 22))}</label>`;
+                            }).join('')}
+                        </div>`;
+                    }).join('')}
+                    </div>
+                </div>`;
+            }
+
+            // 2. Matrice des combinaisons & exclusions
+            const pathsHtml = `<div class="bg-slate-900/70 border border-slate-700 rounded-lg p-2.5">
+                <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                    <div class="text-xs font-bold text-white">🔀 Combinaisons générées : <span class="${calc.retainedPaths.length ? 'text-green-400' : 'text-red-400'}">${calc.retainedPaths.length}</span> / ${calc.allPaths.length} retenue${calc.allPaths.length > 1 ? 's' : ''} <span class="text-slate-500 font-normal">(décochez pour exclure)</span></div>
+                    ${calc.allPaths.length ? `<div class="flex gap-1">
+                        <button type="button" onclick="setOSModalPathsPreset('all')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-green-300 border border-slate-600">Tout retenir</button>
+                        <button type="button" onclick="setOSModalPathsPreset('noV1')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-orange-300 border border-slate-600">Exclure V1</button>
+                        <button type="button" onclick="setOSModalPathsPreset('invert')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Inverser</button>
+                    </div>` : ''}
+                </div>
+                ${calc.allPaths.length ? `<div class="max-h-48 overflow-y-auto space-y-1">
+                    ${calc.allPaths.map(p => {
+                        const vc = BDC.vrais[p.v - 1]?.c || '#666';
+                        const chain = p.bricks.map(b => `<span class="font-mono font-bold" style="color:${BRICK_TYPES[b.type].color}">${brickCode(b)}</span> ${esc(trunc(b.name, 26))} <span class="text-slate-500 text-[10px]">(V${b.v})</span>`).join(' <span class="text-slate-500">→</span> ');
+                        return `<label class="flex items-center justify-between gap-2 px-2 py-1 rounded text-xs cursor-pointer hover:bg-slate-800 ${p.excluded ? 'opacity-45 bg-slate-950/40' : 'bg-slate-800/50'}">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <input type="checkbox" ${p.excluded ? '' : 'checked'} onchange="toggleOSModalPath('${p.key}',this.checked)">
+                                <span class="${p.excluded ? 'line-through text-slate-400' : 'text-white'}">${chain}</span>
+                            </span>
+                            <span class="badge shrink-0" style="background:${vc}25;color:${vc}">min = V${p.v}</span>
+                        </label>`;
+                    }).join('')}
+                </div>` : '<div class="text-slate-500 text-xs py-2 text-center">Sélectionnez au moins une brique ci-dessus pour générer les chemins d\'attaque.</div>'}
+            </div>`;
+
+            // 3. Vraisemblance globale calculée (max des chemins retenus) + surcharge optionnelle + alerte PP Danger
+            const vEff = calc.effectiveV;
+            const vcEff = BDC.vrais[vEff - 1]?.c || '#666';
+            const usedPP = getOSUsedPPs(osModalDraft, ss);
+            const hasDangerPP = usedPP.ppIds.some(pid => { const p = D.pp.find(x => x.id === pid); return p && ppEffectiveThreat(p) >= 2; });
+            const ppWarn = hasDangerPP && vEff <= 2
+                ? '<div class="text-orange-400 text-xs mt-2">⚠️ Attention : Vraisemblance faible face à une Partie Prenante évaluée en zone « Danger ».</div>'
+                : '';
+
+            const vHtml = `<div class="bg-slate-900/70 border border-slate-700 rounded-lg p-2.5">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-400">Vraisemblance du SO :</span>
+                        <span class="badge text-white text-xs" style="background:${vcEff}">V${vEff} — ${BDC.vrais[vEff - 1]?.n || '?'}</span>
+                        <span class="text-[11px] text-slate-400">${calc.autoV ? `(max des chemins retenus = V${calc.autoV})` : '(aucun chemin retenu)'}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-slate-400 text-xs">Ajustement :</label>
+                        <select id="eVOverride" onchange="osModalDraft.vOverride=this.value;refreshOSModalDynamic()" class="bg-slate-800 border border-slate-600 rounded px-2 py-1 text-white text-xs">
+                            <option value="" ${!osModalDraft.vOverride ? 'selected' : ''}>Automatique ${calc.autoV ? `(V${calc.autoV})` : ''}</option>
+                            ${BDC.vrais.map(v => `<option value="${v.id.charAt(1)}" ${osModalDraft.vOverride == v.id.charAt(1) ? 'selected' : ''} style="color:${v.c}">Forcer ${v.id} - ${v.n}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+                ${ppWarn}
+            </div>`;
+
+            box.innerHTML = ppHtml + pathsHtml + vHtml;
         }
 
         function editMeasure(id) {
@@ -2293,22 +3079,48 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     D.ss.push({ id: gid(), srIds, ppIds, erIds, g: String(calcSSGravity(erIds)), desc });
                 }
             }
+            else if (editT === 'brick') {
+                const name = sanitizeStr(document.getElementById('bName').value.trim(), 120);
+                if (!name) return alert('Le nom de la brique est requis');
+                if (hasInjection(name)) return alert('Caractères non autorisés');
+                const desc = sanitizeStr(document.getElementById('bDesc').value.trim(), 1000);
+                if (hasInjection(desc)) return alert('Caractères non autorisés');
+                const type = document.getElementById('bType').value;
+                const v = String(sanitizeNum(document.getElementById('bV').value, 1, 4));
+                if (editI) {
+                    const item = brickById(editI);
+                    if (!item) return;
+                    if (!brickUsageCount(item.id) && BRICK_TYPES[type]) item.type = type;
+                    item.name = name; item.desc = desc; item.v = v;
+                    recomputeOSLikelihood();
+                } else {
+                    D.bricks.push({ id: gid(), type: BRICK_TYPES[type] ? type : 'entree', name, desc, v, actions: [] });
+                }
+            }
             else if (editT === 'os') {
-                const ss = +document.getElementById('eSS').value;
+                const ss = +osModalDraft?.ss;
                 if (!ss) return alert('Scénario stratégique requis');
-                const ppBox = document.getElementById('eOSPPBox');
-                const direct = ppBox?.querySelector('.osPPDirect')?.checked;
-                let ppIds = [...ppBox.querySelectorAll('.osPP:checked')].map(c => +c.value);
-                if (direct) ppIds.unshift('direct');
-                else if (ppIds.length === 0) ppIds.unshift('direct');
+                const desc = sanitizeStr((document.getElementById('eDesc')?.value || '').trim(), 1000);
+                if (hasInjection(desc)) return alert('Caractères non autorisés');
+                const calc = calcSOPaths(osModalDraft);
+                if (!calc.allPaths.length && !confirm('Aucune brique sélectionnée pour ce scénario opérationnel. Enregistrer quand même ?')) return;
+                if (calc.allPaths.length && !calc.retainedPaths.length && !confirm('Tous les chemins sont exclus (0 chemin retenu). Enregistrer quand même ?')) return;
+                const payload = {
+                    ss,
+                    desc,
+                    entryIds: [...calc.eIds],
+                    exploitIds: [...calc.xIds],
+                    impactIds: [...calc.iIds],
+                    entryPP: JSON.parse(JSON.stringify(osModalDraft.entryPP || {})),
+                    excludedPaths: [...(osModalDraft.excludedPaths || [])],
+                    vOverride: osModalDraft.vOverride ? String(sanitizeNum(osModalDraft.vOverride, 1, 4)) : '',
+                    v: String(calc.effectiveV)
+                };
                 if (editI) {
                     const item = D.os.find(x => x.id === editI);
-                    item.ss = ss;
-                    item.v = document.getElementById('eV').value;
-                    item.desc = sanitizeStr(document.getElementById('eDesc').value, 1000);
-                    item.ppIds = ppIds;
+                    Object.assign(item, payload);
                 } else {
-                    D.os.push({ id: gid(), ss: ss, v: document.getElementById('eV').value, desc: sanitizeStr(document.getElementById('eDesc').value, 1000), ppIds: ppIds, actions: [] });
+                    D.os.push({ id: gid(), ...payload });
                 }
             }
             else if (editT === 'measure') { const item = D.measures.find(x => x.id === editI); const m = sanitizeStr(document.getElementById('eMeasure').value.trim(), 500); if (!m || hasInjection(m)) return alert('Mesure invalide'); item.riskIds = [...document.querySelectorAll('.eRisk:checked')].map(c => +c.value); item.cat = document.getElementById('eCat').value; item.measure = m; item.resp = sanitizeStr(document.getElementById('eResp').value, 100); item.jalon = sanitizeNum(document.getElementById('eJalon').value); }
@@ -2342,7 +3154,12 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             }
             closeEdit(); save(); render();
         }
-        function closeEdit() { document.getElementById('editModal').classList.remove('active'); editT = editI = null; }
+        function closeEdit() {
+            document.getElementById('editModal').classList.remove('active');
+            const box = document.getElementById('editModalBox');
+            if (box) { box.classList.remove('max-w-4xl', 'w-11/12'); box.classList.add('max-w-lg', 'w-full'); }
+            editT = editI = osModalDraft = null;
+        }
 
 
         // ============ WORD EXPORT ============
@@ -2886,86 +3703,55 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 }
 
                 // Tableau SO :
-                // Chaque scénario est un bloc indivisible (titre + chaîne + desc + graphe + tableau MITRE)
+                // Chaque scénario est un bloc indivisible (titre + chaîne + desc + graphe + tableau 3 briques)
                 // sans saut de page forcé : si 2 scénarios courts tiennent sur la même page, Word les regroupe ;
                 // sinon tout le bloc bascule d'un tenant sur la page suivante. Le graphe profite de toute la
-                // hauteur utile restante (A4 - texte - tableau MITRE) sans agrandir artificiellement les petits graphes.
+                // hauteur utile restante (A4 - texte - tableau) sans agrandir artificiellement les petits graphes.
                 children.push(new Paragraph({
                     keepNext: Boolean(D.os.length),
                     spacing: { before: 300, after: 80 },
                     children: [new TextRun({ text: '4.1 Scénarios Opérationnels détaillés', bold: true, size: 26, color: '1E40AF' })]
                 }));
                 if (D.os.length) {
+                    const useDetailedWord = Boolean(D.meta.wordDetailedGraphs);
                     for (let i = 0; i < D.os.length; i++) {
                         const o = D.os[i];
                         const ss = D.ss.find(s => s.id === o.ss);
                         const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
+                        const calc = calcSOPaths(o);
+                        const vEff = calc.effectiveV;
                         const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type + (r.objs && r.objs.length ? ` (OV: ${r.objs.join(', ')})` : '') : ''; }).filter(Boolean).join(' | ') : 'Source Inconnue';
-                        const osPPList = (o.ppIds || []).filter(pid => pid !== 'direct');
-                        const directLabel = (o.ppIds || []).includes('direct') || !osPPList.length ? 'Direct' : '';
-                        const ppCodes = [directLabel, ...osPPList.map(pid => D.pp.find(x => x.id === pid)?.name || '')].filter(Boolean).join(' | ');
+                        const usedPP = getOSUsedPPs(o, ss);
+                        const ppCodes = [usedPP.direct ? 'Direct' : null, ...usedPP.ppIds.map(pid => D.pp.find(x => x.id === pid)?.name || '')].filter(Boolean).join(' | ') || 'Direct';
                         const erCodes = ss ? (ss.erIds || []).map(eid => D.fe.find(x => x.id === eid)?.desc || '').filter(Boolean).join(' | ') : 'Événement Redouté';
                         const traceTxt = `${srCodes}  →  ${ppCodes}  →  ${erCodes}`;
-                        const vc = BDC.vrais[parseInt(o.v) - 1]?.c?.replace('#', '') || '666666';
+                        const vc = BDC.vrais[vEff - 1]?.c?.replace('#', '') || '666666';
 
-                        const phases = [[], [], [], []];
-                        (o.actions || []).forEach(a => { phases[mitrePhase(a.tactic)].push(a); });
+                        const activeBricks = {
+                            entree: calc.activeEntryIds.map(id => brickById(id, 'entree')).filter(Boolean),
+                            exploitation: calc.activeExploitIds.map(id => brickById(id, 'exploitation')).filter(Boolean),
+                            impact: calc.activeImpactIds.map(id => brickById(id, 'impact')).filter(Boolean)
+                        };
+                        const hasAnyBrick = activeBricks.entree.length || activeBricks.exploitation.length || activeBricks.impact.length;
 
-                        // Pré-génération du graphe Mermaid PNG
+                        // Pré-génération du graphe Mermaid PNG (synthétique par défaut, détaillé si option activée)
                         let osPng = null;
                         if (window.mermaid) {
-                            const msr = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? wrapLabel(r.type, 40) + (r.objs && r.objs.length ? `\\n(OV: ${wrapLabel(r.objs.join(', '), 40)})` : '') : ''; }).filter(Boolean).join('\\n') : 'Source Inconnue';
-                            const mer = ss ? (ss.erIds || []).map(eid => wrapLabel(D.fe.find(x => x.id === eid)?.desc || '', 55)).filter(Boolean).join('\\n') : 'Événement Redouté';
-
-                            const osPP = (o.ppIds || []).filter(pid => pid !== 'direct');
-                            const mpp = osPP.map(pid => wrapLabel(D.pp.find(x => x.id === pid)?.name || '', 40)).filter(Boolean).join('\\n');
-                            const directEnabled = (o.ppIds || []).includes('direct') || !mpp;
-
-                            let md = "flowchart TD\n";
-                            md += `  classDef attack fill:#fee2e2,stroke:#ef4444,color:#7f1d1d;\n`;
-                            md += `  classDef impact fill:#fef3c7,stroke:#f59e0b,color:#92400e;\n`;
-
-                            md += `  SR["${msr.replace(/["']/g, '')}"]:::attack\n`;
-                            let prevPP = null;
-
-                            if (mpp) {
-                                md += `  PP["Via Parties Prenantes:\\n${mpp.replace(/["']/g, '')}"]\n`;
-                                md += `  style PP fill:#f8fafc,stroke:#0ea5e9,stroke-width:3px,color:#0f172a\n`;
-                                md += `  SR --> PP\n`;
-                                prevPP = "PP";
-                            }
-
-                            md += `  ER["${mer.replace(/["']/g, '')}"]:::impact\n`;
-                            if (o.actions && o.actions.length > 0) {
-                                const sortedActions = [...phases[0], ...phases[1], ...phases[2], ...phases[3]];
-
-                                if (directEnabled) md += `  SR --> A0\n`;
-                                if (prevPP) md += `  ${prevPP} --> A0\n`;
-
-                                sortedActions.forEach((a, k) => {
-                                    const label = `${wrapLabel(a.technique, 40)}${a.bs ? `\\n[ ${wrapLabel(a.bs, 35)} ]` : ''}`;
-                                    md += `  A${k}["${label.replace(/["']/g, '')}"]\n`;
-                                    md += `  style A${k} fill:#f8fafc,stroke:${a.color || '#64748b'},stroke-width:3px,color:#0f172a\n`;
-                                    if (k > 0) md += `  A${k - 1} --> A${k}\n`;
-                                });
-                                md += `  A${sortedActions.length - 1} --> ER\n`;
-                            } else {
-                                if (directEnabled) md += `  SR --> ER\n`;
-                                if (prevPP) md += `  ${prevPP} --> ER\n`;
-                            }
-
+                            const md = buildSOMermaid(o, { detailed: useDetailedWord, forWord: true });
                             try {
                                 osPng = await mermaidToPngSafe(md);
                             } catch (e) { console.warn('Erreur Mermaid export Word:', e); }
                         }
 
+                        const pathStat = calc.allPaths.length ? ` (${calc.retainedPaths.length}/${calc.allPaths.length} chemin${calc.retainedPaths.length > 1 ? 's' : ''} retenu${calc.retainedPaths.length > 1 ? 's' : ''})` : '';
                         children.push(new Paragraph({
                             keepNext: true,
                             shading: { fill: 'FFF7ED', type: ShadingType.CLEAR },
                             spacing: { before: i === 0 ? 120 : 260, after: 80 },
                             children: [
                                 new TextRun({ text: `  SO${i + 1} `, bold: true, size: 24, color: 'EA580C' }),
-                                new TextRun({ text: `(SS${ssi}) - Vraisemblance V${o.v}`, bold: true, size: 20, color: vc })
+                                new TextRun({ text: `(SS${ssi}) - Vraisemblance V${vEff}`, bold: true, size: 20, color: vc }),
+                                ...(pathStat ? [new TextRun({ text: pathStat, size: 18, color: '64748B' })] : [])
                             ]
                         }));
                         children.push(new Paragraph({
@@ -2983,13 +3769,17 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                         }));
 
                         if (osPng) {
-                            // Hauteur max adaptée à la page A4 diminuée du texte et du tableau MITRE 4 phases
-                            const maxActs = Math.max(1, ...phases.map(p => p.length));
-                            const maxBs = Math.max(0, ...phases.map(p => p.filter(a => a.bs).length));
-                            const estTableH = (o.actions && o.actions.length) ? (45 + maxActs * 26 + maxBs * 18 + 20) : 35;
+                            // Hauteur max adaptée à la page A4 diminuée du texte et du tableau des briques
+                            const colHeight = list => list.reduce((acc, b) => {
+                                const descLines = b.desc ? Math.ceil(b.desc.length / 40) * 16 : 0;
+                                const actsH = (b.actions || []).reduce((a2, act) => a2 + 18 + (act.bs ? 14 : 0), 0);
+                                return acc + 26 + descLines + actsH + 10;
+                            }, 0);
+                            const maxColH = Math.max(colHeight(activeBricks.entree), colHeight(activeBricks.exploitation), colHeight(activeBricks.impact), 40);
+                            const estTableH = hasAnyBrick ? Math.min(420, 45 + maxColH) : 35;
                             const estHeaderH = (i === 0 ? 45 : 0) + 45 + Math.max(1, Math.ceil(traceTxt.length / 95)) * 18 + 12 + (o.desc ? Math.max(1, Math.ceil(o.desc.length / 85)) * 20 + 15 : 0);
                             const MAX_W = 680;
-                            const MAX_H = Math.max(260, Math.min(720, 920 - estHeaderH - estTableH));
+                            const MAX_H = Math.max(240, Math.min(720, 920 - estHeaderH - estTableH));
                             let fw = osPng.w, fh = osPng.h;
                             const scale = Math.min(MAX_W / fw, MAX_H / fh, 1);
                             if (scale < 1) { fw = Math.round(fw * scale); fh = Math.round(fh * scale); }
@@ -3000,28 +3790,48 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                             }));
                         }
 
-                        if (o.actions && o.actions.length > 0) {
-                            const phaseCell = (acts) => {
-                                if (!acts.length) return cell('-', 25, { center: true, color: '94A3B8' });
-                                const paras = acts.map(a => new Paragraph({
-                                    spacing: { after: 80 },
-                                    children: [
-                                        new TextRun({ text: `• ${a.technique}`, bold: true, size: 18 }),
-                                        ...(a.bs ? [new TextRun({ text: `  [${a.bs}]`, size: 16, color: '475569', break: 1 })] : [])
-                                    ]
-                                }));
-                                return new TableCell({ borders, width: { size: 25, type: WidthType.PERCENTAGE }, margins: { top: 80, bottom: 80, left: 80, right: 80 }, children: paras });
+                        if (hasAnyBrick) {
+                            const brickColCell = (list, typeKey, w) => {
+                                if (!list.length) return cell('-', w, { center: true, color: '94A3B8' });
+                                const bt = BRICK_TYPES[typeKey];
+                                const paras = [];
+                                list.forEach((b, bi) => {
+                                    const code = brickCode(b);
+                                    paras.push(new Paragraph({
+                                        spacing: { before: bi > 0 ? 100 : 0, after: 30 },
+                                        children: [
+                                            new TextRun({ text: `${code} — ${b.name}`, bold: true, size: 18, color: bt.hex }),
+                                            new TextRun({ text: ` (V${b.v})`, bold: true, size: 16, color: BDC.vrais[sanitizeNum(b.v) - 1]?.c?.replace('#', '') || '666666' })
+                                        ]
+                                    }));
+                                    if (b.desc) {
+                                        paras.push(new Paragraph({
+                                            spacing: { after: 30 },
+                                            children: [new TextRun({ text: b.desc, italics: true, size: 16, color: '475569' })]
+                                        }));
+                                    }
+                                    (b.actions || []).forEach(a => {
+                                        paras.push(new Paragraph({
+                                            spacing: { after: 20 },
+                                            children: [
+                                                new TextRun({ text: `• ${a.technique}`, size: 16, color: '0F172A' }),
+                                                ...(a.bs ? [new TextRun({ text: ` [${a.bs}]`, size: 15, color: '64748B' })] : [])
+                                            ]
+                                        }));
+                                    });
+                                });
+                                return new TableCell({ borders, width: { size: w, type: WidthType.PERCENTAGE }, margins: { top: 80, bottom: 80, left: 80, right: 80 }, children: paras });
                             };
 
                             children.push(new Table({
                                 width: { size: 100, type: WidthType.PERCENTAGE },
                                 rows: [
-                                    new TableRow({ cantSplit: true, tableHeader: true, children: [hdrCell('CONNAÎTRE', 25, { keepNext: true }), hdrCell('RENTRER', 25, { keepNext: true }), hdrCell('TROUVER', 25, { keepNext: true }), hdrCell('EXPLOITER', 25, { keepNext: true })] }),
-                                    new TableRow({ cantSplit: true, children: [phaseCell(phases[0]), phaseCell(phases[1]), phaseCell(phases[2]), phaseCell(phases[3])] })
+                                    new TableRow({ cantSplit: true, tableHeader: true, children: [hdrCell('ENTRÉE', 33, { keepNext: true }), hdrCell('EXPLOITATION', 34, { keepNext: true }), hdrCell('EXFILTRATION / IMPACT', 33, { keepNext: true })] }),
+                                    new TableRow({ cantSplit: true, children: [brickColCell(activeBricks.entree, 'entree', 33), brickColCell(activeBricks.exploitation, 'exploitation', 34), brickColCell(activeBricks.impact, 'impact', 33)] })
                                 ]
                             }));
                         } else {
-                            children.push(new Paragraph({ children: [new TextRun({ text: 'Aucune action MITRE définie.', italics: true, color: '94A3B8' })] }));
+                            children.push(new Paragraph({ children: [new TextRun({ text: 'Aucune brique ou chemin retenu pour ce scénario.', italics: true, color: '94A3B8' })] }));
                         }
                     }
                 } else { children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun scénario opérationnel défini', italics: true, color: '64748B' })] })); }

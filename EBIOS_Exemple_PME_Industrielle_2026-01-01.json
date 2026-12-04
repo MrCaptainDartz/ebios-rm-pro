@@ -1,27 +1,32 @@
 {
   "meta": {
-    "studyName": "Exemple - PME Industrielle",
+    "studyName": "Exemple - PME Industrielle (IT/OT)",
     "organization": "Entreprise Exemple SAS",
-    "scope": "Système d'information du site de production - Infrastructure locale, ERP, applications métier, services cloud",
+    "scope": "Système d'information et réseau industriel (OT air-gappé) du site de production - ERP, serveurs, supervision SCADA et automates PLC",
     "date": "2026-01-01",
-    "version": "1.0",
-    "jalons": 4,
-    "lastSaved": "2026-12-03T08:19:16.995Z"
+    "version": "2.0",
+    "wordDetailedGraphs": false,
+    "lastSaved": "2026-12-04T10:30:00.000Z"
   },
   "missions": [
     {
       "id": 226,
-      "t": "test2"
+      "t": "Production industrielle continue et sûreté des installations"
+    },
+    {
+      "id": 227,
+      "t": "Protection des savoir-faire industriels et conformité réglementaire"
     }
   ],
   "bv": [
     {
       "id": 10,
-      "name": "Continuité d'activité",
-      "type": "Processus métier",
-      "desc": "Capacité à maintenir la production et les services aux clients",
-      "support": "ERP, Serveurs, Messagerie",
-      "owner": "Direction Générale"
+      "name": "Continuité d'activité et conduite procédé",
+      "type": "Infrastructure critique",
+      "desc": "Capacité à maintenir la production industrielle en toute sécurité",
+      "support": "ERP, Supervision SCADA, Poste ingénieur OT, Automate PLC, Serveurs",
+      "owner": "Direction Industrielle",
+      "mission": 226
     },
     {
       "id": 11,
@@ -30,16 +35,16 @@
       "desc": "Respect du RGPD et des obligations légales",
       "support": "Serveur fichiers, Active Directory, ERP",
       "owner": "DPO",
-      "mission": null
+      "mission": 227
     },
     {
       "id": 12,
-      "name": "Propriété intellectuelle",
+      "name": "Propriété intellectuelle (recettes & plans)",
       "type": "Propriété intellectuelle",
-      "desc": "Protection des savoir-faire et données stratégiques",
-      "support": "Serveur fichiers, NAS",
+      "desc": "Protection des savoir-faire, plans CAO et recettes industrielles",
+      "support": "Serveur fichiers, NAS, Poste ingénieur OT",
       "owner": "Direction Technique",
-      "mission": null
+      "mission": 227
     }
   ],
   "fe": [
@@ -53,7 +58,7 @@
     {
       "id": 21,
       "bv": 10,
-      "desc": "Panne prolongée des serveurs de production",
+      "desc": "Dégradation physique des équipements de production / risque sûreté",
       "g": "4",
       "impact": "Sécurité personnes"
     },
@@ -67,7 +72,7 @@
     {
       "id": 23,
       "bv": 12,
-      "desc": "Vol de propriété intellectuelle",
+      "desc": "Vol de propriété intellectuelle (recettes & plans)",
       "g": "3",
       "impact": "Financiers"
     }
@@ -83,13 +88,13 @@
       "id": 223,
       "ref": "ISO 27002",
       "status": "Partiel",
-      "gap": ""
+      "gap": "Segmentation IT/OT et contrôle supports amovibles à renforcer"
     },
     {
       "id": 225,
       "ref": "NIS2",
       "status": "En cours",
-      "gap": ""
+      "gap": "Journalisation OT et MCO fournisseurs"
     }
   ],
   "rs": [
@@ -97,10 +102,11 @@
       "id": 206,
       "type": "Crime organisé",
       "objs": [
-        "Déstabilisation"
+        "Espionnage",
+        "Chantage"
       ],
       "mot": "3",
-      "res": "2",
+      "res": "3",
       "retained": true
     },
     {
@@ -108,7 +114,7 @@
       "type": "Attaquant interne",
       "objs": [
         "Déstabilisation",
-        "Entrave"
+        "Sabotage"
       ],
       "mot": "3",
       "res": "2",
@@ -119,35 +125,20 @@
       "type": "État étranger",
       "objs": [
         "Espionnage",
-        "Pré-positionnement",
-        "Déstabilisation",
-        "Entrave",
-        "Idéologique",
-        "Sabotage",
-        "Chantage"
+        "Sabotage"
       ],
       "mot": "3",
-      "res": "2",
+      "res": "4",
       "retained": true
     },
     {
       "id": 216,
-      "type": "Crime organisé",
+      "type": "Amateur",
       "objs": [
-        "Espionnage"
+        "Atteinte image"
       ],
-      "mot": "3",
-      "res": "3",
-      "retained": false
-    },
-    {
-      "id": 217,
-      "type": "Crime organisé",
-      "objs": [
-        "Chantage"
-      ],
-      "mot": "3",
-      "res": "3",
+      "mot": "1",
+      "res": "1",
       "retained": false
     }
   ],
@@ -156,13 +147,17 @@
   "pp": [
     {
       "id": 70,
-      "name": "Prestataire IT",
+      "name": "Prestataire maintenance IT/OT",
       "cat": "Prestataires IT",
       "d": 3,
       "p": 3,
-      "m": 3,
-      "c": 3,
-      "zone": "sensible"
+      "m": 2,
+      "c": 2,
+      "measures": "Sas de décontamination USB et bastion télémaintenance",
+      "dRes": 3,
+      "pRes": 2,
+      "mRes": 3,
+      "cRes": 3
     },
     {
       "id": 71,
@@ -171,25 +166,24 @@
       "d": 3,
       "p": 2,
       "m": 4,
-      "c": 4,
-      "zone": "standard"
+      "c": 4
     },
     {
       "id": 72,
-      "name": "Fournisseurs",
+      "name": "Fournisseur automates OEM",
       "cat": "Fournisseurs",
-      "d": 2,
-      "p": 1,
+      "d": 3,
+      "p": 2,
       "m": 2,
-      "c": 3,
-      "zone": "standard"
+      "c": 3
     }
   ],
   "ss": [
     {
       "id": 91,
       "srIds": [
-        206
+        206,
+        210
       ],
       "ppIds": [
         70
@@ -198,53 +192,256 @@
         23
       ],
       "g": "3",
-      "desc": "Attaque sur le prestataire entraînant une fuite de données"
+      "desc": "Compromission directe ou via le prestataire entraînant le vol de propriété intellectuelle"
+    },
+    {
+      "id": 92,
+      "srIds": [
+        207,
+        210
+      ],
+      "ppIds": [
+        70,
+        72
+      ],
+      "erIds": [
+        21
+      ],
+      "g": "4",
+      "desc": "Sabotage des automates de production air-gappés provoquant une dégradation physique"
+    }
+  ],
+  "bricks": [
+    {
+      "id": 301,
+      "type": "entree",
+      "name": "Clé USB / PC maintenance (air-gap)",
+      "desc": "Introduction d'une charge malveillante dans le réseau OT isolé via un support amovible ou un PC portable de maintenance prestataire.",
+      "v": "3",
+      "actions": [
+        {
+          "source": "airgap",
+          "tactic": "Franchissement Air-Gap & Accès Physique",
+          "technique": "PC portable prestataire / ingénieur (pont air-gap)",
+          "color": "#ef4444",
+          "bs": "Poste ingénieur OT"
+        },
+        {
+          "source": "ics",
+          "tactic": "Initial Access (ICS)",
+          "technique": "Replication Through Removable Media (USB)",
+          "color": "#ef4444",
+          "bs": "Poste ingénieur OT"
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "type": "entree",
+      "name": "Phishing & rebond accès distant IT",
+      "desc": "Hameçonnage ciblé ou compromission des identifiants VPN / télémaintenance permettant de pénétrer le réseau bureautique.",
+      "v": "3",
+      "actions": [
+        {
+          "source": "it",
+          "tactic": "Reconnaissance",
+          "technique": "OSINT",
+          "color": "#64748b",
+          "bs": ""
+        },
+        {
+          "source": "it",
+          "tactic": "Initial Access",
+          "technique": "Phishing",
+          "color": "#ef4444",
+          "bs": "Serveurs"
+        }
+      ]
+    },
+    {
+      "id": 303,
+      "type": "entree",
+      "name": "Accès physique local armoire automate",
+      "desc": "Intrusion physique dans le local technique et connexion directe sur le port console / service d'un automate.",
+      "v": "1",
+      "actions": [
+        {
+          "source": "airgap",
+          "tactic": "Franchissement Air-Gap & Accès Physique",
+          "technique": "Accès physique local (armoire automate, baie, port console)",
+          "color": "#ef4444",
+          "bs": "Automate PLC"
+        }
+      ]
+    },
+    {
+      "id": 304,
+      "type": "exploitation",
+      "name": "Collecte discrète & vol d'identifiants",
+      "desc": "Une fois l'accès établi, l'attaquant élève ses privilèges, identifie les référentiels techniques et collecte les recettes et plans.",
+      "v": "3",
+      "actions": [
+        {
+          "source": "it",
+          "tactic": "Credential Access",
+          "technique": "Credential dump",
+          "color": "#ec4899",
+          "bs": "Active Directory"
+        },
+        {
+          "source": "it",
+          "tactic": "Collection",
+          "technique": "Data staged",
+          "color": "#a855f7",
+          "bs": "Serveur fichiers"
+        }
+      ]
+    },
+    {
+      "id": 305,
+      "type": "exploitation",
+      "name": "Reprogrammation automate & neutralisation sûreté",
+      "desc": "À partir du poste ingénieur OT, modification des seuils de procédé dans l'automate tout en masquant les alarmes opérateur.",
+      "v": "2",
+      "actions": [
+        {
+          "source": "ics",
+          "tactic": "Lateral Movement (ICS)",
+          "technique": "Program Download (vers PLC)",
+          "color": "#f59e0b",
+          "bs": "Automate PLC"
+        },
+        {
+          "source": "ics",
+          "tactic": "Inhibit Response Function (ICS)",
+          "technique": "Suppress Safety Instrumented System (SIS)",
+          "color": "#e11d48",
+          "bs": "Supervision SCADA"
+        },
+        {
+          "source": "ics",
+          "tactic": "Impair Process Control (ICS)",
+          "technique": "Modify Parameter (consignes / seuils)",
+          "color": "#dc2626",
+          "bs": "Automate PLC"
+        }
+      ]
+    },
+    {
+      "id": 306,
+      "type": "impact",
+      "name": "Exfiltration réseau vers Cloud / C2",
+      "desc": "Transfert chiffré des archives collectées vers une infrastructure externe contrôlée par l'attaquant.",
+      "v": "3",
+      "actions": [
+        {
+          "source": "it",
+          "tactic": "Exfiltration",
+          "technique": "Exfil to cloud",
+          "color": "#dc2626",
+          "bs": "NAS"
+        }
+      ]
+    },
+    {
+      "id": 307,
+      "type": "impact",
+      "name": "Exfiltration air-gap sur support amovible",
+      "desc": "Copie silencieuse des recettes sur la clé USB ou le PC de maintenance lors de son reconnexion ultérieure.",
+      "v": "2",
+      "actions": [
+        {
+          "source": "airgap",
+          "tactic": "Exfiltration Air-Gap & Sortie Physique",
+          "technique": "Exfiltration sur support amovible (clé USB, disque, PC maintenance)",
+          "color": "#a855f7",
+          "bs": "Poste ingénieur OT"
+        }
+      ]
+    },
+    {
+      "id": 308,
+      "type": "impact",
+      "name": "Emballement procédé & dégâts physiques",
+      "desc": "Mise hors enveloppe de sécurité des équipements provoquant surchauffe, casse matérielle et mise en danger des opérateurs.",
+      "v": "3",
+      "actions": [
+        {
+          "source": "ics",
+          "tactic": "Impact (ICS)",
+          "technique": "Damage to Property (dégâts physiques / matériels)",
+          "color": "#991b1b",
+          "bs": "Automate PLC"
+        },
+        {
+          "source": "ics",
+          "tactic": "Impact (ICS)",
+          "technique": "Loss of Safety (risque personnes / HSE)",
+          "color": "#991b1b",
+          "bs": "Supervision SCADA"
+        }
+      ]
     }
   ],
   "os": [
     {
       "id": 212,
       "ss": 91,
-      "v": "3",
-      "desc": "Un prestataire se fait attaqué par un groupe de criminel organisé dans le but de déployer  un malware permettant une exfiltration des données que l'entreprise a stocké chez le prestataire",
-      "actions": [
-        {
-          "tactic": "Reconnaissance",
-          "technique": "OSINT",
-          "v": 2,
-          "color": "#64748b"
-        },
-        {
-          "tactic": "Initial Access",
-          "technique": "Phishing",
-          "v": 2,
-          "color": "#ef4444"
-        },
-        {
-          "tactic": "Defense Evasion",
-          "technique": "Process injection",
-          "v": 2,
-          "color": "#06b6d4"
-        },
-        {
-          "tactic": "Credential Access",
-          "technique": "Credential dump",
-          "v": 2,
-          "color": "#ec4899",
-          "bs": "Serveur fichiers"
-        },
-        {
-          "tactic": "Exfiltration",
-          "technique": "Exfil to cloud",
-          "v": 2,
-          "color": "#dc2626",
-          "bs": "NAS"
-        }
+      "desc": "Vol de propriété intellectuelle soit par rebond IT avec exfiltration réseau, soit via support amovible prestataire en zone air-gap",
+      "entryIds": [
+        301,
+        302
       ],
-      "ppIds": [
-        "direct",
-        70
-      ]
+      "exploitIds": [
+        304
+      ],
+      "impactIds": [
+        306,
+        307
+      ],
+      "entryPP": {
+        "301": [
+          70
+        ],
+        "302": [
+          "direct",
+          70
+        ]
+      },
+      "excludedPaths": [
+        "301|304|306",
+        "302|304|307"
+      ],
+      "vOverride": "",
+      "v": "3"
+    },
+    {
+      "id": 213,
+      "ss": 92,
+      "desc": "Introduction d'une charge malveillante sur le réseau OT air-gappé menant à la reprogrammation d'automates et à des dégâts physiques",
+      "entryIds": [
+        301,
+        303
+      ],
+      "exploitIds": [
+        305
+      ],
+      "impactIds": [
+        308
+      ],
+      "entryPP": {
+        "301": [
+          70
+        ],
+        "303": [
+          "direct"
+        ]
+      },
+      "excludedPaths": [
+        "303|305|308"
+      ],
+      "vOverride": "",
+      "v": "2"
     }
   ],
   "measures": [
@@ -254,10 +451,33 @@
         212
       ],
       "cat": "protection",
-      "measure": "Chiffrement des backup chez le prestataire IT",
+      "measure": "Chiffrement des référentiels R&D et contrôle DLP des sorties réseau",
       "resp": "RSSI",
       "jalon": 2,
       "status": "ongoing"
+    },
+    {
+      "id": 237,
+      "riskIds": [
+        212,
+        213
+      ],
+      "cat": "protection",
+      "measure": "Station blanche de décontamination USB et durcissement des postes de maintenance prestataires",
+      "resp": "Resp. OT",
+      "jalon": 1,
+      "status": "todo"
+    },
+    {
+      "id": 238,
+      "riskIds": [
+        213
+      ],
+      "cat": "defense",
+      "measure": "Clé physique en mode RUN sur les automates et séparation matérielle du SIS",
+      "resp": "Resp. Automatisme",
+      "jalon": 1,
+      "status": "todo"
     }
   ],
   "erToSr": [
@@ -266,30 +486,44 @@
       "sr": 206
     },
     {
-      "er": 20,
-      "sr": 207
+      "er": 23,
+      "sr": 210
     },
     {
       "er": 21,
       "sr": 207
     },
     {
-      "er": 22,
+      "er": 21,
+      "sr": 210
+    },
+    {
+      "er": 20,
       "sr": 206
     },
     {
-      "er": 23,
-      "sr": 207
+      "er": 22,
+      "sr": 206
     }
   ],
   "risquesResiduels": [
     {
       "id": 236,
       "riskId": 212,
-      "gRes": 1,
-      "vRes": 3,
+      "gRes": 2,
+      "vRes": 2,
       "jalon": 2,
-      "justification": "Gravitié diminuée car export de donnée chiffrée, vraisemblance toujours aussi élevée",
+      "justification": "Chiffrement des plans R&D + station blanche USB diminuant vraisemblance et gravité",
+      "decision": "réduit",
+      "transferTarget": ""
+    },
+    {
+      "id": 239,
+      "riskId": 213,
+      "gRes": 3,
+      "vRes": 1,
+      "jalon": 1,
+      "justification": "Clé physique RUN + SIS indépendant + décontamination USB réduisent fortement le risque de sabotage",
       "decision": "réduit",
       "transferTarget": ""
     }
