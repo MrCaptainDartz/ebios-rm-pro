@@ -23,18 +23,18 @@ EBIOS RM Pro permet de mener une analyse de risques **EBIOS Risk Manager** compl
 
 | Vue | Contenu |
 |-----|---------|
-| **1. Cadrage** | Métadonnées projet, périmètre, missions, valeurs métier & biens supports, événements redoutés (`G1–G4`), socle de sécurité |
-| **2. Sources de Risque** | Sources de risque et objectifs visés (base ANSSI ou personnalisés), couples SR/OV (`M × R → pertinence`), matrice de liaison **ER ↔ Couples** |
-| **3. Scénarios Stratégiques** | Parties prenantes (`Menace = D×P / M×C`), mesures écosystème, réévaluation résiduelle et radar **Initial / Résiduel** ; scénarios stratégiques (gravité auto-calculée = max des ER liés) et graphe stratégique |
+| **1. Cadrage** | Métadonnées projet, périmètre, missions, valeurs métier & biens supports, événements redoutés (`G1–G4`, critères **DICP**), socle de sécurité |
+| **2. Sources de Risque** | Sources de risque et objectifs visés (base ANSSI ou personnalisés), couples stricts **1 SR ↔ 1 OV** (`M × R → pertinence` sur 4 niveaux + justification), matrice de liaison **ER ↔ Couples** |
+| **3. Scénarios Stratégiques** | Parties prenantes (`Menace = D×P / M×C`), mesures écosystème, réévaluation résiduelle et radar **Initial / Résiduel** ; scénarios stratégiques (directs, via PP ou mixtes, gravité = max des ER liés) et graphe stratégique |
 | **4a. Briques Opérationnelles** | Bibliothèque de sous-scénarios réutilisables en 3 couches (**Entrée**, **Exploitation**, **Exfiltration / Impact**), vraisemblance élémentaire `V1–V4`, actions issues de **MITRE ATT&CK ICS**, **Air-Gap & Physique**, **MITRE ATT&CK Enterprise** ou **libres**, bien support par action |
-| **4b. Scénarios Opérationnels** | Assemblage de briques 4a liées à un SS, choix des vecteurs d'accès (`Direct` / `PP`) par Entrée, génération combinatoire des chemins, exclusions en 1 clic, vraisemblance calculée (`min` en série, `max` en parallèle) avec ajustement manuel optionnel |
-| **5. Traitement** | Matrice EBIOS RM (G×V), plan PACS par jalons (`J1–J4`), risques résiduels multi-jalons (statut `Prévisionnel` / `Constaté`), décision de traitement (`Réduit`, `Accepté`, `Transféré`, `Évité`), comparaison avant/après |
+| **4b. Scénarios Opérationnels** | Assemblage de briques 4a liées à un SS, choix des vecteurs d'accès (`Direct` / `PP`) par Entrée, génération combinatoire des chemins, exclusions en 1 clic, vraisemblance calculée (`min` en série, `max` en parallèle) avec ajustement manuel et justification optionnelle |
+| **5. Traitement** | Matrice officielle **EBIOS RM ANSSI** (`G×V` à 3 niveaux : Faible / Moyen / Élevé), plan PACS par jalons (`J1–J4`) et origine (`Scénario`, `Socle`, `Écosystème`), risques résiduels multi-jalons (statut `Prévisionnel` / `Constaté`), décision de traitement (`Réduit`, `Accepté`, `Transféré`, `Évité`), comparaison avant/après |
 | **Dashboard** | Synthèse projet, indicateurs de couverture & traçabilité, contrôle de cohérence (avec nettoyage des orphelins), 4 graphiques Chart.js et matrices avant/après |
 
 ## ✨ Points forts
 
 - **Graphes d'attaque orthogonaux (Mermaid + ELK)** : vue synthétique par défaut et bascule vers la vue détaillée (actions internes & biens supports), factorisation exacte sans faux chemins.
-- **Export Word (`.docx`)** : rapport structuré intégrant les graphes en PNG haute définition (synthétiques + tableau des 3 couches par défaut, ou détaillés via `⚙️ Paramètres`).
+- **Export Word (`.docx`)** : rapport structuré intégrant les graphes en PNG haute définition (synthétiques par défaut, ou détaillés via `⚙️ Paramètres`).
 - **Ressources embarquées** : base de connaissances ANSSI et référentiels d'actions IT / OT-ICS / Air-Gap consultables à tout moment.
 
 ## 💾 Données & Sécurité

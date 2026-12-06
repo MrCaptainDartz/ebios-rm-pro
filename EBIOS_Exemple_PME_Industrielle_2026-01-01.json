@@ -3,7 +3,6 @@
     "studyName": "Exemple - PME Industrielle (IT/OT)",
     "organization": "Entreprise Exemple SAS",
     "scope": "Système d'information et réseau industriel (OT air-gappé) du site de production - ERP, serveurs, supervision SCADA et automates PLC",
-    "date": "2026-01-01",
     "version": "2.0",
     "wordDetailedGraphs": false,
     "lastSaved": "2026-12-04T10:30:00.000Z"
@@ -30,9 +29,9 @@
     },
     {
       "id": 11,
-      "name": "Conformité réglementaire",
+      "name": "Données RH et paie",
       "type": "Données perso",
-      "desc": "Respect du RGPD et des obligations légales",
+      "desc": "Gestion des dossiers salariés, paie et respect des obligations RGPD",
       "support": "Serveur fichiers, Active Directory, ERP",
       "owner": "DPO",
       "mission": 227
@@ -51,30 +50,34 @@
     {
       "id": 20,
       "bv": 10,
-      "desc": "Indisponibilité de l'ERP pendant plus de 48h",
+      "desc": "Arrêt prolongé de la conduite de production (> 48h)",
       "g": "4",
-      "impact": "Missions"
+      "impact": "Missions",
+      "dicp": ["D"]
     },
     {
       "id": 21,
       "bv": 10,
       "desc": "Dégradation physique des équipements de production / risque sûreté",
       "g": "4",
-      "impact": "Sécurité personnes"
+      "impact": "Sécurité personnes",
+      "dicp": ["I", "D"]
     },
     {
       "id": 22,
       "bv": 11,
       "desc": "Divulgation non autorisée des données RH",
       "g": "4",
-      "impact": "Juridiques"
+      "impact": "Juridiques",
+      "dicp": ["C"]
     },
     {
       "id": 23,
       "bv": 12,
       "desc": "Vol de propriété intellectuelle (recettes & plans)",
       "g": "3",
-      "impact": "Financiers"
+      "impact": "Financiers",
+      "dicp": ["C"]
     }
   ],
   "baseline": [
@@ -101,45 +104,47 @@
     {
       "id": 206,
       "type": "Crime organisé",
-      "objs": [
-        "Espionnage",
-        "Chantage"
-      ],
+      "obj": "Chantage",
       "mot": "3",
       "res": "3",
-      "retained": true
+      "retained": true,
+      "justif": "Campagnes ransomware actives sur le secteur industriel"
     },
     {
       "id": 207,
       "type": "Attaquant interne",
-      "objs": [
-        "Déstabilisation",
-        "Sabotage"
-      ],
+      "obj": "Sabotage",
       "mot": "3",
       "res": "2",
-      "retained": true
+      "retained": true,
+      "justif": "Accès physique et connaissance des automates OT"
     },
     {
       "id": 210,
       "type": "État étranger",
-      "objs": [
-        "Espionnage",
-        "Sabotage"
-      ],
+      "obj": "Espionnage",
       "mot": "3",
       "res": "4",
-      "retained": true
+      "retained": true,
+      "justif": "Savoir-faire industriel stratégique ciblé"
+    },
+    {
+      "id": 211,
+      "type": "État étranger",
+      "obj": "Sabotage",
+      "mot": "2",
+      "res": "4",
+      "retained": true,
+      "justif": "Capacité de pré-positionnement et d'entrave industrielle"
     },
     {
       "id": 216,
       "type": "Amateur",
-      "objs": [
-        "Atteinte image"
-      ],
+      "obj": "Atteinte image",
       "mot": "1",
       "res": "1",
-      "retained": false
+      "retained": false,
+      "justif": "Peu pertinent face au périmètre air-gappé"
     }
   ],
   "customSources": [],
@@ -191,6 +196,7 @@
       "erIds": [
         23
       ],
+      "direct": true,
       "g": "3",
       "desc": "Compromission directe ou via le prestataire entraînant le vol de propriété intellectuelle"
     },
@@ -198,7 +204,7 @@
       "id": 92,
       "srIds": [
         207,
-        210
+        211
       ],
       "ppIds": [
         70,
@@ -207,8 +213,9 @@
       "erIds": [
         21
       ],
+      "direct": true,
       "g": "4",
-      "desc": "Sabotage des automates de production air-gappés provoquant une dégradation physique"
+      "desc": "Sabotage des automates de production air-gappés (accès direct ou via prestataire/OEM) provoquant une dégradation physique"
     }
   ],
   "bricks": [
@@ -450,6 +457,7 @@
       "riskIds": [
         212
       ],
+      "origin": "scenario",
       "cat": "protection",
       "measure": "Chiffrement des référentiels R&D et contrôle DLP des sorties réseau",
       "resp": "RSSI",
@@ -462,8 +470,9 @@
         212,
         213
       ],
+      "origin": "ecosysteme",
       "cat": "protection",
-      "measure": "Station blanche de décontamination USB et durcissement des postes de maintenance prestataires",
+      "measure": "Station blanche de décontamination USB, bastion télémaintenance et durcissement des postes prestataires",
       "resp": "Resp. OT",
       "jalon": 1,
       "status": "todo"
@@ -473,11 +482,25 @@
       "riskIds": [
         213
       ],
+      "origin": "scenario",
       "cat": "defense",
       "measure": "Clé physique en mode RUN sur les automates et séparation matérielle du SIS",
       "resp": "Resp. Automatisme",
       "jalon": 1,
       "status": "todo"
+    },
+    {
+      "id": 240,
+      "riskIds": [
+        212,
+        213
+      ],
+      "origin": "socle",
+      "cat": "gouvernance",
+      "measure": "Renforcement de la segmentation IT/OT et journalisation OT (mise en conformité ISO 27002 / NIS2)",
+      "resp": "RSSI",
+      "jalon": 2,
+      "status": "ongoing"
     }
   ],
   "erToSr": [
@@ -495,7 +518,7 @@
     },
     {
       "er": 21,
-      "sr": 210
+      "sr": 211
     },
     {
       "er": 20,
