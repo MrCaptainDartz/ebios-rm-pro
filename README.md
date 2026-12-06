@@ -9,7 +9,7 @@
 
 ## 📋 Présentation
 
-EBIOS RM Pro permet de mener une analyse de risques **EBIOS Risk Manager** complète dans le navigateur, sans serveur et même hors connexion. Elle couvre les environnements **IT**, **OT / ICS**, **Air-Gap & Physique** ainsi que les actions métier personnalisées, et génère automatiquement les graphes d'attaque et le rapport Word.
+EBIOS RM Pro permet de mener une analyse de risques **EBIOS Risk Manager** complète dans le navigateur, sans serveur et même hors connexion. Elle couvre les environnements **IT**, **OT / ICS**, **Air-Gap & Physique** ainsi que les actions métier personnalisées, et génère automatiquement les graphes d'attaque et les rapports **Word (`.docx`)** et **PDF**.
 
 ## 🚀 Utilisation
 
@@ -28,13 +28,13 @@ EBIOS RM Pro permet de mener une analyse de risques **EBIOS Risk Manager** compl
 | **3. Scénarios Stratégiques** | Parties prenantes (`Menace = D×P / M×C`), mesures écosystème, réévaluation résiduelle et radar **Initial / Résiduel** ; scénarios stratégiques (directs, via PP ou mixtes, gravité = max des ER liés) et graphe stratégique |
 | **4a. Briques Opérationnelles** | Bibliothèque de sous-scénarios réutilisables en 3 couches (**Entrée**, **Exploitation**, **Exfiltration / Impact**), vraisemblance élémentaire `V1–V4`, actions issues de **MITRE ATT&CK ICS**, **Air-Gap & Physique**, **MITRE ATT&CK Enterprise** ou **libres**, bien support par action |
 | **4b. Scénarios Opérationnels** | Assemblage de briques 4a liées à un SS, choix des vecteurs d'accès (`Direct` / `PP`) par Entrée, génération combinatoire des chemins, exclusions en 1 clic, vraisemblance calculée (`min` en série, `max` en parallèle) avec ajustement manuel et justification optionnelle |
-| **5. Traitement** | Matrice officielle **EBIOS RM ANSSI** (`G×V` à 3 niveaux : Faible / Moyen / Élevé), plan PACS par jalons (`J1–J4`) et origine (`Scénario`, `Socle`, `Écosystème`), risques résiduels multi-jalons (statut `Prévisionnel` / `Constaté`), décision de traitement (`Réduit`, `Accepté`, `Transféré`, `Évité`), comparaison avant/après |
+| **5. Traitement** | Matrices **Avant / Après** côte à côte (matrice officielle **EBIOS RM ANSSI** `G×V` à 3 niveaux : Faible / Moyen / Élevé), plan PACS trié et filtrable par jalon (`J1–J4`) et statut avec origine (`Scénario`, `Socle`, `Écosystème`), risques résiduels multi-jalons avec rappel des mesures PACS associées, statut `Prévisionnel` / `Constaté` et décision de traitement (`Réduit`, `Accepté`, `Transféré`, `Évité`) |
 | **Dashboard** | Synthèse projet, indicateurs de couverture & traçabilité, contrôle de cohérence (avec nettoyage des orphelins), 4 graphiques Chart.js et matrices avant/après |
 
 ## ✨ Points forts
 
 - **Graphes d'attaque orthogonaux (Mermaid + ELK)** : vue synthétique par défaut et bascule vers la vue détaillée (actions internes & biens supports), factorisation exacte sans faux chemins.
-- **Export Word (`.docx`)** : rapport structuré intégrant les graphes en PNG haute définition (synthétiques par défaut, ou détaillés via `⚙️ Paramètres`).
+- **Exports Word (`.docx`) & PDF (A4)** : rapports structurés avec en-têtes/pieds de page numérotés, titres hiérarchisés, radar écosystème, matrices avant/après côte à côte et graphes Mermaid haute définition (synthétiques par défaut, ou détaillés via `⚙️ Paramètres`).
 - **Ressources embarquées** : base de connaissances ANSSI et référentiels d'actions IT / OT-ICS / Air-Gap consultables à tout moment.
 
 ## 💾 Données & Sécurité

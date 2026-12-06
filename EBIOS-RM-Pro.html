@@ -275,6 +275,16 @@
             color: #fff
         }
 
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.6rem center;
+            background-size: 13px 13px;
+            padding-right: 1.85rem !important;
+        }
+
         option {
             background: #0f172a;
             color: #fff
@@ -286,6 +296,269 @@
 
         .text-slate-500 {
             color: #64748b !important
+        }
+
+        /* ==================== RAPPORT PDF (IMPRESSION A4) ==================== */
+        #printReport {
+            display: none;
+        }
+
+        #printReport,
+        #printReport * {
+            color: inherit;
+            box-sizing: border-box;
+        }
+
+        #printReport {
+            color: #0f172a;
+            background: #ffffff;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+            font-size: 9.5pt;
+            line-height: 1.4;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        #printReport .pr-page-break {
+            break-before: page;
+            page-break-before: always;
+        }
+
+        #printReport .pr-avoid {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #printReport .pr-keep-next {
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        #printReport .pr-banner {
+            color: #ffffff;
+            font-size: 13.5pt;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 0 0 12px 0;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        #printReport .pr-h2 {
+            color: #1e40af;
+            font-size: 11.5pt;
+            font-weight: 700;
+            margin: 14px 0 6px 0;
+            padding-bottom: 3px;
+            border-bottom: 1.5px solid #dbeafe;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        #printReport .pr-h3 {
+            color: #1e40af;
+            font-size: 10pt;
+            font-weight: 700;
+            margin: 11px 0 5px 0;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        #printReport table.pr-tbl {
+            width: calc(100% - 2px);
+            border-collapse: collapse;
+            margin: 4px 0 10px 0;
+            font-size: 8.5pt;
+        }
+
+        #printReport table.pr-tbl thead {
+            display: table-header-group;
+        }
+
+        #printReport table.pr-tbl tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #printReport table.pr-tbl th {
+            background: #1e40af;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 8pt;
+            text-transform: none;
+            padding: 5px 7px;
+            border: 1px solid #1e3a8a;
+            text-align: left;
+        }
+
+        #printReport table.pr-tbl td {
+            color: #0f172a;
+            background: #ffffff;
+            padding: 5px 7px;
+            border: 1px solid #cbd5e1;
+            vertical-align: middle;
+        }
+
+        #printReport table.pr-tbl tr:hover {
+            background: transparent;
+        }
+
+        #printReport .pr-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 8px 0 12px 0;
+        }
+
+        #printReport .pr-kpi {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        #printReport .pr-kpi-val {
+            font-size: 20pt;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        #printReport .pr-kpi-lbl {
+            font-size: 7.5pt;
+            color: #475569;
+            margin-top: 3px;
+        }
+
+        #printReport .pr-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin: 4px 0 10px 0;
+        }
+
+        #printReport .pr-bar-row {
+            display: grid;
+            grid-template-columns: 225px 1fr 68px;
+            align-items: center;
+            gap: 10px;
+            font-size: 8.5pt;
+        }
+
+        #printReport .pr-bar-track {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        #printReport .pr-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        #printReport .pr-dec-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 6px 0 8px 0;
+        }
+
+        #printReport .pr-dec-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 7px 6px;
+            text-align: center;
+        }
+
+        #printReport .pr-sc-hdr {
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 10pt;
+            margin: 12px 0 5px 0;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        #printReport .pr-graph-wrap {
+            text-align: center;
+            margin: 6px 0 10px 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #printReport .pr-graph-wrap img {
+            max-width: 100%;
+            height: auto;
+            display: inline-block;
+        }
+
+        #printReport .pr-matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 6px 0 6px 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #printReport table.pr-mtx {
+            width: calc(100% - 2px);
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 8.5pt;
+        }
+
+        #printReport table.pr-mtx td {
+            border: 1px solid #cbd5e1;
+            text-align: center;
+            padding: 6px 3px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        #printReport table.pr-mtx td.pr-mtx-hdr {
+            background: #f1f5f9;
+        }
+
+        #printReport .pr-eco-grid {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 16px;
+            align-items: center;
+            margin: 6px 0 10px 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #printReport .pr-pill {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 7.5pt;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                display: block !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            body > *:not(#printReport) {
+                display: none !important;
+            }
+
+            #printReport {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 1px !important;
+            }
         }
     </style>
 </head>
@@ -356,12 +629,17 @@
                     id="projName">-</span></div>
             <div class="flex gap-1">
                 <button onclick="expJSON()"
-                    class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs">💾</button>
+                    class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs"
+                    title="Export JSON">💾</button>
                 <button onclick="expWord()"
                     class="flex-1 py-1.5 bg-blue-700 hover:bg-blue-600 text-white rounded text-xs"
-                    title="Export Word">📝</button>
+                    title="Export Word (.docx)">📝</button>
+                <button onclick="expPDF()"
+                    class="flex-1 py-1.5 bg-rose-700 hover:bg-rose-600 text-white rounded text-xs"
+                    title="Export PDF (Impression A4)">📄</button>
                 <button onclick="toggleSB()"
-                    class="py-1.5 px-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs">◀</button>
+                    class="py-1.5 px-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs"
+                    title="Réduire le menu">◀</button>
             </div>
         </div>
     </aside>
@@ -477,7 +755,7 @@
                         onchange="setMetaField('organization',this.value,100,this);render()"></div>
                 <label class="flex items-start gap-2 text-xs text-slate-300 bg-slate-900/60 border border-slate-700 rounded-lg p-2.5 cursor-pointer">
                     <input type="checkbox" id="setWordDetailed" class="mt-0.5" onchange="D.meta.wordDetailedGraphs=this.checked;save()">
-                    <span>Exporter les <b>graphes détaillés</b> (actions internes aux briques) des SO dans le rapport Word <span class="text-slate-500 block mt-0.5">Sinon : graphes synthétiques par briques</span></span>
+                    <span>Exporter les <b>graphes détaillés</b> (actions internes aux briques) des SO dans les rapports Word &amp; PDF <span class="text-slate-500 block mt-0.5">Sinon : graphes synthétiques par briques</span></span>
                 </label>
                 <button onclick="if(confirm('Tout effacer?')){localStorage.removeItem('ebios5');location.reload()}"
                     class="w-full mt-3 py-2 bg-red-600/20 text-red-400 rounded-lg text-sm">🗑️ Réinitialiser</button>
@@ -501,6 +779,9 @@
             <div id="graphBox" class="overflow-auto bg-slate-900 rounded-lg p-8 text-center flex-1"></div>
         </div>
     </div>
+
+    <!-- Conteneur d'impression PDF (visible uniquement à l'impression) -->
+    <div id="printReport" aria-hidden="true"></div>
 
     <script>
         // ============ DATA ============
@@ -934,12 +1215,44 @@
                     img.src = URL.createObjectURL(new Blob([safeSvg], { type: 'image/svg+xml;charset=utf-8' }));
                 });
                 if (!canvas) return null;
-                let data;
-                try { data = canvas.toDataURL('image/png').split(',')[1]; } catch (e) { return null; }
                 const gap = mermaidMinTextGap(canvas);
                 if (gap >= MIN_GAP || k === PADDINGS.length - 1) {
                     if (k > 0) console.info(`Export Word : graphe régénéré avec padding ${PADDINGS[k]} (marge texte mesurée ${Math.round(gap / 2)}px) pour compenser les métriques de police.`);
-                    return { data: data, w: canvas.width / 2, h: canvas.height / 2 };
+                    // Recadrage automatique des marges blanches asymétriques générées par Mermaid/ELK
+                    // afin que les graphes soient parfaitement centrés et proches du texte dans Word et PDF.
+                    let outCanvas = canvas;
+                    try {
+                        const w = canvas.width, h = canvas.height;
+                        const px = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+                        let minX = w, minY = h, maxX = -1, maxY = -1;
+                        for (let y = 0; y < h; y++) {
+                            const row = y * w * 4;
+                            for (let x = 0; x < w; x++) {
+                                const i = row + x * 4;
+                                if (px[i + 3] > 20 && (px[i] < 248 || px[i + 1] < 248 || px[i + 2] < 248)) {
+                                    if (x < minX) minX = x;
+                                    if (x > maxX) maxX = x;
+                                    if (y < minY) minY = y;
+                                    if (y > maxY) maxY = y;
+                                }
+                            }
+                        }
+                        if (maxX >= minX && maxY >= minY) {
+                            const pad = 16; // 8px symétriques à l'échelle 1x
+                            const cw = (maxX - minX + 1) + pad * 2;
+                            const ch = (maxY - minY + 1) + pad * 2;
+                            const trimmed = document.createElement('canvas');
+                            trimmed.width = cw; trimmed.height = ch;
+                            const tctx = trimmed.getContext('2d');
+                            tctx.fillStyle = '#ffffff';
+                            tctx.fillRect(0, 0, cw, ch);
+                            tctx.drawImage(canvas, minX, minY, maxX - minX + 1, maxY - minY + 1, pad, pad, maxX - minX + 1, maxY - minY + 1);
+                            outCanvas = trimmed;
+                        }
+                    } catch (e) { /* garde canvas original si erreur */ }
+                    let data;
+                    try { data = outCanvas.toDataURL('image/png').split(',')[1]; } catch (e) { return null; }
+                    return { data: data, w: outCanvas.width / 2, h: outCanvas.height / 2 };
                 }
             }
             return null;
@@ -1151,7 +1464,8 @@
             missions: [], bv: [], fe: [], baseline: [], rs: [], pp: [], ss: [], bricks: [], os: [], measures: [], erToSr: [], customSources: [], objectifsVises: [], risquesResiduels: []
         };
         const DATA_ARRAYS = ['missions', 'bv', 'fe', 'baseline', 'rs', 'pp', 'ss', 'bricks', 'os', 'measures', 'erToSr', 'customSources', 'objectifsVises', 'risquesResiduels'];
-        let ID = 1, W = 1, editT = null, editI = null, mitreTargetBrick = null, mitreTab = 'it', radarMode = 'init', exportingWord = false;
+        let ID = 1, W = 1, editT = null, editI = null, mitreTargetBrick = null, mitreTab = 'it', radarMode = 'init', exportingWord = false, exportingPDF = false;
+        let pacsFilterJalon = 'all', pacsFilterStatus = 'all';
         let graphState = { type: null, id: null, mode: 'synth' };
         let osModalDraft = null;
         let charts = [], chartTimer = null;
@@ -2463,63 +2777,71 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 return rr ? { ...r, g: rr.gRes, v: rr.vRes } : r;
             });
             const matrixResHtml = buildRiskMatrixHTML(activeRisksRes);
+            const doneCount = D.measures.filter(m => m.status === 'done').length;
+            const ongoingCount = D.measures.filter(m => m.status === 'ongoing').length;
+            const sortedMeasures = [...D.measures]
+                .filter(m => (pacsFilterJalon === 'all' || String(m.jalon || 1) === String(pacsFilterJalon)) && (pacsFilterStatus === 'all' || m.status === pacsFilterStatus))
+                .sort((a, b) => (a.jalon || 1) - (b.jalon || 1));
             return `
 <section class="card mb-4">
-<h3 class="text-white font-bold mb-3">📊 Cartographie des Risques</h3>
-<div class="bg-slate-900/50 rounded-lg p-4"><h4 class="text-white text-sm font-medium mb-2 text-center">Matrice EBIOS RM (Gravité × Vraisemblance)</h4>${matrixHtml}
-<div class="flex justify-center gap-4 mt-2 text-xs flex-wrap"><span class="flex items-center gap-1"><span class="w-2 h-2 bg-green-500 rounded"></span><span class="text-white">Faible <span class="text-slate-400">(Acceptable)</span></span></span><span class="flex items-center gap-1"><span class="w-2 h-2 bg-yellow-500 rounded"></span><span class="text-white">Moyen <span class="text-slate-400">(Tolérable sous contrôle)</span></span></span><span class="flex items-center gap-1"><span class="w-2 h-2 bg-red-600 rounded"></span><span class="text-white">Élevé <span class="text-slate-400">(Inacceptable)</span></span></span></div></div>
-<div class="mt-4"><h4 class="text-white text-sm font-medium mb-2">Risques (${risks.length})</h4><div class="space-y-1 max-h-80 overflow-y-auto">${risks.map(r => { const lv = getRiskLevel(r.g, r.v); return `<div class="flex items-start gap-2 bg-slate-900/50 p-2 rounded"><span style="background:${lv.c}" class="text-white text-xs px-2 py-0.5 rounded font-mono shrink-0">R${r.i}</span><span class="text-white text-sm flex-1">${esc(r.desc || r.name)}</span><span class="badge shrink-0" style="background:${lv.c}30;color:${lv.c}">G${r.g}×V${r.v} • ${lv.n}</span></div>`; }).join('') || '<div class="text-slate-500 text-sm">Aucun risque</div>'}</div></div>
+<h3 class="text-white font-bold mb-3">📊 Cartographie des Risques (Avant / Après)</h3>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-slate-900/50 rounded-lg p-4">
+<h4 class="text-white text-sm font-medium mb-2 text-center">🔴 Risques Initiaux</h4>
+${matrixHtml}
+</div>
+<div class="bg-slate-900/50 rounded-lg p-4">
+<h4 class="text-white text-sm font-medium mb-2 text-center">🟢 Risques Résiduels${rrValid.length ? '' : ' <span class="text-slate-500 font-normal text-xs">(identiques tant qu\'aucun résiduel évalué)</span>'}</h4>
+${matrixResHtml}
+${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">Risque(s) évité(s) hors matrice : ${avoidedRisks.map(r => 'R' + r.i).join(', ')}</div>` : ''}
+</div>
+</div>
+<div class="flex justify-center gap-5 mt-3 text-xs flex-wrap">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-green-500 rounded"></span><span class="text-white">Faible <span class="text-slate-400">(Acceptable)</span></span></span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-yellow-500 rounded"></span><span class="text-white">Moyen <span class="text-slate-400">(Tolérable sous contrôle)</span></span></span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-red-600 rounded"></span><span class="text-white">Élevé <span class="text-slate-400">(Inacceptable)</span></span></span>
+</div>
+<div class="mt-4"><h4 class="text-white text-sm font-medium mb-2">Risques (${risks.length})</h4><div class="space-y-1.5 max-h-80 overflow-y-auto">${risks.map(r => {
+                const lv = getRiskLevel(r.g, r.v);
+                const mCount = D.measures.filter(m => (m.riskIds || []).includes(r.id)).length;
+                const rr = latestRR(r.id);
+                const di = rr ? decInfo(rr.decision) : null;
+                return `<div class="flex items-center gap-2 bg-slate-900/50 px-2.5 py-2 rounded flex-wrap sm:flex-nowrap"><span style="background:${lv.c}" class="text-white text-xs px-2 py-0.5 rounded font-mono shrink-0">R${r.i}</span><span class="text-white text-sm flex-1 min-w-[180px]">${esc(r.desc || r.name)}</span><div class="flex items-center gap-1.5 shrink-0 flex-wrap"><span class="badge ${mCount ? 'bg-blue-500/20 text-blue-300' : 'bg-slate-800 text-slate-400'}">${mCount} mes.</span>${di ? `<span class="badge" style="background:${di.c}30;color:${di.c}">${di.n}</span>` : '<span class="badge bg-slate-800 text-slate-500">Non évalué</span>'}<span class="badge" style="background:${lv.c}30;color:${lv.c}">G${r.g}×V${r.v} • ${lv.n}</span></div></div>`;
+            }).join('') || '<div class="text-slate-500 text-sm">Aucun risque</div>'}</div></div>
 </section>
 
 <section class="card mb-4">
-<h3 class="text-white font-bold mb-3">📅 Échelle des Jalons PACS</h3>
-<div class="grid grid-cols-4 gap-3">
-<div class="bg-red-500/20 border border-red-500/50 rounded-lg p-3 text-center">
-<div class="text-red-400 font-bold text-lg">J1</div>
-<div class="text-white text-sm font-medium">Court terme</div>
-<div class="text-slate-400 text-xs mt-1">0-3 mois</div>
-<div class="text-red-300 text-xs mt-2">🔴 Urgente</div>
-<div class="text-slate-500 text-[10px] mt-1">Quick wins, corrections critiques</div>
-</div>
-<div class="bg-orange-500/20 border border-orange-500/50 rounded-lg p-3 text-center">
-<div class="text-orange-400 font-bold text-lg">J2</div>
-<div class="text-white text-sm font-medium">Moyen terme</div>
-<div class="text-slate-400 text-xs mt-1">3-6 mois</div>
-<div class="text-orange-300 text-xs mt-2">🟠 Haute</div>
-<div class="text-slate-500 text-[10px] mt-1">Mesures nécessitant préparation</div>
-</div>
-<div class="bg-yellow-500/20 border border-yellow-500/50 rounded-lg p-3 text-center">
-<div class="text-yellow-400 font-bold text-lg">J3</div>
-<div class="text-white text-sm font-medium">Long terme</div>
-<div class="text-slate-400 text-xs mt-1">6-12 mois</div>
-<div class="text-yellow-300 text-xs mt-2">🟡 Moyenne</div>
-<div class="text-slate-500 text-[10px] mt-1">Projets structurants</div>
-</div>
-<div class="bg-green-500/20 border border-green-500/50 rounded-lg p-3 text-center">
-<div class="text-green-400 font-bold text-lg">J4</div>
-<div class="text-white text-sm font-medium">Très long terme</div>
-<div class="text-slate-400 text-xs mt-1">12+ mois</div>
-<div class="text-green-300 text-xs mt-2">🟢 Planifiée</div>
-<div class="text-slate-500 text-[10px] mt-1">Amélioration continue</div>
-</div>
-</div>
-</section>
-
-<section class="card mb-4">
-<div class="flex items-center justify-between mb-3 gap-2">
+<div class="flex items-center justify-between mb-2.5 gap-2 flex-wrap">
+<div class="flex items-center gap-2 flex-wrap">
 <h3 class="text-white font-bold">📋 Plan de Traitement (PACS) (${D.measures.length})</h3>
+${D.measures.length ? `<span class="text-xs text-slate-400">${doneCount}/${D.measures.length} faite${doneCount > 1 ? 's' : ''}${ongoingCount ? ` • ${ongoingCount} en cours` : ''}</span>` : ''}
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+${D.measures.length ? `<select onchange="pacsFilterJalon=this.value;render()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200"><option value="all" ${pacsFilterJalon === 'all' ? 'selected' : ''}>Tous jalons</option><option value="1" ${pacsFilterJalon === '1' ? 'selected' : ''}>J1</option><option value="2" ${pacsFilterJalon === '2' ? 'selected' : ''}>J2</option><option value="3" ${pacsFilterJalon === '3' ? 'selected' : ''}>J3</option><option value="4" ${pacsFilterJalon === '4' ? 'selected' : ''}>J4</option></select>
+<select onchange="pacsFilterStatus=this.value;render()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200"><option value="all" ${pacsFilterStatus === 'all' ? 'selected' : ''}>Tous statuts</option><option value="todo" ${pacsFilterStatus === 'todo' ? 'selected' : ''}>À faire</option><option value="ongoing" ${pacsFilterStatus === 'ongoing' ? 'selected' : ''}>En cours</option><option value="done" ${pacsFilterStatus === 'done' ? 'selected' : ''}>Fait</option></select>` : ''}
 <button onclick="openMeasureModal()" class="btn btn-green text-sm shrink-0">+ Ajouter Mesure</button>
 </div>
-${D.measures.length ? `<div class="table-container"><table><thead><tr><th>Mesure</th><th>Origine</th><th>Risques</th><th>Cat.</th><th>Resp.</th><th>Jalon</th><th>Statut</th><th class="w-20"></th></tr></thead><tbody>${D.measures.map(m => {
+</div>
+<div class="flex items-center gap-3 flex-wrap text-[11px] bg-slate-900/50 border border-slate-700/70 rounded-lg px-3 py-1.5 mb-3">
+<span class="text-slate-400 font-medium">Jalons :</span>
+<span><b class="text-red-400">J1</b> <span class="text-slate-300">0–3 mois</span> <span class="text-slate-500">(Urgente)</span></span>
+<span class="text-slate-600">•</span>
+<span><b class="text-orange-400">J2</b> <span class="text-slate-300">3–6 mois</span> <span class="text-slate-500">(Haute)</span></span>
+<span class="text-slate-600">•</span>
+<span><b class="text-yellow-400">J3</b> <span class="text-slate-300">6–12 mois</span> <span class="text-slate-500">(Moyenne)</span></span>
+<span class="text-slate-600">•</span>
+<span><b class="text-green-400">J4</b> <span class="text-slate-300">12+ mois</span> <span class="text-slate-500">(Planifiée)</span></span>
+</div>
+${D.measures.length ? (sortedMeasures.length ? `<div class="table-container"><table><thead><tr><th>Mesure</th><th>Origine</th><th>Risques</th><th>Cat.</th><th>Resp.</th><th>Jalon</th><th>Statut</th><th class="w-20"></th></tr></thead><tbody>${sortedMeasures.map(m => {
                 const riskIds = m.riskIds || [];
                 const riskLabels = riskIds.map(rid => { const r = risks.find(x => x.id === rid); return r ? 'R' + r.i : null; }).filter(Boolean);
                 const jc = m.jalon === 1 ? '#ef4444' : m.jalon === 2 ? '#f97316' : m.jalon === 3 ? '#eab308' : '#22c55e';
                 const orig = MEASURE_ORIGINS[m.origin] || MEASURE_ORIGINS.scenario;
                 return `<tr><td class="text-white">${esc(m.measure)}</td><td><span class="badge ${orig.cls}">${orig.n}</span></td><td class="text-white text-xs">${riskLabels.length ? riskLabels.map(rl => `<span class="inline-block bg-orange-500/20 text-orange-300 px-1.5 py-0.5 rounded mr-1 mb-1">${rl}</span>`).join('') : '<span class="text-slate-500">-</span>'}</td><td class="text-white">${esc(MEASURE_CATS[m.cat] || m.cat)}</td><td class="text-white text-sm">${esc(m.resp) || '-'}</td><td class="text-center"><span class="badge" style="background:${jc}30;color:${jc}">J${m.jalon || 1}</span></td><td><select class="bg-slate-800 border border-slate-600 rounded px-1 py-0.5 text-xs text-white" onchange="D.measures.find(x=>x.id===${m.id}).status=this.value;save();render()"><option value="todo" ${m.status === 'todo' ? 'selected' : ''}>À faire</option><option value="ongoing" ${m.status === 'ongoing' ? 'selected' : ''}>En cours</option><option value="done" ${m.status === 'done' ? 'selected' : ''}>Fait</option></select></td><td><button onclick="openMeasureModal(${m.id})" class="text-blue-400 mr-1">✏️</button><button onclick="delMeasure(${m.id})" class="text-red-400">🗑️</button></td></tr>`;
-            }).join('')}</tbody></table></div>` : '<div class="text-center py-6 text-slate-500">Aucune mesure</div>'}
+            }).join('')}</tbody></table></div>` : `<div class="text-center py-6 text-slate-400 text-sm">Aucune mesure pour ce filtre. <button onclick="pacsFilterJalon='all';pacsFilterStatus='all';render()" class="text-blue-400 underline ml-1">Réinitialiser</button></div>`) : '<div class="text-center py-6 text-slate-500">Aucune mesure</div>'}
 </section>
 
-<section class="card mb-4">
+<section class="card">
 <div class="flex items-center justify-between mb-3 gap-2">
 <h3 class="text-white font-bold">📉 Évaluation des Risques Résiduels (${rrValid.length})</h3>
 ${risks.length ? `<button onclick="openRRModal()" class="btn btn-purple text-sm shrink-0">+ Évaluer Risque Résiduel</button>` : ''}
@@ -2535,26 +2857,6 @@ ${rrValid.length ? `<div class="table-container"><table class="table-fixed"><col
                 const mStatus = rrMeasureStatus(rr);
                 return `<tr><td class="text-orange-400 font-mono font-bold">R${r.i}</td><td class="text-center"><span class="badge" style="background:${lvI.c}30;color:${lvI.c}">G${r.g}×V${r.v} • ${lvI.n}</span></td><td class="text-center"><span class="badge" style="background:${lvR.c}30;color:${lvR.c}">${isAvoided ? 'Évité' : `G${rr.gRes}×V${rr.vRes} • ${lvR.n}`}</span>${mStatus ? `<div class="text-[10px] ${mStatus === 'Constaté' ? 'text-green-400' : 'text-slate-400'} mt-0.5">${mStatus}</div>` : ''}</td><td class="text-center ${evol.c} font-bold text-xs">${evol.txt}</td><td class="text-center">${rr.jalon ? `<span class="badge" style="background:${jc}30;color:${jc}">J${rr.jalon}</span>` : '<span class="text-slate-500 text-xs">—</span>'}</td><td class="text-center"><span class="badge" style="background:${di.c}30;color:${di.c}">${di.n}</span>${rr.decision === 'transféré' && rr.transferTarget ? '<div class="text-slate-400 text-[10px] mt-0.5">' + esc(rr.transferTarget) + '</div>' : ''}</td><td class="text-white text-xs">${esc(rr.justification) || '-'}</td><td><button onclick="openRRModal(${rr.id})" class="text-blue-400 mr-1">✏️</button><button onclick="delRR(${rr.id})" class="text-red-400">🗑️</button></td></tr>`;
             }).join('')}</tbody></table></div>` : '<div class="text-center py-6 text-slate-500">Aucune évaluation résiduelle</div>'}
-</section>
-
-<section class="card">
-<h3 class="text-white font-bold mb-3">📊 Comparaison Cartographies (Avant/Après)</h3>
-<div class="grid md:grid-cols-2 gap-4">
-<div class="bg-slate-900/50 rounded-lg p-4">
-<h4 class="text-white text-sm font-medium mb-2 text-center">🔴 Risques Initiaux</h4>
-${matrixHtml}
-</div>
-<div class="bg-slate-900/50 rounded-lg p-4">
-<h4 class="text-white text-sm font-medium mb-2 text-center">🟢 Risques Résiduels</h4>
-${matrixResHtml}
-${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">Risque(s) évité(s) hors matrice : ${avoidedRisks.map(r => 'R' + r.i).join(', ')}</div>` : ''}
-</div>
-</div>
-<div class="flex justify-center gap-6 mt-4 text-xs flex-wrap">
-<span class="flex items-center gap-1"><span class="w-3 h-3 bg-green-500 rounded"></span><span class="text-white">Faible <span class="text-slate-400">(Acceptable)</span></span></span>
-<span class="flex items-center gap-1"><span class="w-3 h-3 bg-yellow-500 rounded"></span><span class="text-white">Moyen <span class="text-slate-400">(Tolérable sous contrôle)</span></span></span>
-<span class="flex items-center gap-1"><span class="w-3 h-3 bg-red-600 rounded"></span><span class="text-white">Élevé <span class="text-slate-400">(Inacceptable)</span></span></span>
-</div>
 </section>`;
         }
 
@@ -2605,6 +2907,28 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
         function delRR(id) { if (confirm('Supprimer cette évaluation?')) { D.risquesResiduels = D.risquesResiduels.filter(x => x.id !== id); save(); render(); } }
 
+        function renderRRMeasuresHint(riskId) {
+            const box = document.getElementById('eRRMeasures');
+            if (!box) return;
+            const rid = Number(riskId);
+            if (!rid) { box.innerHTML = ''; box.classList.add('hidden'); return; }
+            const linked = D.measures.filter(m => (m.riskIds || []).includes(rid)).sort((a, b) => (a.jalon || 1) - (b.jalon || 1));
+            box.classList.remove('hidden');
+            if (!linked.length) {
+                box.innerHTML = `<div class="bg-slate-900/50 border border-slate-700/70 rounded-lg px-2.5 py-2 text-[11px] text-slate-400">Aucune mesure PACS associée à ce risque pour le moment.</div>`;
+                return;
+            }
+            const stMap = { done: { t: 'Fait', cls: 'bg-green-500/20 text-green-300' }, ongoing: { t: 'En cours', cls: 'bg-yellow-500/20 text-yellow-300' }, todo: { t: 'À faire', cls: 'bg-slate-700 text-slate-300' } };
+            box.innerHTML = `<div class="bg-slate-900/60 border border-slate-700 rounded-lg p-2.5">
+<div class="text-[11px] text-slate-400 font-medium mb-1.5">📋 Mesures PACS associées (${linked.length})</div>
+<div class="space-y-1 max-h-28 overflow-y-auto">${linked.map(m => {
+                const jc = m.jalon === 1 ? '#ef4444' : m.jalon === 2 ? '#f97316' : m.jalon === 3 ? '#eab308' : '#22c55e';
+                const st = stMap[m.status] || stMap.todo;
+                return `<div class="flex items-start gap-1.5 text-[11px]"><span class="badge shrink-0" style="background:${jc}30;color:${jc}">J${m.jalon || 1}</span><span class="text-slate-200 flex-1 leading-snug">${esc(m.measure)}</span><span class="badge shrink-0 ${st.cls}">${st.t}</span></div>`;
+            }).join('')}</div>
+</div>`;
+        }
+
         function openRRModal(id = null) {
             editT = 'rr';
             const isNew = !id;
@@ -2617,10 +2941,11 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             const curV = rr.vRes || r?.v || 1;
             document.getElementById('editTitle').textContent = isNew ? 'Évaluer un Risque Résiduel' : 'Modifier Risque Résiduel';
             const riskField = isNew
-                ? `<div><label class="text-slate-400 text-xs">Risque *</label><select id="eRRRisk" onchange="setRRDefaults()" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1"><option value="">-- Sélectionner un risque --</option>${risks.map(rk => { const lv = getRiskLevel(rk.g, rk.v); return `<option value="${rk.id}" data-g="${rk.g}" data-v="${rk.v}" ${rk.id === rr.riskId ? 'selected' : ''}>R${rk.i}: ${esc(rk.name)} (G${rk.g}×V${rk.v} • ${lv.n})</option>`; }).join('')}</select></div>`
+                ? `<div><label class="text-slate-400 text-xs">Risque *</label><select id="eRRRisk" onchange="setRRDefaults();renderRRMeasuresHint(this.value)" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1"><option value="">-- Sélectionner un risque --</option>${risks.map(rk => { const lv = getRiskLevel(rk.g, rk.v); return `<option value="${rk.id}" data-g="${rk.g}" data-v="${rk.v}" ${rk.id === rr.riskId ? 'selected' : ''}>R${rk.i}: ${esc(rk.name)} (G${rk.g}×V${rk.v} • ${lv.n})</option>`; }).join('')}</select></div>`
                 : `<div class="bg-slate-900/70 border border-slate-700 p-2.5 rounded-lg text-xs text-white"><span class="text-orange-400 font-mono font-bold mr-1">R${r?.i || '?'}</span>${esc(r?.name || '?')}${r ? ` <span class="text-slate-400 ml-1">(Initial : G${r.g}×V${r.v})</span>` : ''}</div>`;
             document.getElementById('editBody').innerHTML = `<div class="space-y-3">
 ${riskField}
+<div id="eRRMeasures" class="hidden"></div>
 <div><label class="text-slate-400 text-xs">Décision de traitement *</label><select id="eRRDec" onchange="onRRDecChange()" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1"><option value="">-- Décision --</option><option value="réduit" ${rr.decision === 'réduit' ? 'selected' : ''}>Réduit (mesures PACS + risque résiduel)</option><option value="accepté" ${rr.decision === 'accepté' ? 'selected' : ''}>Accepté (conservé en l'état)</option><option value="transféré" ${rr.decision === 'transféré' ? 'selected' : ''}>Transféré / Partagé (assurance, tiers...)</option><option value="éviter" ${rr.decision === 'éviter' ? 'selected' : ''}>Éviter / Refuser (suppression de l'activité)</option></select></div>
 <div id="eRRHint" class="text-xs text-cyan-300 hidden"></div>
 <div id="eRRTransWrap" class="${rr.decision === 'transféré' ? '' : 'hidden'}"><label class="text-slate-400 text-xs">Cible du transfert *</label><input type="text" id="eRRTrans" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm mt-1" value="${esc(rr.transferTarget || '')}" placeholder="Cyber-assurance, sous-traitant, tiers..."></div>
@@ -2633,6 +2958,7 @@ ${riskField}
 </div>`;
             document.getElementById('editModal').classList.add('active');
             onRRDecChange(true);
+            renderRRMeasuresHint(rr.riskId);
         }
 
         function getRisks() {
@@ -2738,7 +3064,7 @@ ${riskField}
             const risksWithMeasure = risksNeedingMeasure.filter(r => D.measures.some(m => (m.riskIds || []).includes(r.id))).length;
             const risksWithRR = evaluated;
             const vmWithMission = D.bv.filter(b => b.mission && D.missions.some(m => m.id === b.mission)).length;
-            const cov = (label, n, total) => { const pct = total ? Math.round(n / total * 100) : 0; const c = pct >= 80 ? '#22c55e' : pct >= 50 ? '#eab308' : pct > 0 ? '#f97316' : '#dc2626'; return `<div class="bg-slate-900/50 rounded-lg p-3"><div class="flex justify-between text-xs mb-1"><span class="text-slate-400">${label}</span><span class="text-white font-bold">${n}/${total}</span></div><div class="w-full bg-slate-700 rounded-full h-2"><div class="h-2 rounded-full" style="width:${pct}%;background:${c}"></div></div></div>`; };
+            const cov = (label, n, total) => { const pct = total ? Math.round(n / total * 100) : 0; const c = pct >= 80 ? '#22c55e' : pct >= 50 ? '#eab308' : pct > 0 ? '#f97316' : '#dc2626'; return `<div class="bg-slate-900/50 rounded-lg p-3 flex flex-col justify-between gap-2"><div class="flex justify-between items-start gap-2 text-xs"><span class="text-slate-400">${label}</span><span class="text-white font-bold shrink-0">${n}/${total}</span></div><div class="w-full bg-slate-700 rounded-full h-2"><div class="h-2 rounded-full" style="width:${pct}%;background:${c}"></div></div></div>`; };
             // Comptage des décisions par risque (dernière évaluation retenue)
             const decCounts = { accepté: 0, éviter: 0, transféré: 0, réduit: 0 };
             risks.forEach(r => { const rr = latestRR(r.id); if (rr && decCounts[rr.decision] !== undefined) decCounts[rr.decision]++; });
@@ -3671,12 +3997,86 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
 
         // ============ WORD EXPORT ============
+        function renderRadarToPng(mode = 'eff') {
+            if (!D.pp.length) return null;
+            try {
+                const size = 560;
+                const cx = size / 2, cy = size / 2, R = 232;
+                const c = document.createElement('canvas');
+                c.width = size; c.height = size;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, size, size);
+
+                const drawCircle = (rad, fill, stroke) => {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+                    ctx.fillStyle = fill;
+                    ctx.fill();
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeStyle = stroke;
+                    ctx.stroke();
+                };
+                drawCircle(R, '#F0FDF4', '#86EFAC');
+                drawCircle(R * 0.66, '#FEFCE8', '#FACC15');
+                drawCircle(R * 0.30, '#FEF2F2', '#F87171');
+
+                const points = D.pp.map((p, i) => {
+                    const t = mode === 'init' ? ppThreat(p.d, p.p, p.m, p.c) : ppEffectiveThreat(p);
+                    const z = ppZone(t);
+                    const angle = (i / D.pp.length) * 2 * Math.PI - 0.4;
+                    let rPct;
+                    if (t >= 2) rPct = 13.5 - Math.min((t - 2) / 14, 1) * 9.5;
+                    else if (t >= 1) rPct = 31 - (t - 1) * 14;
+                    else rPct = 46 - t * 11;
+                    return { idx: i + 1, z, px: cx + (rPct / 50) * R * Math.cos(angle), py: cy + (rPct / 50) * R * Math.sin(angle) };
+                });
+
+                const pickSafeY = (yA, yB) => {
+                    const minD = y => points.reduce((m, pt) => Math.min(m, Math.hypot(pt.px - cx, pt.py - y)), Infinity);
+                    return minD(yA) >= minD(yB) ? yA : yB;
+                };
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = 'bold 17px Arial, sans-serif';
+                ctx.fillStyle = '#B91C1C'; ctx.fillText('Danger', cx, cy + 4);
+                ctx.fillStyle = '#A16207'; ctx.fillText('Contrôle', cx, pickSafeY(cy - R * 0.48, cy + R * 0.48));
+                ctx.fillStyle = '#15803D'; ctx.fillText('Veille', cx, pickSafeY(cy + R * 0.84, cy - R * 0.84));
+
+                points.forEach(pt => {
+                    ctx.beginPath();
+                    ctx.arc(pt.px, pt.py, 10, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(pt.px, pt.py, 7.5, 0, Math.PI * 2);
+                    ctx.fillStyle = pt.z.c;
+                    ctx.fill();
+
+                    const lbl = 'PP' + pt.idx;
+                    ctx.font = 'bold 16px Arial, sans-serif';
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.strokeText(lbl, pt.px, pt.py - 18);
+                    ctx.fillStyle = '#0F172A';
+                    ctx.fillText(lbl, pt.px, pt.py - 18);
+                });
+
+                const dataUrl = c.toDataURL('image/png');
+                return { data: dataUrl.split(',')[1], dataUrl, w: 270, h: 270 };
+            } catch (e) {
+                console.warn('Erreur rendu radar PNG:', e);
+                return null;
+            }
+        }
+
         async function expWord() {
             if (exportingWord) return;
             exportingWord = true;
             try {
                 if (typeof docx === 'undefined') { alert('Erreur: librairie docx non chargée'); return; }
-                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, HeadingLevel, AlignmentType, BorderStyle, WidthType, ShadingType, PageBreak, VerticalAlign, TableLayoutType } = docx;
+                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, Header, Footer, PageNumber, HeadingLevel, AlignmentType, BorderStyle, WidthType, ShadingType, PageBreak, VerticalAlign, TableLayoutType, TabStopType } = docx;
 
                 const risks = getRisks();
                 const byLvl = {
@@ -3687,33 +4087,89 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 const mStat = { todo: D.measures.filter(m => m.status === 'todo').length, ongoing: D.measures.filter(m => m.status === 'ongoing').length, done: D.measures.filter(m => m.status === 'done').length };
                 const pctDone = D.measures.length ? Math.round(mStat.done / D.measures.length * 100) : 0;
 
-                const border = { style: BorderStyle.SINGLE, size: 1, color: 'CCCCCC' };
+                // Largeur utile A4 en twips (11906 - 2*720 = 10466) pour compatibilité optimale Word / Apple Pages / LibreOffice
+                const PAGE_W = 10466;
+                const pctToDxa = (pcts, totalW = PAGE_W) => {
+                    const sum = pcts.reduce((a, b) => a + b, 0) || 100;
+                    const arr = pcts.map(p => Math.round((p / sum) * totalW));
+                    const diff = totalW - arr.reduce((a, b) => a + b, 0);
+                    if (arr.length) arr[arr.length - 1] += diff;
+                    return arr;
+                };
+
+                const border = { style: BorderStyle.SINGLE, size: 1, color: 'CBD5E1' };
                 const borders = { top: border, bottom: border, left: border, right: border };
                 const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
                 const noBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
+                const thinRule = { style: BorderStyle.SINGLE, size: 4, color: 'E2E8F0' };
 
-                const hdrCell = (txt, w, opts = {}) => new TableCell({ borders, width: { size: w, type: WidthType.PERCENTAGE }, shading: { fill: '1E40AF', type: ShadingType.CLEAR }, margins: { top: 60, bottom: 60, left: 80, right: 80 }, children: [new Paragraph({ keepNext: Boolean(opts.keepNext), children: [new TextRun({ text: txt, bold: true, color: 'FFFFFF', size: 20 })] })] });
+                const makeTable = (colPcts, rowBuilder, totalW = PAGE_W, opts = {}) => {
+                    const widths = pctToDxa(colPcts, totalW);
+                    return new Table({
+                        width: { size: totalW, type: WidthType.DXA },
+                        columnWidths: widths,
+                        layout: TableLayoutType.FIXED,
+                        borders: opts.noOuterBorder ? { ...noBorders, insideHorizontal: noBorder, insideVertical: noBorder } : undefined,
+                        rows: rowBuilder(widths)
+                    });
+                };
+
+                const atelierBanner = (txt, fillHex) => new Paragraph({
+                    heading: HeadingLevel.HEADING_1,
+                    keepNext: true,
+                    shading: { fill: fillHex, type: ShadingType.CLEAR },
+                    spacing: { before: 0, after: 200 },
+                    children: [new TextRun({ text: '  ' + txt, bold: true, size: 30, color: 'FFFFFF' })]
+                });
+                const subHeading = (txt, color = '1E40AF', before = 260, after = 100) => new Paragraph({
+                    heading: HeadingLevel.HEADING_2,
+                    keepNext: true,
+                    spacing: { before, after },
+                    children: [new TextRun({ text: txt, bold: true, size: 24, color })]
+                });
+                const labelHeading = (txt, color = '1E40AF', before = 200, after = 80) => new Paragraph({
+                    keepNext: true,
+                    spacing: { before, after },
+                    children: [new TextRun({ text: txt, bold: true, size: 22, color })]
+                });
+
+                const hdrCell = (txt, w, opts = {}) => new TableCell({
+                    borders, width: { size: w, type: WidthType.DXA },
+                    shading: { fill: opts.fill || '1E40AF', type: ShadingType.CLEAR },
+                    margins: { top: 65, bottom: 65, left: 80, right: 80 },
+                    verticalAlign: VerticalAlign.CENTER,
+                    children: [new Paragraph({ alignment: opts.center ? AlignmentType.CENTER : AlignmentType.LEFT, keepNext: Boolean(opts.keepNext), children: [new TextRun({ text: txt, bold: true, color: 'FFFFFF', size: opts.size || 19 })] })]
+                });
                 const cell = (txt, w, opts = {}) => {
                     const display = (txt === null || txt === undefined || txt === '') ? (opts.empty !== undefined ? opts.empty : '-') : String(txt);
-                    return new TableCell({ borders: opts.noBorder ? noBorders : borders, width: { size: w, type: WidthType.PERCENTAGE }, shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR } : undefined, margins: { top: 40, bottom: 40, left: 60, right: 60 }, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ alignment: opts.center ? AlignmentType.CENTER : AlignmentType.LEFT, children: [new TextRun({ text: display, size: opts.size || 20, bold: opts.bold, color: opts.color })] })] });
+                    return new TableCell({
+                        borders: opts.noBorder ? noBorders : borders,
+                        width: { size: w, type: WidthType.DXA },
+                        shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR } : undefined,
+                        margins: opts.margins || { top: 45, bottom: 45, left: 70, right: 70 },
+                        verticalAlign: VerticalAlign.CENTER,
+                        children: [new Paragraph({ alignment: opts.center ? AlignmentType.CENTER : AlignmentType.LEFT, children: [new TextRun({ text: display, size: opts.size || 19, bold: opts.bold, color: opts.color, italics: opts.italics })] })]
+                    });
                 };
-                // Variante de `cell` gérant les textes longs et multilignes sans troncature :
-                // chaque ligne du texte devient un paragraphe (retour à la ligne Word).
                 const multiCell = (txt, w, opts = {}) => {
                     const raw = (txt === null || txt === undefined || txt === '') ? '-' : String(txt);
                     const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-                    const paras = (lines.length ? lines : ['-']).map(line => new Paragraph({
+                    const paras = (lines.length ? lines : ['-']).map((line, li) => new Paragraph({
                         alignment: opts.center ? AlignmentType.CENTER : AlignmentType.LEFT,
-                        spacing: { after: 20 },
-                        children: [new TextRun({ text: line, size: opts.size || 20, bold: opts.bold, color: opts.color })]
+                        spacing: { after: li < lines.length - 1 ? 25 : 0 },
+                        children: [new TextRun({ text: line, size: opts.size || 19, bold: opts.bold, color: opts.color })]
                     }));
-                    return new TableCell({ borders: opts.noBorder ? noBorders : borders, width: { size: w, type: WidthType.PERCENTAGE }, shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR } : undefined, margins: { top: 40, bottom: 40, left: 60, right: 60 }, verticalAlign: VerticalAlign.CENTER, children: paras });
+                    return new TableCell({
+                        borders: opts.noBorder ? noBorders : borders,
+                        width: { size: w, type: WidthType.DXA },
+                        shading: opts.fill ? { fill: opts.fill, type: ShadingType.CLEAR } : undefined,
+                        margins: { top: 45, bottom: 45, left: 70, right: 70 },
+                        verticalAlign: VerticalAlign.CENTER,
+                        children: paras
+                    });
                 };
 
-                // Coche verte rendue en image PNG plutôt qu'avec le caractère Unicode '✓' :
-                // Arial ne contient pas ce glyphe et Word le remplace sur certaines
-                // installations Windows par un caractère parasite (aspect "arabe").
-                // L'image garantit un rendu identique partout (Windows/macOS/Linux).
+                // Coche verte PNG (évite le glyphe Unicode '✓' absent d'Arial sur Windows)
                 let tickPngB64;
                 const getTickPng = () => {
                     if (tickPngB64 !== undefined) return tickPngB64;
@@ -3732,99 +4188,128 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     } catch (e) { tickPngB64 = ''; }
                     return tickPngB64;
                 };
-                // Cellule d'une colonne "coché" : coche image si vrai, texte de repli sinon
                 const tickCell = (on, w, opts = {}) => {
                     const offText = opts.offText !== undefined ? opts.offText : '-';
                     if (!on) {
-                        if (offText === '') return new TableCell({ borders, width: { size: w, type: WidthType.PERCENTAGE }, margins: { top: 40, bottom: 40, left: 60, right: 60 }, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ children: [] })] });
+                        if (offText === '') return new TableCell({ borders, width: { size: w, type: WidthType.DXA }, margins: { top: 45, bottom: 45, left: 60, right: 60 }, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ children: [] })] });
                         return cell(offText, w, { center: true, bold: true, color: '94A3B8' });
                     }
                     const b64 = getTickPng();
                     if (!b64) return cell('Oui', w, { center: true, bold: true, color: '16A34A' });
                     return new TableCell({
-                        borders, width: { size: w, type: WidthType.PERCENTAGE },
-                        margins: { top: 40, bottom: 40, left: 60, right: 60 },
+                        borders, width: { size: w, type: WidthType.DXA },
+                        margins: { top: 45, bottom: 45, left: 60, right: 60 },
                         verticalAlign: VerticalAlign.CENTER,
-                        children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new docx.ImageRun({ data: Uint8Array.from(atob(b64), ch => ch.charCodeAt(0)), transformation: { width: 15, height: 15 } })] })]
+                        children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new docx.ImageRun({ data: Uint8Array.from(atob(b64), ch => ch.charCodeAt(0)), transformation: { width: 14, height: 14 } })] })]
                     });
                 };
 
-                // Fonction pour créer une barre de progression
+                // Barre de progression arrondie en PNG (style PDF, zéro tableau imbriqué → 100% compatible Word & Apple Pages)
+                const renderBarPng = (pct, hexColor, wPx = 280, hPx = 10) => {
+                    const p = Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0));
+                    const dpr = 2;
+                    const W = wPx * dpr, H = hPx * dpr, r = H / 2;
+                    const c = document.createElement('canvas');
+                    c.width = W; c.height = H;
+                    const ctx = c.getContext('2d');
+                    const pill = (x, y, w, h, rad) => {
+                        const rr = Math.min(rad, w / 2, h / 2);
+                        ctx.beginPath();
+                        ctx.moveTo(x + rr, y);
+                        ctx.arcTo(x + w, y, x + w, y + h, rr);
+                        ctx.arcTo(x + w, y + h, x, y + h, rr);
+                        ctx.arcTo(x, y + h, x, y, rr);
+                        ctx.arcTo(x, y, x + w, y, rr);
+                        ctx.closePath();
+                    };
+                    pill(0, 0, W, H, r);
+                    ctx.fillStyle = '#E2E8F0';
+                    ctx.fill();
+                    if (p > 0) {
+                        const fw = Math.max(H, Math.round(W * p / 100));
+                        ctx.save();
+                        pill(0, 0, W, H, r);
+                        ctx.clip();
+                        pill(0, 0, fw, H, r);
+                        ctx.fillStyle = '#' + hexColor.replace('#', '');
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                    return c.toDataURL('image/png').split(',')[1];
+                };
+                const barImageRun = (pct, color, barPx, hPx = 10) => {
+                    const b64 = renderBarPng(pct, color, barPx, hPx);
+                    return new docx.ImageRun({ data: Uint8Array.from(atob(b64), ch => ch.charCodeAt(0)), transformation: { width: barPx, height: hPx } });
+                };
+                const compactM = { top: 22, bottom: 22, left: 40, right: 40 };
                 const progressBar = (pct, color, w) => {
-                    let filled = Math.round((Number.isFinite(pct) ? pct : 0) / 5);
-                    if (!Number.isFinite(filled) || filled < 0) filled = 0;
-                    if (filled > 20) filled = 20;
-                    const empty = 20 - filled;
+                    const barPx = Math.max(90, Math.round((w - 120) / 15));
                     return new TableCell({
-                        borders: noBorders, width: { size: w, type: WidthType.PERCENTAGE }, children: [
-                            new Paragraph({
-                                children: [
-                                    new TextRun({ text: '█'.repeat(filled), color: color, size: 18 }),
-                                    new TextRun({ text: '░'.repeat(empty), color: 'E2E8F0', size: 18 })
-                                ]
-                            })
-                        ]
+                        borders: noBorders,
+                        width: { size: w, type: WidthType.DXA },
+                        margins: { top: 22, bottom: 22, left: 60, right: 60 },
+                        verticalAlign: VerticalAlign.CENTER,
+                        children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [barImageRun(pct, color, barPx, 10)] })]
                     });
                 };
+                const barTableRow = (label, pct, color, valTxt, w, opts = {}) => new TableRow({
+                    cantSplit: true,
+                    children: [
+                        new TableCell({ borders: noBorders, width: { size: w[0], type: WidthType.DXA }, margins: compactM, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new TextRun({ text: String(label), size: opts.size || 18, bold: true, color: opts.labelColor || color })] })] }),
+                        progressBar(pct, opts.barColor || color, w[1]),
+                        new TableCell({ borders: noBorders, width: { size: w[2], type: WidthType.DXA }, margins: compactM, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 0, after: 0 }, children: [new TextRun({ text: String(valTxt), size: opts.size || 18, bold: true, color })] })] })
+                    ]
+                });
 
                 const children = [];
 
                 // ==================== PAGE 1: TITRE + DASHBOARD ====================
-                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [new TextRun({ text: 'EBIOS RM - Analyse des Risques', bold: true, size: 52, color: '1E40AF' })] }));
-                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [new TextRun({ text: D.meta.studyName || 'Analyse', bold: true, size: 40, color: '7C3AED' })] }));
-                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 400 }, children: [new TextRun({ text: `${D.meta.organization || '-'} | Modif. ${D.meta.lastSaved ? new Date(D.meta.lastSaved).toLocaleDateString('fr-FR') : '-'} | v${D.meta.version}`, size: 24, color: '64748B' })] }));
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: 'EBIOS RM — Analyse des Risques', bold: true, size: 48, color: '1E40AF' })] }));
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: D.meta.studyName || 'Analyse', bold: true, size: 36, color: '7C3AED' })] }));
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [new TextRun({ text: `${D.meta.organization || '-'}  |  Modif. ${D.meta.lastSaved ? new Date(D.meta.lastSaved).toLocaleDateString('fr-FR') : '-'}  |  v${D.meta.version}`, size: 22, color: '64748B' })] }));
+                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 260 }, children: [new TextRun({ text: 'Rapport généré le ' + new Date().toLocaleDateString('fr-FR') + ' à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), size: 17, color: '94A3B8', italics: true })] }));
 
-                // Dashboard - Indicateurs clés
-                children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [new TextRun({ text: 'Rapport généré le ' + new Date().toLocaleDateString('fr-FR') + ' à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), size: 18, color: '94A3B8', italics: true })] }));
-                children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'TABLEAU DE BORD', bold: true, size: 32, color: '1E40AF' })] }));
-                children.push(new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: 'Vue synthétique de l\'analyse de risques', size: 22, color: '64748B' })] }));
+                children.push(subHeading('TABLEAU DE BORD', '1E40AF', 80, 120));
 
-                // Indicateurs en ligne
-                children.push(new Table({
-                    width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                        new TableRow({
-                            children: [
-                                cell(D.bv.length, 20, { center: true, bold: true, color: '3B82F6', size: 48, fill: 'EFF6FF' }),
-                                cell(D.fe.length, 20, { center: true, bold: true, color: 'DC2626', size: 48, fill: 'FEF2F2' }),
-                                cell(D.rs.filter(r => r.retained).length, 20, { center: true, bold: true, color: '7C3AED', size: 48, fill: 'F5F3FF' }),
-                                cell(risks.length, 20, { center: true, bold: true, color: 'EA580C', size: 48, fill: 'FFF7ED' }),
-                                cell(D.measures.length, 20, { center: true, bold: true, color: '16A34A', size: 48, fill: 'F0FDF4' })
-                            ]
-                        }),
-                        new TableRow({
-                            children: [
-                                cell('Valeurs Métier', 20, { center: true, size: 18 }),
-                                cell('Événements', 20, { center: true, size: 18 }),
-                                cell('SR/OV Retenus', 20, { center: true, size: 18 }),
-                                cell('Risques', 20, { center: true, size: 18 }),
-                                cell('Mesures', 20, { center: true, size: 18 })
-                            ]
-                        })
-                    ]
-                }));
+                // Indicateurs clés en ligne
+                children.push(makeTable([20, 20, 20, 20, 20], w => [
+                    new TableRow({
+                        cantSplit: true, children: [
+                            cell(D.bv.length, w[0], { center: true, bold: true, color: '3B82F6', size: 44, fill: 'EFF6FF' }),
+                            cell(D.fe.length, w[1], { center: true, bold: true, color: 'DC2626', size: 44, fill: 'FEF2F2' }),
+                            cell(D.rs.filter(r => r.retained).length, w[2], { center: true, bold: true, color: '7C3AED', size: 44, fill: 'F5F3FF' }),
+                            cell(risks.length, w[3], { center: true, bold: true, color: 'EA580C', size: 44, fill: 'FFF7ED' }),
+                            cell(D.measures.length, w[4], { center: true, bold: true, color: '16A34A', size: 44, fill: 'F0FDF4' })
+                        ]
+                    }),
+                    new TableRow({
+                        cantSplit: true, children: [
+                            cell('Valeurs Métier', w[0], { center: true, size: 17, fill: 'F8FAFC' }),
+                            cell('Événements', w[1], { center: true, size: 17, fill: 'F8FAFC' }),
+                            cell('SR/OV Retenus', w[2], { center: true, size: 17, fill: 'F8FAFC' }),
+                            cell('Risques', w[3], { center: true, size: 17, fill: 'F8FAFC' }),
+                            cell('Mesures', w[4], { center: true, size: 17, fill: 'F8FAFC' })
+                        ]
+                    })
+                ]));
 
-                // Graphique Répartition des Risques (3 niveaux ANSSI : Élevé, Moyen, Faible)
-                children.push(new Paragraph({ spacing: { before: 400 }, children: [new TextRun({ text: 'Répartition des Risques par Niveau (Matrice ANSSI)', bold: true, size: 26, color: '1E40AF' })] }));
+                // Répartition des Risques (3 niveaux ANSSI)
+                children.push(labelHeading('Répartition des Risques par Niveau (Matrice ANSSI)', '1E40AF', 200, 50));
                 const riskTotal = risks.length || 1;
-                children.push(new Table({
-                    width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                        new TableRow({ children: [cell('Élevé (Inacceptable)', 30, { noBorder: true, color: 'DC2626', bold: true }), progressBar(byLvl.e / riskTotal * 100, 'DC2626', 55), cell(byLvl.e + ' (' + Math.round(byLvl.e / riskTotal * 100) + '%)', 15, { noBorder: true, center: true, bold: true, color: 'DC2626' })] }),
-                        new TableRow({ children: [cell('Moyen (Tolérable)', 30, { noBorder: true, color: 'EAB308', bold: true }), progressBar(byLvl.m / riskTotal * 100, 'EAB308', 55), cell(byLvl.m + ' (' + Math.round(byLvl.m / riskTotal * 100) + '%)', 15, { noBorder: true, center: true, bold: true, color: 'EAB308' })] }),
-                        new TableRow({ children: [cell('Faible (Acceptable)', 30, { noBorder: true, color: '22C55E', bold: true }), progressBar(byLvl.f / riskTotal * 100, '22C55E', 55), cell(byLvl.f + ' (' + Math.round(byLvl.f / riskTotal * 100) + '%)', 15, { noBorder: true, center: true, bold: true, color: '22C55E' })] })
-                    ]
-                }));
+                children.push(makeTable([28, 56, 16], w => [
+                    barTableRow('Élevé (Inacceptable)', byLvl.e / riskTotal * 100, 'DC2626', byLvl.e + ' (' + Math.round(byLvl.e / riskTotal * 100) + '%)', w),
+                    barTableRow('Moyen (Tolérable)', byLvl.m / riskTotal * 100, 'CA8A04', byLvl.m + ' (' + Math.round(byLvl.m / riskTotal * 100) + '%)', w, { barColor: 'EAB308' }),
+                    barTableRow('Faible (Acceptable)', byLvl.f / riskTotal * 100, '16A34A', byLvl.f + ' (' + Math.round(byLvl.f / riskTotal * 100) + '%)', w, { barColor: '22C55E' })
+                ], PAGE_W, { noOuterBorder: true }));
 
-                // Graphique Avancement PACS
-                children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: 'Avancement du Plan de Traitement (PACS)', bold: true, size: 26, color: '1E40AF' })] }));
+                // Avancement PACS
+                children.push(labelHeading(`Avancement du Plan de Traitement (PACS) — ${pctDone}% complété`, '1E40AF', 180, 50));
                 const mTotal = D.measures.length || 1;
-                children.push(new Table({
-                    width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                        new TableRow({ children: [cell('Terminé', 25, { noBorder: true, color: '22C55E', bold: true }), progressBar(mStat.done / mTotal * 100, '22C55E', 60), cell(mStat.done + ' (' + Math.round(mStat.done / mTotal * 100) + '%)', 15, { noBorder: true, center: true, bold: true, color: '22C55E' })] }),
-                        new TableRow({ children: [cell('En cours', 25, { noBorder: true, color: 'EAB308', bold: true }), progressBar(mStat.ongoing / mTotal * 100, 'EAB308', 60), cell(mStat.ongoing + ' (' + Math.round(mStat.ongoing / mTotal * 100) + '%)', 15, { noBorder: true, center: true, bold: true, color: 'EAB308' })] }),
-                        new TableRow({ children: [cell('À faire', 25, { noBorder: true, color: '64748B', bold: true }), progressBar(mStat.todo / mTotal * 100, '64748B', 60), cell(mStat.todo + ' (' + Math.round(mStat.todo / mTotal * 100) + '%)', 15, { noBorder: true, center: true, bold: true, color: '64748B' })] })
-                    ]
-                }));
-                children.push(new Paragraph({ spacing: { before: 150 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Taux de complétion global: ' + pctDone + '%', bold: true, size: 28, color: '16A34A' })] }));
+                children.push(makeTable([28, 56, 16], w => [
+                    barTableRow('Terminé', mStat.done / mTotal * 100, '16A34A', mStat.done + ' (' + Math.round(mStat.done / mTotal * 100) + '%)', w, { barColor: '22C55E' }),
+                    barTableRow('En cours', mStat.ongoing / mTotal * 100, 'CA8A04', mStat.ongoing + ' (' + Math.round(mStat.ongoing / mTotal * 100) + '%)', w, { barColor: 'EAB308' }),
+                    barTableRow('À faire', mStat.todo / mTotal * 100, '64748B', mStat.todo + ' (' + Math.round(mStat.todo / mTotal * 100) + '%)', w)
+                ], PAGE_W, { noOuterBorder: true }));
 
                 // Couverture & Traçabilité
                 const vmWithMission = D.bv.filter(b => b.mission && D.missions.some(m => m.id === b.mission)).length;
@@ -3836,284 +4321,252 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 const risksNeedingMeasure = risks.filter(r => { const d = latestRR(r.id)?.decision; return d !== 'accepté' && d !== 'éviter'; });
                 const risksWithMeasure = risksNeedingMeasure.filter(r => D.measures.some(m => (m.riskIds || []).includes(r.id))).length;
                 const risksWithRR = risks.filter(r => D.risquesResiduels.some(rr => rr.riskId === r.id)).length;
-                const covRow = (label, n, total) => { const pct = total ? Math.round(n / total * 100) : 0; const c = pct >= 80 ? '16A34A' : pct >= 50 ? 'EAB308' : pct > 0 ? 'F97316' : 'DC2626'; return new TableRow({ children: [cell(label, 50, { noBorder: true, bold: true }), progressBar(pct, c, 35), cell(n + '/' + total, 15, { noBorder: true, center: true, bold: true, color: c })] }); };
-                children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: 'Couverture & Traçabilité', bold: true, size: 26, color: '1E40AF' })] }));
-                children.push(new Table({
-                    width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
+                children.push(labelHeading('Couverture & Traçabilité', '1E40AF', 180, 50));
+                children.push(makeTable([44, 44, 12], w => {
+                    const covRow = (label, n, total) => { const pct = total ? Math.round(n / total * 100) : 0; const c = pct >= 80 ? '16A34A' : pct >= 50 ? 'CA8A04' : pct > 0 ? 'EA580C' : 'DC2626'; return barTableRow(label, pct, c, n + '/' + total, w, { labelColor: '0F172A' }); };
+                    return [
                         covRow('VM liées à une mission', vmWithMission, D.bv.length),
                         covRow('ER liés à un couple SR/OV', erLinked, D.fe.length),
                         covRow('Couples retenus couverts par un SS', srCov, srRetTotal),
                         covRow('SS avec scénario opérationnel', ssWithOS, D.ss.length),
                         covRow('Risques à traiter avec mesure', risksWithMeasure, risksNeedingMeasure.length),
                         covRow('Risques avec résiduel évalué', risksWithRR, risks.length)
-                    ]
-                }));
+                    ];
+                }, PAGE_W, { noOuterBorder: true }));
 
-                // Décisions de traitement (par risque, selon la dernière évaluation retenue)
+                // Décisions de traitement
                 if (risks.length) {
                     const decCounts = { accepté: 0, éviter: 0, transféré: 0, réduit: 0 };
                     risks.forEach(r => { const rr = latestRR(r.id); if (rr && decCounts[rr.decision] !== undefined) decCounts[rr.decision]++; });
                     const decided = decCounts['accepté'] + decCounts['éviter'] + decCounts['transféré'] + decCounts['réduit'];
                     const nonEval = risks.length - decided;
-                    children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: 'Décisions de traitement (' + decided + '/' + risks.length + ' risques décidés)', bold: true, size: 26, color: '1E40AF' })] }));
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [cell('Réduit', 25, { noBorder: true, center: true, bold: true, color: 'CA8A04' }), cell('Accepté', 25, { noBorder: true, center: true, bold: true, color: '16A34A' }), cell('Transféré', 25, { noBorder: true, center: true, bold: true, color: '3B82F6' }), cell('Évité', 25, { noBorder: true, center: true, bold: true, color: '7C3AED' })] }),
-                            new TableRow({ children: [cell(decCounts['réduit'], 25, { noBorder: true, center: true, bold: true, size: 36, color: 'CA8A04' }), cell(decCounts['accepté'], 25, { noBorder: true, center: true, bold: true, size: 36, color: '16A34A' }), cell(decCounts['transféré'], 25, { noBorder: true, center: true, bold: true, size: 36, color: '3B82F6' }), cell(decCounts['éviter'], 25, { noBorder: true, center: true, bold: true, size: 36, color: '7C3AED' })] })
-                        ]
-                    }));
-                    if (nonEval > 0) children.push(new Paragraph({ spacing: { before: 80 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: nonEval + ' risque(s) non évalué(s) (sans évaluation résiduelle)', italics: true, size: 20, color: '94A3B8' })] }));
+                    children.push(labelHeading(`Décisions de traitement (${decided}/${risks.length} risques décidés)`, '1E40AF', 220, 80));
+                    children.push(makeTable([25, 25, 25, 25], w => [
+                        new TableRow({ cantSplit: true, children: [cell('Réduit', w[0], { center: true, bold: true, color: 'CA8A04', fill: 'FEFCE8' }), cell('Accepté', w[1], { center: true, bold: true, color: '16A34A', fill: 'F0FDF4' }), cell('Transféré', w[2], { center: true, bold: true, color: '2563EB', fill: 'EFF6FF' }), cell('Évité', w[3], { center: true, bold: true, color: '7C3AED', fill: 'F5F3FF' })] }),
+                        new TableRow({ cantSplit: true, children: [cell(decCounts['réduit'], w[0], { center: true, bold: true, size: 32, color: 'CA8A04' }), cell(decCounts['accepté'], w[1], { center: true, bold: true, size: 32, color: '16A34A' }), cell(decCounts['transféré'], w[2], { center: true, bold: true, size: 32, color: '2563EB' }), cell(decCounts['éviter'], w[3], { center: true, bold: true, size: 32, color: '7C3AED' })] })
+                    ]));
+                    if (nonEval > 0) children.push(new Paragraph({ spacing: { before: 60 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: nonEval + ' risque(s) non évalué(s) (sans évaluation résiduelle)', italics: true, size: 18, color: '94A3B8' })] }));
                 }
 
                 // ==================== PAGE 2: ATELIER 1 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
-                children.push(new Paragraph({ shading: { fill: '3B82F6', type: ShadingType.CLEAR }, spacing: { after: 200 }, children: [new TextRun({ text: '  ATELIER 1 - Cadrage et Socle de Sécurité', bold: true, size: 32, color: 'FFFFFF' })] }));
+                children.push(atelierBanner('ATELIER 1 — Cadrage et Socle de Sécurité', '3B82F6'));
 
-                // Périmètre + Missions
                 if (D.meta.scope) {
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Périmètre de l\'étude', bold: true, size: 24, color: '1E40AF' })] }));
-                    children.push(new Paragraph({ spacing: { before: 60 }, children: [new TextRun({ text: D.meta.scope, size: 20, color: '475569' })] }));
+                    children.push(labelHeading('Périmètre de l\'étude', '1E40AF', 140, 60));
+                    children.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: D.meta.scope, size: 19, color: '334155' })] }));
                 }
                 if (D.missions.length) {
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Missions', bold: true, size: 24, color: '1E40AF' })] }));
+                    children.push(labelHeading('Missions', '1E40AF', 140, 60));
                     D.missions.forEach(m => {
                         const linkedVM = D.bv.filter(b => b.mission === m.id);
                         const lbl = linkedVM.length ? '  (' + linkedVM.length + ' VM liée' + (linkedVM.length > 1 ? 's' : '') + ')' : '';
-                        children.push(new Paragraph({ spacing: { before: 60 }, children: [new TextRun({ text: '• ' + m.t + lbl, size: 20, color: '475569' })] }));
+                        children.push(new Paragraph({ spacing: { before: 40, after: 20 }, children: [new TextRun({ text: '• ' + m.t + lbl, size: 19, color: '334155' })] }));
                     });
                 }
 
-                // Graphique répartition VM par type
+                // Tableau 1.1 Valeurs Métier (description intégrée directement sous le nom)
+                children.push(subHeading('1.1 Valeurs Métier'));
                 if (D.bv.length) {
-                    const vmTypes = {}; D.bv.forEach(b => { vmTypes[b.type] = (vmTypes[b.type] || 0) + 1; });
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Répartition des Valeurs Métier par Type', bold: true, size: 24, color: '3B82F6' })] }));
-                    const vmRows = Object.entries(vmTypes).map(([type, count]) => new TableRow({ children: [cell(type, 40, { noBorder: true }), progressBar(count / D.bv.length * 100, '3B82F6', 45), cell(count, 15, { noBorder: true, center: true, bold: true, color: '3B82F6' })] }));
-                    if (vmRows.length) children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: vmRows }));
-                }
-
-                // Tableau VM
-                children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: '1.1 Valeurs Métier', bold: true, size: 26, color: '1E40AF' })] }));
-                if (D.bv.length) {
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('ID', 7), hdrCell('Dénomination', 26), hdrCell('Type', 10), hdrCell('Mission', 12), hdrCell('Biens Support', 22), hdrCell('Resp.', 11), hdrCell('Desc.', 12)] }),
-                            ...D.bv.map((b, i) => new TableRow({ children: [cell('VM' + (i + 1), 7, { bold: true, color: '3B82F6' }), cell(b.name, 26), cell(b.type, 10), cell(b.mission ? ((D.missions.find(m => m.id === b.mission) || {}).t || '-') : '-', 12), cell(b.support || '-', 22), cell(b.owner || '-', 11), cell(b.desc ? 'Oui' : 'Non', 12, { center: true, color: b.desc ? '16A34A' : '94A3B8' })] }))
-                        ]
-                    }));
+                    children.push(makeTable([7, 34, 11, 14, 22, 12], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('ID', w[0]), hdrCell('Dénomination & Description', w[1]), hdrCell('Type', w[2]), hdrCell('Mission', w[3]), hdrCell('Biens Support', w[4]), hdrCell('Resp.', w[5])] }),
+                        ...D.bv.map((b, i) => {
+                            const nameParas = [new Paragraph({ spacing: { after: b.desc ? 30 : 0 }, children: [new TextRun({ text: b.name || '-', bold: true, size: 19, color: '0F172A' })] })];
+                            if (b.desc) nameParas.push(new Paragraph({ children: [new TextRun({ text: b.desc, size: 17, color: '475569', italics: true })] }));
+                            const nameCell = new TableCell({ borders, width: { size: w[1], type: WidthType.DXA }, margins: { top: 45, bottom: 45, left: 70, right: 70 }, verticalAlign: VerticalAlign.CENTER, children: nameParas });
+                            return new TableRow({
+                                cantSplit: true, children: [
+                                    cell('VM' + (i + 1), w[0], { bold: true, color: '3B82F6', center: true }),
+                                    nameCell,
+                                    cell(b.type, w[2], { center: true }),
+                                    cell(b.mission ? ((D.missions.find(m => m.id === b.mission) || {}).t || '-') : '-', w[3]),
+                                    multiCell(b.support || '-', w[4], { size: 18 }),
+                                    cell(b.owner || '-', w[5])
+                                ]
+                            });
+                        })
+                    ]));
                 } else {
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucune valeur métier définie', italics: true, color: '64748B' })] }));
                 }
 
-                // Détail des descriptions VM si elles existent
-                const vmWithDesc = D.bv.filter(b => b.desc);
-                if (vmWithDesc.length) {
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Descriptions des Valeurs Métier:', bold: true, size: 22, color: '3B82F6' })] }));
-                    vmWithDesc.forEach((b, i) => {
-                        const idx = D.bv.findIndex(x => x.id === b.id) + 1;
-                        children.push(new Paragraph({ spacing: { before: 80 }, children: [new TextRun({ text: 'VM' + idx + ' - ' + b.name + ': ', bold: true, size: 20 }), new TextRun({ text: b.desc, size: 20, color: '475569' })] }));
-                    });
-                }
-
-                // Graphique répartition ER par gravité
-                const erByG = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.fe.forEach(f => { erByG[f.g] = (erByG[f.g] || 0) + 1; });
-                children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: 'Répartition des Événements Redoutés par Gravité', bold: true, size: 24, color: 'DC2626' })] }));
+                // 1.2 Événements Redoutés
+                children.push(subHeading('1.2 Événements Redoutés'));
                 if (D.fe.length) {
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [cell('G4 - Critique', 30, { noBorder: true, color: 'DC2626', bold: true }), progressBar(erByG[4] / D.fe.length * 100, 'DC2626', 50), cell(erByG[4], 20, { noBorder: true, center: true, bold: true, color: 'DC2626' })] }),
-                            new TableRow({ children: [cell('G3 - Grave', 30, { noBorder: true, color: 'F97316', bold: true }), progressBar(erByG[3] / D.fe.length * 100, 'F97316', 50), cell(erByG[3], 20, { noBorder: true, center: true, bold: true, color: 'F97316' })] }),
-                            new TableRow({ children: [cell('G2 - Significative', 30, { noBorder: true, color: 'EAB308', bold: true }), progressBar(erByG[2] / D.fe.length * 100, 'EAB308', 50), cell(erByG[2], 20, { noBorder: true, center: true, bold: true, color: 'EAB308' })] }),
-                            new TableRow({ children: [cell('G1 - Mineure', 30, { noBorder: true, color: '22C55E', bold: true }), progressBar(erByG[1] / D.fe.length * 100, '22C55E', 50), cell(erByG[1], 20, { noBorder: true, center: true, bold: true, color: '22C55E' })] })
-                        ]
-                    }));
+                    const erByG = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.fe.forEach(f => { erByG[f.g] = (erByG[f.g] || 0) + 1; });
+                    children.push(makeTable([26, 62, 12], w => [
+                        barTableRow('G4 — Critique', erByG[4] / D.fe.length * 100, 'DC2626', erByG[4], w),
+                        barTableRow('G3 — Grave', erByG[3] / D.fe.length * 100, 'EA580C', erByG[3], w, { barColor: 'F97316' }),
+                        barTableRow('G2 — Significative', erByG[2] / D.fe.length * 100, 'CA8A04', erByG[2], w, { barColor: 'EAB308' }),
+                        barTableRow('G1 — Mineure', erByG[1] / D.fe.length * 100, '16A34A', erByG[1], w, { barColor: '22C55E' })
+                    ], PAGE_W, { noOuterBorder: true }));
+                    children.push(new Paragraph({ spacing: { after: 80 }, children: [] }));
+                    children.push(makeTable([7, 9, 44, 12, 19, 9], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('ID', w[0], { center: true }), hdrCell('VM', w[1], { center: true }), hdrCell('Description', w[2]), hdrCell('DICP', w[3], { center: true }), hdrCell('Impact', w[4]), hdrCell('G', w[5], { center: true })] }),
+                        ...D.fe.map((f, i) => {
+                            const bvi = D.bv.findIndex(b => b.id === f.bv);
+                            const vmCode = bvi >= 0 ? 'VM' + (bvi + 1) : 'VM?';
+                            const gc = BDC.gravites[parseInt(f.g) - 1]?.c?.replace('#', '') || '666666';
+                            const dicpTxt = (f.dicp || []).join('/') || '-';
+                            return new TableRow({ cantSplit: true, children: [cell('ER' + (i + 1), w[0], { bold: true, color: 'DC2626', center: true }), cell(vmCode, w[1], { center: true, color: '3B82F6', bold: true }), multiCell(f.desc, w[2]), cell(dicpTxt, w[3], { center: true, bold: Boolean((f.dicp || []).length), color: '1E40AF' }), cell(f.impact || '-', w[4]), cell('G' + f.g, w[5], { center: true, bold: true, color: gc })] });
+                        })
+                    ]));
                 } else {
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun événement redouté défini', italics: true, color: '64748B' })] }));
                 }
 
-                // Tableau ER
-                children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: '1.2 Événements Redoutés', bold: true, size: 26, color: '1E40AF' })] }));
-                if (D.fe.length) {
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('ID', 7), hdrCell('VM', 10), hdrCell('Description', 43), hdrCell('DICP', 12), hdrCell('Impact', 18), hdrCell('G', 10)] }),
-                            ...D.fe.map((f, i) => { const bvi = D.bv.findIndex(b => b.id === f.bv); const vmCode = bvi >= 0 ? 'VM' + (bvi + 1) : 'VM?'; const gc = BDC.gravites[parseInt(f.g) - 1]?.c?.replace('#', '') || '666666'; const dicpTxt = (f.dicp || []).join('/') || '-'; return new TableRow({ children: [cell('ER' + (i + 1), 7, { bold: true, color: 'DC2626' }), cell(vmCode, 10), cell(f.desc, 43), cell(dicpTxt, 12, { center: true, bold: Boolean((f.dicp || []).length), color: '1E40AF' }), cell(f.impact || '-', 18), cell('G' + f.g, 10, { center: true, bold: true, color: gc })] }); })
-                        ]
-                    }));
-                } else {
-                    children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun événement redouté défini', italics: true, color: '64748B' })] }));
-                }
-
-                // Socle de Sécurité
+                // 1.3 Socle de Sécurité
                 if (D.baseline.length) {
-                    children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: '1.3 Socle de Sécurité', bold: true, size: 26, color: '1E40AF' })] }));
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('Référentiel', 50), hdrCell('État', 20), hdrCell('Écarts', 30)] }),
-                            ...D.baseline.map(b => { const sc = b.status === 'Appliqué' ? '16A34A' : b.status === 'Partiel' ? 'EAB308' : b.status === 'En cours' ? '3B82F6' : b.status === 'Non appliqué' ? 'DC2626' : '64748B'; return new TableRow({ children: [cell(b.ref || '-', 50), cell(b.status || '-', 20, { center: true, bold: true, color: sc }), cell(b.gap || '-', 30)] }); })
-                        ]
-                    }));
+                    children.push(subHeading('1.3 Socle de Sécurité'));
+                    children.push(makeTable([48, 18, 34], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('Référentiel', w[0]), hdrCell('État', w[1], { center: true }), hdrCell('Écarts', w[2])] }),
+                        ...D.baseline.map(b => {
+                            const sc = b.status === 'Appliqué' ? '16A34A' : b.status === 'Partiel' ? 'CA8A04' : b.status === 'En cours' ? '2563EB' : b.status === 'Non appliqué' ? 'DC2626' : '64748B';
+                            return new TableRow({ cantSplit: true, children: [cell(b.ref || '-', w[0]), cell(b.status || '-', w[1], { center: true, bold: true, color: sc }), multiCell(b.gap || '-', w[2])] });
+                        })
+                    ]));
                 }
 
                 // ==================== PAGE 3: ATELIER 2 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
-                children.push(new Paragraph({ shading: { fill: '7C3AED', type: ShadingType.CLEAR }, spacing: { after: 200 }, children: [new TextRun({ text: '  ATELIER 2 - Sources de Risque & Objectifs Visés', bold: true, size: 32, color: 'FFFFFF' })] }));
+                children.push(atelierBanner('ATELIER 2 — Sources de Risque & Objectifs Visés', '7C3AED'));
 
-                // Graphique Couples retenus vs non retenus
                 const srRetained = D.rs.filter(r => r.retained).length;
                 const srNotRetained = D.rs.length - srRetained;
-                children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: '2.1 Couples SR/OV - Analyse de Pertinence', bold: true, size: 26, color: '1E40AF' })] }));
+                children.push(subHeading('2.1 Couples SR/OV — Analyse de Pertinence', '1E40AF', 120));
                 if (D.rs.length) {
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [cell('Retenus', 30, { noBorder: true, color: '16A34A', bold: true }), progressBar(srRetained / D.rs.length * 100, '16A34A', 50), cell(srRetained + ' / ' + D.rs.length, 20, { noBorder: true, center: true, bold: true, color: '16A34A' })] }),
-                            new TableRow({ children: [cell('Non retenus', 30, { noBorder: true, color: '94A3B8', bold: true }), progressBar(srNotRetained / D.rs.length * 100, '94A3B8', 50), cell(srNotRetained + ' / ' + D.rs.length, 20, { noBorder: true, center: true, bold: true, color: '94A3B8' })] })
-                        ]
-                    }));
-                }
-
-                // Tableau des Couples SR/OV (strict 1 SR ↔ 1 OV, pertinence 4 niveaux)
-                children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Récapitulatif des Couples SR/OV:', bold: true, size: 22, color: 'EA580C' })] }));
-                if (D.rs.length) {
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('Couple', 8), hdrCell('Source de Risque', 24), hdrCell('Objectif Visé', 22), hdrCell('M', 6), hdrCell('R', 6), hdrCell('Pert.', 12), hdrCell('Retenu', 8), hdrCell('Justification', 14)] }),
-                            ...D.rs.map((r, i) => { const p = getPertinence(r.mot, r.res); return new TableRow({ children: [cell('C' + (i + 1), 8, { bold: true, color: 'EA580C' }), cell(r.type, 24), cell(r.obj || '-', 22), cell(r.mot, 6, { center: true }), cell(r.res, 6, { center: true }), cell(p.n, 12, { center: true, color: p.hex, bold: true }), tickCell(r.retained, 8), multiCell(r.justif || '-', 14, { size: 17 })] }); })
-                        ]
-                    }));
+                    children.push(makeTable([26, 60, 14], w => [
+                        barTableRow('Retenus', srRetained / D.rs.length * 100, '16A34A', srRetained + ' / ' + D.rs.length, w),
+                        barTableRow('Non retenus', srNotRetained / D.rs.length * 100, '94A3B8', srNotRetained + ' / ' + D.rs.length, w)
+                    ], PAGE_W, { noOuterBorder: true }));
+                    children.push(new Paragraph({ spacing: { after: 100 }, children: [] }));
+                    children.push(makeTable([7, 23, 21, 5, 5, 13, 8, 18], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('ID', w[0], { center: true }), hdrCell('Source de Risque', w[1]), hdrCell('Objectif Visé', w[2]), hdrCell('M', w[3], { center: true }), hdrCell('R', w[4], { center: true }), hdrCell('Pert.', w[5], { center: true }), hdrCell('Retenu', w[6], { center: true }), hdrCell('Justification', w[7])] }),
+                        ...D.rs.map((r, i) => {
+                            const p = getPertinence(r.mot, r.res);
+                            return new TableRow({ cantSplit: true, children: [cell('C' + (i + 1), w[0], { bold: true, color: 'EA580C', center: true }), cell(r.type, w[1]), cell(r.obj || '-', w[2]), cell(r.mot, w[3], { center: true }), cell(r.res, w[4], { center: true }), cell(p.n, w[5], { center: true, color: p.hex, bold: true }), tickCell(r.retained, w[6]), multiCell(r.justif || '-', w[7], { size: 17 })] });
+                        })
+                    ]));
                 } else {
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun couple SR/OV défini', italics: true, color: '64748B' })] }));
                 }
 
-                // Matrice de liaison ER ↔ Couples retenus
+                // 2.2 Liaison ER ↔ Couples retenus
                 if (D.fe.length && D.rs.some(r => r.retained)) {
-                    children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: '2.2 Liaison Événements Redoutés ↔ Couples SR/OV retenus', bold: true, size: 24, color: '1E40AF' })] }));
+                    children.push(subHeading('2.2 Liaison Événements Redoutés ↔ Couples SR/OV retenus'));
                     const retCouples = D.rs.map((r, i) => ({ r, i })).filter(x => x.r.retained);
-                    const totalCouplesPct = Math.min(48, Math.max(24, retCouples.length * 6));
-                    const couplesW = retCouples.length ? +(totalCouplesPct / retCouples.length).toFixed(1) : 0;
-                    const erDescW = 100 - 16 - 8 - Math.round(couplesW * retCouples.length);
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('VM', 16), hdrCell('Événement Redouté', erDescW), hdrCell('G', 8), ...retCouples.map(x => hdrCell('C' + (x.i + 1), couplesW))] }),
-                            ...D.fe.map((f, fi) => { const bvi = D.bv.findIndex(b => b.id === f.bv); const vmCode = bvi >= 0 ? 'VM' + (bvi + 1) : 'VM?'; const gc = BDC.gravites[parseInt(f.g) - 1]?.c?.replace('#', '') || '666666'; return new TableRow({ children: [cell(vmCode, 16, { color: '3B82F6' }), cell('ER' + (fi + 1) + ': ' + (f.desc || '-'), erDescW), cell('G' + f.g, 8, { center: true, bold: true, color: gc }), ...retCouples.map(x => { const linked = D.erToSr.some(l => l.er === f.id && l.sr === x.r.id); return tickCell(linked, couplesW, { offText: '' }); })] }); })
-                        ]
-                    }));
+                    const totalCouplesPct = Math.min(48, Math.max(20, retCouples.length * 7));
+                    const eachC = totalCouplesPct / retCouples.length;
+                    const erDescW = 100 - 11 - 7 - totalCouplesPct;
+                    children.push(makeTable([11, erDescW, 7, ...retCouples.map(() => eachC)], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('VM', w[0], { center: true }), hdrCell('Événement Redouté', w[1]), hdrCell('G', w[2], { center: true }), ...retCouples.map((x, ci) => hdrCell('C' + (x.i + 1), w[3 + ci], { center: true }))] }),
+                        ...D.fe.map((f, fi) => {
+                            const bvi = D.bv.findIndex(b => b.id === f.bv);
+                            const vmCode = bvi >= 0 ? 'VM' + (bvi + 1) : 'VM?';
+                            const gc = BDC.gravites[parseInt(f.g) - 1]?.c?.replace('#', '') || '666666';
+                            return new TableRow({ cantSplit: true, children: [cell(vmCode, w[0], { color: '3B82F6', bold: true, center: true }), multiCell('ER' + (fi + 1) + ': ' + (f.desc || '-'), w[1]), cell('G' + f.g, w[2], { center: true, bold: true, color: gc }), ...retCouples.map((x, ci) => tickCell(D.erToSr.some(l => l.er === f.id && l.sr === x.r.id), w[3 + ci], { offText: '' }))] });
+                        })
+                    ]));
                 }
 
                 // ==================== PAGE 4: ATELIER 3 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
-                children.push(new Paragraph({ shading: { fill: '7C3AED', type: ShadingType.CLEAR }, spacing: { after: 200 }, children: [new TextRun({ text: '  ATELIER 3 - Écosystème & Scénarios Stratégiques', bold: true, size: 32, color: 'FFFFFF' })] }));
+                children.push(atelierBanner('ATELIER 3 — Écosystème & Scénarios Stratégiques', '7C3AED'));
 
-                // 3.1 Parties Prenantes (Écosystème — Atelier 3 EBIOS RM)
+                // 3.1 Parties Prenantes + Radar Écosystème PNG
                 if (D.pp.length) {
                     const anyPPRes = D.pp.some(ppHasRes);
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: '3.1 Parties Prenantes - Évaluation de l\'Écosystème', bold: true, size: 26, color: '1E40AF' })] }));
-
-                    // Graphique zones PP (effectives : résiduelles si évaluées, sinon initiales)
+                    children.push(subHeading('3.1 Parties Prenantes — Cartographie de l\'Écosystème', '1E40AF', 120));
                     const ppZones = { danger: 0, controle: 0, veille: 0 };
                     D.pp.forEach(p => { ppZones[ppZone(ppEffectiveThreat(p)).key]++; });
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [cell('Zone Danger (≥ 2)', 30, { noBorder: true, color: 'DC2626', bold: true }), progressBar(ppZones.danger / D.pp.length * 100, 'DC2626', 50), cell(ppZones.danger, 20, { noBorder: true, center: true, bold: true, color: 'DC2626' })] }),
-                            new TableRow({ children: [cell('Zone Contrôle (1 à < 2)', 30, { noBorder: true, color: 'EAB308', bold: true }), progressBar(ppZones.controle / D.pp.length * 100, 'EAB308', 50), cell(ppZones.controle, 20, { noBorder: true, center: true, bold: true, color: 'EAB308' })] }),
-                            new TableRow({ children: [cell('Zone Veille (< 1)', 30, { noBorder: true, color: '22C55E', bold: true }), progressBar(ppZones.veille / D.pp.length * 100, '22C55E', 50), cell(ppZones.veille, 20, { noBorder: true, center: true, bold: true, color: '22C55E' })] })
-                        ]
-                    }));
-                    if (anyPPRes) children.push(new Paragraph({ spacing: { before: 60 }, children: [new TextRun({ text: 'Répartition calculée sur le niveau de menace résiduel lorsque des mesures écosystème ont été évaluées.', italics: true, size: 18, color: '64748B' })] }));
+                    const radarPng = renderRadarToPng('eff');
 
-                    // Tableau PP (Initial + Mesures + Résiduel)
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('PP', 6), hdrCell('Nom & Mesures écosystème', 28), hdrCell('Cat.', 13), hdrCell('D/P/M/C', 11), hdrCell('Initial', 14), hdrCell('Résiduel', 14), hdrCell('Zone eff.', 14)] }),
-                            ...D.pp.map((p, i) => {
-                                const tI = ppThreat(p.d, p.p, p.m, p.c);
-                                const zI = ppZone(tI);
-                                const hasR = ppHasRes(p);
-                                const tR = hasR ? ppThreat(p.dRes, p.pRes, p.mRes, p.cRes) : null;
-                                const zEff = hasR ? ppZone(tR) : zI;
-                                const nameText = p.measures ? `${p.name}\nMesures : ${p.measures}` : p.name;
-                                const resText = hasR ? `${tR.toFixed(2)} (${p.dRes}/${p.pRes}/${p.mRes}/${p.cRes})` : '-';
-                                return new TableRow({
-                                    children: [
-                                        cell('PP' + (i + 1), 6, { bold: true, color: '7C3AED' }),
-                                        multiCell(nameText, 28),
-                                        cell(p.cat, 13),
-                                        cell(`${p.d}/${p.p}/${p.m}/${p.c}`, 11, { center: true }),
-                                        cell(`${tI.toFixed(2)} (${zI.n})`, 14, { center: true, bold: true, color: zI.hex }),
-                                        cell(resText, 14, { center: true, bold: hasR, color: hasR ? zEff.hex : '94A3B8' }),
-                                        cell(zEff.n, 14, { center: true, bold: true, color: zEff.hex })
-                                    ]
-                                });
+                    if (radarPng) {
+                        const zoneBlock = (lbl, count, txtColor, barColor) => [
+                            new Paragraph({
+                                tabStops: [{ type: TabStopType.RIGHT, position: 5600 }],
+                                spacing: { before: 70, after: 30 },
+                                children: [
+                                    new TextRun({ text: lbl, bold: true, size: 18, color: txtColor }),
+                                    new TextRun({ text: '\t' + count, bold: true, size: 18, color: txtColor })
+                                ]
+                            }),
+                            new Paragraph({ spacing: { before: 0, after: 40 }, children: [barImageRun(count / D.pp.length * 100, barColor, 360, 10)] })
+                        ];
+                        const rightChildren = [
+                            new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: 'Répartition par zone de menace', bold: true, size: 20, color: '1E40AF' })] }),
+                            ...zoneBlock('Zone Danger (≥ 2)', ppZones.danger, 'DC2626', 'DC2626'),
+                            ...zoneBlock('Zone Contrôle (1 à < 2)', ppZones.controle, 'CA8A04', 'EAB308'),
+                            ...zoneBlock('Zone Veille (< 1)', ppZones.veille, '16A34A', '22C55E')
+                        ];
+                        if (anyPPRes) rightChildren.push(new Paragraph({ spacing: { before: 90 }, children: [new TextRun({ text: 'Radar et répartition calculés sur la menace résiduelle lorsque des mesures écosystème sont évaluées.', italics: true, size: 16, color: '64748B' })] }));
+                        children.push(makeTable([40, 60], w => [
+                            new TableRow({
+                                cantSplit: true, children: [
+                                    new TableCell({ borders: noBorders, width: { size: w[0], type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new docx.ImageRun({ data: Uint8Array.from(atob(radarPng.data), ch => ch.charCodeAt(0)), transformation: { width: 215, height: 215 } })] })] }),
+                                    new TableCell({ borders: noBorders, width: { size: w[1], type: WidthType.DXA }, margins: { top: 40, bottom: 40, left: 160, right: 40 }, verticalAlign: VerticalAlign.CENTER, children: rightChildren })
+                                ]
                             })
-                        ]
-                    }));
+                        ], PAGE_W, { noOuterBorder: true }));
+                    }
+                    children.push(new Paragraph({ spacing: { after: 80 }, children: [] }));
+                    children.push(makeTable([6, 28, 13, 11, 14, 15, 13], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('PP', w[0], { center: true }), hdrCell('Nom & Mesures écosystème', w[1]), hdrCell('Cat.', w[2]), hdrCell('D/P/M/C', w[3], { center: true }), hdrCell('Initial', w[4], { center: true }), hdrCell('Résiduel', w[5], { center: true }), hdrCell('Zone eff.', w[6], { center: true })] }),
+                        ...D.pp.map((p, i) => {
+                            const tI = ppThreat(p.d, p.p, p.m, p.c);
+                            const zI = ppZone(tI);
+                            const hasR = ppHasRes(p);
+                            const tR = hasR ? ppThreat(p.dRes, p.pRes, p.mRes, p.cRes) : null;
+                            const zEff = hasR ? ppZone(tR) : zI;
+                            const nameText = p.measures ? `${p.name}\nMesures : ${p.measures}` : p.name;
+                            const resText = hasR ? `${tR.toFixed(2)} (${p.dRes}/${p.pRes}/${p.mRes}/${p.cRes})` : '-';
+                            return new TableRow({
+                                cantSplit: true, children: [
+                                    cell('PP' + (i + 1), w[0], { bold: true, color: '7C3AED', center: true }),
+                                    multiCell(nameText, w[1], { size: 18 }),
+                                    cell(p.cat, w[2], { size: 18 }),
+                                    cell(`${p.d}/${p.p}/${p.m}/${p.c}`, w[3], { center: true, size: 18 }),
+                                    cell(`${tI.toFixed(2)} (${zI.n})`, w[4], { center: true, bold: true, color: zI.hex, size: 18 }),
+                                    cell(resText, w[5], { center: true, bold: hasR, color: hasR ? zEff.hex : '94A3B8', size: 18 }),
+                                    cell(zEff.n, w[6], { center: true, bold: true, color: zEff.hex, size: 18 })
+                                ]
+                            });
+                        })
+                    ]));
                 }
 
-                // Graphique SS par gravité
-                const ssByG = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.ss.forEach(s => { ssByG[s.g] = (ssByG[s.g] || 0) + 1; });
-                if (D.ss.length) {
-                    children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: 'Répartition des Scénarios Stratégiques par Gravité', bold: true, size: 24, color: '7C3AED' })] }));
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [cell('G4 - Critique', 30, { noBorder: true, color: 'DC2626', bold: true }), progressBar(ssByG[4] / D.ss.length * 100, 'DC2626', 50), cell(ssByG[4], 20, { noBorder: true, center: true, bold: true, color: 'DC2626' })] }),
-                            new TableRow({ children: [cell('G3 - Grave', 30, { noBorder: true, color: 'F97316', bold: true }), progressBar(ssByG[3] / D.ss.length * 100, 'F97316', 50), cell(ssByG[3], 20, { noBorder: true, center: true, bold: true, color: 'F97316' })] }),
-                            new TableRow({ children: [cell('G2 - Significative', 30, { noBorder: true, color: 'EAB308', bold: true }), progressBar(ssByG[2] / D.ss.length * 100, 'EAB308', 50), cell(ssByG[2], 20, { noBorder: true, center: true, bold: true, color: 'EAB308' })] }),
-                            new TableRow({ children: [cell('G1 - Mineure', 30, { noBorder: true, color: '22C55E', bold: true }), progressBar(ssByG[1] / D.ss.length * 100, '22C55E', 50), cell(ssByG[1], 20, { noBorder: true, center: true, bold: true, color: '22C55E' })] })
-                        ]
-                    }));
-                }
-
-                // Scénarios Stratégiques détaillés :
-                // Chaque scénario est un bloc indivisible (keepNext + keepLines) sans saut de page forcé :
-                // 2 scénarios courts tiennent ensemble sur la même page, sinon Word bascule tout le bloc suivant.
-                // La hauteur max du graphe s'adapte dynamiquement à l'espace utile A4 restant après titre + description.
-                children.push(new Paragraph({
-                    keepNext: Boolean(D.ss.length),
-                    spacing: { before: 300, after: 80 },
-                    children: [new TextRun({ text: '3.2 Scénarios Stratégiques détaillés', bold: true, size: 26, color: '1E40AF' })]
-                }));
+                // 3.2 Scénarios Stratégiques détaillés
+                children.push(subHeading('3.2 Scénarios Stratégiques', '1E40AF', 260, 80));
                 if (D.ss.length) {
                     for (let i = 0; i < D.ss.length; i++) {
                         const s = D.ss[i];
                         const gc = BDC.gravites[parseInt(s.g) - 1]?.c?.replace('#', '') || '666666';
-
-                        // Pré-génération du graphe via buildSSMermaid (partagé avec l'UI)
                         let ssPng = null;
                         if (window.mermaid) {
                             const md = buildSSMermaid(s, { forWord: true });
-                            try {
-                                ssPng = await mermaidToPngSafe(md);
-                            } catch (e) { console.warn('Erreur Mermaid export Word SS:', e); }
+                            try { ssPng = await mermaidToPngSafe(md); } catch (e) { console.warn('Erreur Mermaid export Word SS:', e); }
                         }
-
                         const hasImg = Boolean(ssPng);
                         children.push(new Paragraph({
                             keepNext: Boolean(s.desc || hasImg),
                             shading: { fill: 'F5F3FF', type: ShadingType.CLEAR },
-                            spacing: { before: i === 0 ? 120 : 260, after: 80 },
+                            spacing: { before: i === 0 ? 100 : 240, after: 80 },
                             children: [
-                                new TextRun({ text: `  SS${i + 1} `, bold: true, size: 24, color: '7C3AED' }),
-                                new TextRun({ text: `- Gravité G${s.g}`, bold: true, size: 20, color: gc })
+                                new TextRun({ text: `  SS${i + 1} `, bold: true, size: 23, color: '7C3AED' }),
+                                new TextRun({ text: `— Gravité G${s.g}`, bold: true, size: 20, color: gc })
                             ]
                         }));
-
-                        if (s.desc) children.push(new Paragraph({
-                            keepNext: hasImg,
-                            keepLines: true,
-                            spacing: { after: 80 },
-                            children: [new TextRun({ text: s.desc })]
-                        }));
-
+                        if (s.desc) children.push(new Paragraph({ keepNext: hasImg, keepLines: true, spacing: { after: 80 }, children: [new TextRun({ text: s.desc, size: 19 })] }));
                         if (ssPng) {
-                            // Adaptation dynamique à la hauteur utile restante sur A4 (~940 px hors marges)
                             const estHeaderH = (i === 0 ? 45 : 0) + 45 + (s.desc ? Math.max(1, Math.ceil(s.desc.length / 85)) * 20 + 15 : 0);
                             const MAX_W = 680;
-                            const MAX_H = Math.max(300, Math.min(820, 940 - estHeaderH));
+                            const MAX_H = Math.max(300, Math.min(820, 920 - estHeaderH));
                             let fw = ssPng.w, fh = ssPng.h;
                             const scale = Math.min(MAX_W / fw, MAX_H / fh, 1);
                             if (scale < 1) { fw = Math.round(fw * scale); fh = Math.round(fh * scale); }
                             children.push(new Paragraph({
-                                alignment: AlignmentType.CENTER, spacing: { before: 80, after: 180 },
-                                children: [new docx.ImageRun({ data: Uint8Array.from(atob(ssPng.data), c => c.charCodeAt(0)), transformation: { width: fw, height: fh } })]
+                                alignment: AlignmentType.CENTER, spacing: { before: 60, after: 160 },
+                                children: [new docx.ImageRun({ data: Uint8Array.from(atob(ssPng.data), ch => ch.charCodeAt(0)), transformation: { width: fw, height: fh } })]
                             }));
                         }
                     }
@@ -4121,28 +4574,22 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
                 // ==================== PAGE 5: ATELIER 4 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
-                children.push(new Paragraph({ shading: { fill: 'EA580C', type: ShadingType.CLEAR }, spacing: { after: 200 }, children: [new TextRun({ text: '  ATELIER 4 - Scénarios Opérationnels', bold: true, size: 32, color: 'FFFFFF' })] }));
+                children.push(atelierBanner('ATELIER 4 — Scénarios Opérationnels', 'EA580C'));
 
-                // Graphique SO par vraisemblance
                 if (D.os.length) {
                     const soByV = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.os.forEach(o => { const v = calcSOPaths(o).effectiveV; soByV[v] = (soByV[v] || 0) + 1; });
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Répartition des Scénarios Opérationnels par Vraisemblance', bold: true, size: 24, color: 'EA580C' })] }));
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [cell('V4 - Quasi-certain', 30, { noBorder: true, color: 'DC2626', bold: true }), progressBar(soByV[4] / D.os.length * 100, 'DC2626', 50), cell(soByV[4], 20, { noBorder: true, center: true, bold: true, color: 'DC2626' })] }),
-                            new TableRow({ children: [cell('V3 - Très vrais.', 30, { noBorder: true, color: 'F97316', bold: true }), progressBar(soByV[3] / D.os.length * 100, 'F97316', 50), cell(soByV[3], 20, { noBorder: true, center: true, bold: true, color: 'F97316' })] }),
-                            new TableRow({ children: [cell('V2 - Vraisemblable', 30, { noBorder: true, color: 'EAB308', bold: true }), progressBar(soByV[2] / D.os.length * 100, 'EAB308', 50), cell(soByV[2], 20, { noBorder: true, center: true, bold: true, color: 'EAB308' })] }),
-                            new TableRow({ children: [cell('V1 - Peu vrais.', 30, { noBorder: true, color: '22C55E', bold: true }), progressBar(soByV[1] / D.os.length * 100, '22C55E', 50), cell(soByV[1], 20, { noBorder: true, center: true, bold: true, color: '22C55E' })] })
-                        ]
-                    }));
+                    children.push(makeTable([25, 25, 25, 25], w => [
+                        new TableRow({
+                            cantSplit: true, children: [
+                                cell(`V4 Quasi-certain : ${soByV[4]}`, w[0], { center: true, bold: true, color: 'DC2626', fill: 'FEF2F2', size: 17 }),
+                                cell(`V3 Très vrais. : ${soByV[3]}`, w[1], { center: true, bold: true, color: 'EA580C', fill: 'FFF7ED', size: 17 }),
+                                cell(`V2 Vraisemblable : ${soByV[2]}`, w[2], { center: true, bold: true, color: 'CA8A04', fill: 'FEFCE8', size: 17 }),
+                                cell(`V1 Peu vrais. : ${soByV[1]}`, w[3], { center: true, bold: true, color: '16A34A', fill: 'F0FDF4', size: 17 })
+                            ]
+                        })
+                    ]));
                 }
 
-                // Scénarios Opérationnels : titre + chaîne + description + graphe (synthétique ou détaillé)
-                children.push(new Paragraph({
-                    keepNext: Boolean(D.os.length),
-                    spacing: { before: 300, after: 80 },
-                    children: [new TextRun({ text: '4.1 Scénarios Opérationnels', bold: true, size: 26, color: '1E40AF' })]
-                }));
                 if (D.os.length) {
                     const useDetailedWord = Boolean(D.meta.wordDetailedGraphs);
                     for (let i = 0; i < D.os.length; i++) {
@@ -4165,56 +4612,43 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                         };
                         const hasAnyBrick = activeBricks.entree.length || activeBricks.exploitation.length || activeBricks.impact.length;
 
-                        // Pré-génération du graphe Mermaid PNG (synthétique par défaut, détaillé si option activée)
                         let osPng = null;
                         if (window.mermaid) {
                             const md = buildSOMermaid(o, { detailed: useDetailedWord, forWord: true });
-                            try {
-                                osPng = await mermaidToPngSafe(md);
-                            } catch (e) { console.warn('Erreur Mermaid export Word:', e); }
+                            try { osPng = await mermaidToPngSafe(md); } catch (e) { console.warn('Erreur Mermaid export Word:', e); }
                         }
 
                         children.push(new Paragraph({
                             keepNext: true,
                             shading: { fill: 'FFF7ED', type: ShadingType.CLEAR },
-                            spacing: { before: i === 0 ? 120 : 260, after: 80 },
+                            spacing: { before: i === 0 ? 100 : 240, after: 80 },
                             children: [
-                                new TextRun({ text: `  SO${i + 1} `, bold: true, size: 24, color: 'EA580C' }),
-                                new TextRun({ text: `(SS${ssi}) - Vraisemblance V${vEff}`, bold: true, size: 20, color: vc })
+                                new TextRun({ text: `  SO${i + 1} `, bold: true, size: 23, color: 'EA580C' }),
+                                new TextRun({ text: `(SS${ssi}) — Vraisemblance V${vEff}`, bold: true, size: 20, color: vc })
                             ]
                         }));
                         children.push(new Paragraph({
                             keepNext: Boolean(o.desc || (o.vOverride && o.vJustif) || osPng),
                             keepLines: true,
-                            spacing: { after: 80 },
-                            children: [new TextRun({ text: traceTxt, size: 18, color: '475569', italics: true })]
+                            spacing: { after: 70 },
+                            children: [new TextRun({ text: traceTxt, size: 17, color: '475569', italics: true })]
                         }));
-
-                        if (o.desc) children.push(new Paragraph({
-                            keepNext: Boolean((o.vOverride && o.vJustif) || osPng),
-                            keepLines: true,
-                            spacing: { after: 60 },
-                            children: [new TextRun({ text: o.desc })]
-                        }));
-                        if (o.vOverride && o.vJustif) children.push(new Paragraph({
-                            keepNext: Boolean(osPng),
-                            spacing: { after: 60 },
-                            children: [new TextRun({ text: `Justification vraisemblance V${vEff} : ${o.vJustif}`, italics: true, size: 18, color: '64748B' })]
-                        }));
+                        if (o.desc) children.push(new Paragraph({ keepNext: Boolean((o.vOverride && o.vJustif) || osPng), keepLines: true, spacing: { after: 60 }, children: [new TextRun({ text: o.desc, size: 19 })] }));
+                        if (o.vOverride && o.vJustif) children.push(new Paragraph({ keepNext: Boolean(osPng), spacing: { after: 60 }, children: [new TextRun({ text: `Justification vraisemblance V${vEff} : ${o.vJustif}`, italics: true, size: 17, color: '64748B' })] }));
 
                         if (osPng) {
                             const colHeight = list => list.reduce((acc, b) => acc + 26 + (b.desc ? Math.ceil(b.desc.length / 40) * 16 : 0) + 10, 0);
                             const maxColH = Math.max(colHeight(activeBricks.entree), colHeight(activeBricks.exploitation), colHeight(activeBricks.impact), 40);
-                            const estTableH = hasAnyBrick ? Math.min(360, 45 + maxColH) : 0;
+                            const estTableH = hasAnyBrick ? Math.min(340, 45 + maxColH) : 0;
                             const estHeaderH = (i === 0 ? 45 : 0) + 45 + Math.max(1, Math.ceil(traceTxt.length / 95)) * 18 + 12 + (o.desc ? Math.max(1, Math.ceil(o.desc.length / 85)) * 20 + 15 : 0);
                             const MAX_W = 680;
-                            const MAX_H = Math.max(260, Math.min(760, 920 - estHeaderH - estTableH));
+                            const MAX_H = Math.max(260, Math.min(760, 900 - estHeaderH - estTableH));
                             let fw = osPng.w, fh = osPng.h;
                             const scale = Math.min(MAX_W / fw, MAX_H / fh, 1);
                             if (scale < 1) { fw = Math.round(fw * scale); fh = Math.round(fh * scale); }
                             children.push(new Paragraph({
-                                alignment: AlignmentType.CENTER, spacing: { before: 80, after: 140 },
-                                children: [new docx.ImageRun({ data: Uint8Array.from(atob(osPng.data), c => c.charCodeAt(0)), transformation: { width: fw, height: fh } })]
+                                alignment: AlignmentType.CENTER, spacing: { before: 60, after: 120 },
+                                children: [new docx.ImageRun({ data: Uint8Array.from(atob(osPng.data), ch => ch.charCodeAt(0)), transformation: { width: fw, height: fh } })]
                             }));
                         }
 
@@ -4232,46 +4666,36 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                                             new TextRun({ text: ` (V${b.v})`, bold: true, size: 16, color: BDC.vrais[sanitizeNum(b.v) - 1]?.c?.replace('#', '') || '666666' })
                                         ]
                                     }));
-                                    if (b.desc) {
-                                        paras.push(new Paragraph({
-                                            spacing: { after: 20 },
-                                            children: [new TextRun({ text: b.desc, size: 16, color: '475569' })]
-                                        }));
-                                    }
+                                    if (b.desc) paras.push(new Paragraph({ spacing: { after: 20 }, children: [new TextRun({ text: b.desc, size: 16, color: '475569' })] }));
                                 });
-                                return new TableCell({ borders, width: { size: w, type: WidthType.PERCENTAGE }, margins: { top: 80, bottom: 80, left: 80, right: 80 }, children: paras });
+                                return new TableCell({ borders, width: { size: w, type: WidthType.DXA }, margins: { top: 70, bottom: 70, left: 80, right: 80 }, children: paras });
                             };
-
-                            children.push(new Table({
-                                width: { size: 100, type: WidthType.PERCENTAGE },
-                                rows: [
-                                    new TableRow({ cantSplit: true, tableHeader: true, children: [hdrCell('ENTRÉE', 33, { keepNext: true }), hdrCell('EXPLOITATION', 34, { keepNext: true }), hdrCell('EXFILTRATION / IMPACT', 33, { keepNext: true })] }),
-                                    new TableRow({ children: [brickColCell(activeBricks.entree, 'entree', 33), brickColCell(activeBricks.exploitation, 'exploitation', 34), brickColCell(activeBricks.impact, 'impact', 33)] })
-                                ]
-                            }));
+                            children.push(makeTable([33, 34, 33], w => [
+                                new TableRow({ cantSplit: true, tableHeader: true, children: [hdrCell('ENTRÉE', w[0], { keepNext: true }), hdrCell('EXPLOITATION', w[1], { keepNext: true }), hdrCell('EXFILTRATION / IMPACT', w[2], { keepNext: true })] }),
+                                new TableRow({ cantSplit: true, children: [brickColCell(activeBricks.entree, 'entree', w[0]), brickColCell(activeBricks.exploitation, 'exploitation', w[1]), brickColCell(activeBricks.impact, 'impact', w[2])] })
+                            ]));
                         }
                     }
                 } else { children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun scénario opérationnel défini', italics: true, color: '64748B' })] })); }
 
                 // ==================== PAGE 6: ATELIER 5 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
-                children.push(new Paragraph({ shading: { fill: '16A34A', type: ShadingType.CLEAR }, spacing: { after: 200 }, children: [new TextRun({ text: '  ATELIER 5 - Traitement du Risque', bold: true, size: 32, color: 'FFFFFF' })] }));
+                children.push(atelierBanner('ATELIER 5 — Traitement du Risque', '16A34A'));
 
-                // Helper matrice Word (conforme matrice EBIOS RM)
-                const buildWordMatrix = (list) => {
-                    const rows = [new TableRow({ children: [cell('G \\ V', 12, { center: true, bold: true, fill: 'F1F5F9' }), cell('V1', 22, { center: true, bold: true, color: '22C55E', fill: 'F1F5F9' }), cell('V2', 22, { center: true, bold: true, color: 'EAB308', fill: 'F1F5F9' }), cell('V3', 22, { center: true, bold: true, color: 'F97316', fill: 'F1F5F9' }), cell('V4', 22, { center: true, bold: true, color: 'DC2626', fill: 'F1F5F9' })] })];
+                const buildWordMatrix = (list, totalW = PAGE_W) => makeTable([14, 21.5, 21.5, 21.5, 21.5], w => {
+                    const rows = [new TableRow({ cantSplit: true, children: [cell('G \\ V', w[0], { center: true, bold: true, fill: 'F1F5F9', size: 17 }), cell('V1', w[1], { center: true, bold: true, color: '16A34A', fill: 'F1F5F9', size: 18 }), cell('V2', w[2], { center: true, bold: true, color: 'CA8A04', fill: 'F1F5F9', size: 18 }), cell('V3', w[3], { center: true, bold: true, color: 'EA580C', fill: 'F1F5F9', size: 18 }), cell('V4', w[4], { center: true, bold: true, color: 'DC2626', fill: 'F1F5F9', size: 18 })] })];
                     for (let g = 4; g >= 1; g--) {
-                        const gc = g === 1 ? '22C55E' : g === 2 ? 'EAB308' : g === 3 ? 'F97316' : 'DC2626';
-                        const rowCells = [cell('G' + g, 12, { center: true, bold: true, color: gc, fill: 'F1F5F9' })];
+                        const gc = g === 1 ? '16A34A' : g === 2 ? 'CA8A04' : g === 3 ? 'EA580C' : 'DC2626';
+                        const rowCells = [cell('G' + g, w[0], { center: true, bold: true, color: gc, fill: 'F1F5F9', size: 18 })];
                         for (let v = 1; v <= 4; v++) {
                             const lv = getRiskLevel(g, v);
                             const cr = list.filter(r => r.g === g && r.v === v).map(r => 'R' + r.i).join(' ');
-                            rowCells.push(cell(cr, 22, { center: true, bold: true, fill: lv.bg, empty: '' }));
+                            rowCells.push(cell(cr, w[v], { center: true, bold: true, fill: lv.bg, empty: '', size: 18 }));
                         }
-                        rows.push(new TableRow({ children: rowCells }));
+                        rows.push(new TableRow({ cantSplit: true, children: rowCells }));
                     }
-                    return new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows });
-                };
+                    return rows;
+                }, totalW);
 
                 const matrixLegendPara = () => new Paragraph({
                     alignment: AlignmentType.CENTER, spacing: { before: 80, after: 80 }, children: [
@@ -4281,128 +4705,587 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     ]
                 });
 
-                // Cartographie des Risques
-                children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: '5.1 Cartographie des Risques', bold: true, size: 26, color: '1E40AF' })] }));
-                children.push(buildWordMatrix(risks));
-                children.push(matrixLegendPara());
+                const rrValidWord = (D.risquesResiduels || []).filter(rr => risks.some(x => x.id === rr.riskId));
+                const avoidedRisks = risks.filter(r => latestRR(r.id)?.decision === 'éviter');
+                const risksRes = risks.filter(r => latestRR(r.id)?.decision !== 'éviter').map(r => { const rr = latestRR(r.id); return rr ? { ...r, g: rr.gRes, v: rr.vRes } : r; });
 
-                // Synthèse des Risques
-                children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: '5.2 Synthèse des Risques', bold: true, size: 26, color: '1E40AF' })] }));
+                // 5.1 Cartographie des Risques (tableau plat 11 colonnes si Avant / Après → zéro tableau imbriqué, 100% compatible Pages)
+                children.push(subHeading(rrValidWord.length ? '5.1 Cartographie des Risques (Avant / Après)' : '5.1 Cartographie des Risques', '1E40AF', 120));
+                if (rrValidWord.length) {
+                    const mtxSideCells = (list, g, colW, offset) => {
+                        const gc = g === 1 ? '16A34A' : g === 2 ? 'CA8A04' : g === 3 ? 'EA580C' : 'DC2626';
+                        const arr = [cell('G' + g, colW[offset], { center: true, bold: true, color: gc, fill: 'F1F5F9', size: 17 })];
+                        for (let v = 1; v <= 4; v++) {
+                            const lv = getRiskLevel(g, v);
+                            const cr = list.filter(r => r.g === g && r.v === v).map(r => 'R' + r.i).join(' ');
+                            arr.push(cell(cr, colW[offset + v], { center: true, bold: true, fill: lv.bg, empty: '', size: 17 }));
+                        }
+                        return arr;
+                    };
+                    const mtxHdrCells = (colW, offset) => [
+                        cell('G \\ V', colW[offset], { center: true, bold: true, fill: 'F1F5F9', size: 16 }),
+                        cell('V1', colW[offset + 1], { center: true, bold: true, color: '16A34A', fill: 'F1F5F9', size: 17 }),
+                        cell('V2', colW[offset + 2], { center: true, bold: true, color: 'CA8A04', fill: 'F1F5F9', size: 17 }),
+                        cell('V3', colW[offset + 3], { center: true, bold: true, color: 'EA580C', fill: 'F1F5F9', size: 17 }),
+                        cell('V4', colW[offset + 4], { center: true, bold: true, color: 'DC2626', fill: 'F1F5F9', size: 17 })
+                    ];
+                    children.push(makeTable([7.5, 10, 10, 10, 10, 5, 7.5, 10, 10, 10, 10], w => {
+                        const leftW = w[0] + w[1] + w[2] + w[3] + w[4];
+                        const rightW = w[6] + w[7] + w[8] + w[9] + w[10];
+                        const spacerCell = () => new TableCell({ borders: noBorders, width: { size: w[5], type: WidthType.DXA }, margins: { top: 0, bottom: 0, left: 0, right: 0 }, children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [] })] });
+                        const titleCell = (txt, color, spanW) => new TableCell({ borders: noBorders, columnSpan: 5, width: { size: spanW, type: WidthType.DXA }, margins: { top: 20, bottom: 50, left: 0, right: 0 }, children: [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 }, children: [new TextRun({ text: txt, bold: true, size: 19, color })] })] });
+                        const rows = [
+                            new TableRow({ cantSplit: true, children: [titleCell('Risques Initiaux', 'DC2626', leftW), spacerCell(), titleCell('Risques Résiduels', '16A34A', rightW)] }),
+                            new TableRow({ cantSplit: true, children: [...mtxHdrCells(w, 0), spacerCell(), ...mtxHdrCells(w, 6)] })
+                        ];
+                        for (let g = 4; g >= 1; g--) {
+                            rows.push(new TableRow({ cantSplit: true, children: [...mtxSideCells(risks, g, w, 0), spacerCell(), ...mtxSideCells(risksRes, g, w, 6)] }));
+                        }
+                        return rows;
+                    }, PAGE_W, { noOuterBorder: true }));
+                    children.push(matrixLegendPara());
+                    if (avoidedRisks.length) {
+                        children.push(new Paragraph({ spacing: { before: 40, after: 60 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Risque(s) évité(s) hors matrice : ' + avoidedRisks.map(r => 'R' + r.i).join(', '), italics: true, size: 17, color: '7C3AED' })] }));
+                    }
+                } else {
+                    children.push(buildWordMatrix(risks));
+                    children.push(matrixLegendPara());
+                }
+
+                // 5.2 Synthèse des Risques
+                children.push(subHeading('5.2 Synthèse des Risques'));
                 if (risks.length) {
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED, columnWidths: [733, 6698, 733, 733, 1570], rows: [
-                            new TableRow({ children: [hdrCell('Réf', 7), hdrCell('Description', 64), hdrCell('G', 7), hdrCell('V', 7), hdrCell('Niveau', 15)] }),
-                            ...risks.map(r => { const lv = getRiskLevel(r.g, r.v); return new TableRow({ children: [cell('R' + r.i, 7, { bold: true, color: 'EA580C' }), multiCell(r.desc || r.name, 64), cell('G' + r.g, 7, { center: true, bold: true }), cell('V' + r.v, 7, { center: true, bold: true }), cell(lv.n, 15, { center: true, bold: true, color: lv.hex })] }); })
-                        ]
-                    }));
+                    children.push(makeTable([7, 63, 7, 7, 16], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('Réf', w[0], { center: true }), hdrCell('Description', w[1]), hdrCell('G', w[2], { center: true }), hdrCell('V', w[3], { center: true }), hdrCell('Niveau', w[4], { center: true })] }),
+                        ...risks.map(r => { const lv = getRiskLevel(r.g, r.v); return new TableRow({ cantSplit: true, children: [cell('R' + r.i, w[0], { bold: true, color: 'EA580C', center: true }), multiCell(r.desc || r.name, w[1]), cell('G' + r.g, w[2], { center: true, bold: true }), cell('V' + r.v, w[3], { center: true, bold: true }), cell(lv.n, w[4], { center: true, bold: true, color: lv.hex })] }); })
+                    ]));
                 } else {
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun risque identifié', italics: true, color: '64748B' })] }));
                 }
 
-                // Plan de Traitement PACS
-                children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: '5.3 Plan de Traitement (PACS)', bold: true, size: 26, color: '1E40AF' })] }));
+                // 5.3 Plan de Traitement PACS (trié par jalon J1 → J4)
+                children.push(subHeading('5.3 Plan de Traitement (PACS)'));
                 children.push(new Paragraph({
-                    spacing: { after: 150 }, children: [
-                        new TextRun({ text: 'J1 ', bold: true, size: 22, color: 'DC2626' }), new TextRun({ text: '(0-3 mois)   ', size: 20 }),
-                        new TextRun({ text: 'J2 ', bold: true, size: 22, color: 'EA580C' }), new TextRun({ text: '(3-6 mois)   ', size: 20 }),
-                        new TextRun({ text: 'J3 ', bold: true, size: 22, color: 'CA8A04' }), new TextRun({ text: '(6-12 mois)   ', size: 20 }),
-                        new TextRun({ text: 'J4 ', bold: true, size: 22, color: '16A34A' }), new TextRun({ text: '(12+ mois)', size: 20 })
+                    keepNext: Boolean(D.measures.length),
+                    spacing: { after: 100 }, children: [
+                        new TextRun({ text: 'J1 ', bold: true, size: 19, color: 'DC2626' }), new TextRun({ text: '(0-3 mois)   ', size: 18, color: '475569' }),
+                        new TextRun({ text: 'J2 ', bold: true, size: 19, color: 'EA580C' }), new TextRun({ text: '(3-6 mois)   ', size: 18, color: '475569' }),
+                        new TextRun({ text: 'J3 ', bold: true, size: 19, color: 'CA8A04' }), new TextRun({ text: '(6-12 mois)   ', size: 18, color: '475569' }),
+                        new TextRun({ text: 'J4 ', bold: true, size: 19, color: '16A34A' }), new TextRun({ text: '(12+ mois)', size: 18, color: '475569' })
                     ]
                 }));
                 if (D.measures.length) {
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [hdrCell('Mesure', 32), hdrCell('Origine', 11), hdrCell('Risques', 11), hdrCell('Cat.', 12), hdrCell('Resp.', 14), hdrCell('Jalon', 10), hdrCell('Statut', 10)] }),
-                            ...D.measures.map(m => {
-                                const riskIds = m.riskIds || [];
-                                const riskLabels = riskIds.map(rid => { const r = risks.find(x => x.id === rid); return r ? 'R' + r.i : null; }).filter(Boolean).join(', ');
-                                const jc = m.jalon === 1 ? 'DC2626' : m.jalon === 2 ? 'EA580C' : m.jalon === 3 ? 'CA8A04' : '16A34A';
-                                const sc = m.status === 'done' ? { t: 'Fait', c: '16A34A' } : m.status === 'ongoing' ? { t: 'En cours', c: 'EAB308' } : { t: 'À faire', c: '64748B' };
-                                const orig = MEASURE_ORIGINS[m.origin] || MEASURE_ORIGINS.scenario;
-                                return new TableRow({ children: [cell(m.measure, 32), cell(orig.n, 11, { center: true, bold: true, color: orig.hex }), cell(riskLabels || '-', 11), cell(MEASURE_CATS[m.cat] || m.cat, 12), cell(m.resp || '-', 14), cell('J' + (m.jalon || 1), 10, { center: true, bold: true, color: jc }), cell(sc.t, 10, { center: true, bold: true, color: sc.c })] });
-                            })
-                        ]
-                    }));
+                    const sortedWordMeasures = [...D.measures].sort((a, b) => (a.jalon || 1) - (b.jalon || 1));
+                    children.push(makeTable([34, 11, 10, 12, 14, 9, 10], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('Mesure', w[0]), hdrCell('Origine', w[1], { center: true }), hdrCell('Risques', w[2], { center: true }), hdrCell('Cat.', w[3]), hdrCell('Resp.', w[4]), hdrCell('Jalon', w[5], { center: true }), hdrCell('Statut', w[6], { center: true })] }),
+                        ...sortedWordMeasures.map(m => {
+                            const riskIds = m.riskIds || [];
+                            const riskLabels = riskIds.map(rid => { const r = risks.find(x => x.id === rid); return r ? 'R' + r.i : null; }).filter(Boolean).join(', ');
+                            const jc = m.jalon === 1 ? 'DC2626' : m.jalon === 2 ? 'EA580C' : m.jalon === 3 ? 'CA8A04' : '16A34A';
+                            const sc = m.status === 'done' ? { t: 'Fait', c: '16A34A' } : m.status === 'ongoing' ? { t: 'En cours', c: 'CA8A04' } : { t: 'À faire', c: '64748B' };
+                            const orig = MEASURE_ORIGINS[m.origin] || MEASURE_ORIGINS.scenario;
+                            return new TableRow({ cantSplit: true, children: [multiCell(m.measure, w[0], { size: 18 }), cell(orig.n, w[1], { center: true, bold: true, color: orig.hex, size: 17 }), cell(riskLabels || '-', w[2], { center: true, size: 18 }), cell(MEASURE_CATS[m.cat] || m.cat, w[3], { size: 18 }), cell(m.resp || '-', w[4], { size: 18 }), cell('J' + (m.jalon || 1), w[5], { center: true, bold: true, color: jc }), cell(sc.t, w[6], { center: true, bold: true, color: sc.c, size: 18 })] });
+                        })
+                    ]));
                 } else {
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucune mesure définie dans le PACS', italics: true, color: '64748B' })] }));
                 }
 
-                // 5.4 Risques Résiduels
-                const rrValidWord = (D.risquesResiduels || []).filter(rr => risks.some(x => x.id === rr.riskId));
+                // 5.4 Évaluation des Risques Résiduels
                 if (rrValidWord.length) {
-                    children.push(new Paragraph({ spacing: { before: 400 }, children: [new TextRun({ text: '5.4 Évaluation des Risques Résiduels', bold: true, size: 26, color: '1E40AF' })] }));
-
-                    // Graphique évolution par risque (dernière évaluation retenue)
+                    children.push(subHeading('5.4 Évaluation des Risques Résiduels'));
                     const evalRisks = risks.map(r => ({ r, rr: latestRR(r.id) })).filter(x => x.rr);
                     const improved = evalRisks.filter(x => rrEvolution(x.r, x.rr).state === 'improved').length;
                     const unchanged = evalRisks.filter(x => rrEvolution(x.r, x.rr).state === 'unchanged').length;
                     const degraded = evalRisks.filter(x => rrEvolution(x.r, x.rr).state === 'degraded').length;
                     const rrTotal = evalRisks.length || 1;
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, rows: [
-                            new TableRow({ children: [cell('Améliorés / Évités (↓)', 30, { noBorder: true, color: '22C55E', bold: true }), progressBar(improved / rrTotal * 100, '22C55E', 50), cell(improved + ' / ' + evalRisks.length, 20, { noBorder: true, center: true, bold: true, color: '22C55E' })] }),
-                            new TableRow({ children: [cell('Inchangés (=)', 30, { noBorder: true, color: 'EAB308', bold: true }), progressBar(unchanged / rrTotal * 100, 'EAB308', 50), cell(unchanged + ' / ' + evalRisks.length, 20, { noBorder: true, center: true, bold: true, color: 'EAB308' })] }),
-                            new TableRow({ children: [cell('Dégradés (↑)', 30, { noBorder: true, color: 'DC2626', bold: true }), progressBar(degraded / rrTotal * 100, 'DC2626', 50), cell(degraded + ' / ' + evalRisks.length, 20, { noBorder: true, center: true, bold: true, color: 'DC2626' })] })
-                        ]
-                    }));
-
-                    // Tableau des risques résiduels
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Détail des évaluations résiduelles:', bold: true, size: 22, color: '7C3AED' })] }));
-                    children.push(new Table({
-                        width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED, columnWidths: [733, 1360, 1465, 837, 733, 1570, 3768], rows: [
-                            new TableRow({ children: [hdrCell('Risque', 7), hdrCell('Initial', 13), hdrCell('Résiduel', 14), hdrCell('Évol.', 8), hdrCell('Jalon', 7), hdrCell('Décision', 15), hdrCell('Justification', 36)] }),
-                            ...rrValidWord.map(rr => {
-                                const r = risks.find(x => x.id === rr.riskId);
-                                const lvI = getRiskLevel(r.g, r.v);
-                                const isAvoided = rr.decision === 'éviter';
-                                const lvR = isAvoided ? { n: 'Évité', hex: '7C3AED' } : getRiskLevel(rr.gRes, rr.vRes);
-                                const evol = rrEvolution(r, rr);
-                                const jc = rr.jalon === 1 ? 'DC2626' : rr.jalon === 2 ? 'EA580C' : rr.jalon === 3 ? 'CA8A04' : '16A34A';
-                                const di = decInfo(rr.decision);
-                                const mStatus = rrMeasureStatus(rr);
-                                const resCellTxt = isAvoided ? 'Évité' : `G${rr.gRes}×V${rr.vRes} (${lvR.n})${mStatus ? '\n' + mStatus : ''}`;
-                                return new TableRow({
-                                    children: [
-                                        cell('R' + r.i, 7, { bold: true, color: 'EA580C' }),
-                                        cell(`G${r.g}×V${r.v} (${lvI.n})`, 13, { center: true, color: lvI.hex, bold: true }),
-                                        multiCell(resCellTxt, 14, { center: true, color: lvR.hex, bold: true }),
-                                        cell(evol.txt, 8, { center: true, color: evol.hex, bold: true }),
-                                        cell(rr.jalon ? 'J' + rr.jalon : '-', 7, { center: true, bold: true, color: rr.jalon ? jc : '64748B' }),
-                                        cell(di.n + (rr.decision === 'transféré' && rr.transferTarget ? ' → ' + rr.transferTarget : ''), 15, { center: true, bold: true, color: di.hex }),
-                                        multiCell(rr.justification || '-', 36)
-                                    ]
-                                });
-                            })
-                        ]
-                    }));
-
-                    // Comparaison cartographies
-                    children.push(new Paragraph({ spacing: { before: 300 }, children: [new TextRun({ text: 'Comparaison des Cartographies (Avant / Après)', bold: true, size: 24, color: '1E40AF' })] }));
-
-                    // Matrice initiale
-                    children.push(new Paragraph({ spacing: { before: 150 }, children: [new TextRun({ text: 'Cartographie Initiale:', bold: true, size: 20, color: 'DC2626' })] }));
-                    children.push(buildWordMatrix(risks));
-
-                    // Matrice résiduelle
-                    children.push(new Paragraph({ spacing: { before: 200 }, children: [new TextRun({ text: 'Cartographie Résiduelle:', bold: true, size: 20, color: '22C55E' })] }));
-                    const avoidedRisks = risks.filter(r => latestRR(r.id)?.decision === 'éviter');
-                    const risksRes = risks.filter(r => latestRR(r.id)?.decision !== 'éviter').map(r => { const rr = latestRR(r.id); return rr ? { ...r, g: rr.gRes, v: rr.vRes } : r; });
-                    children.push(buildWordMatrix(risksRes));
-                    children.push(matrixLegendPara());
-                    if (avoidedRisks.length) {
-                        children.push(new Paragraph({ spacing: { before: 80 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Risque(s) évité(s) hors matrice : ' + avoidedRisks.map(r => 'R' + r.i).join(', '), italics: true, size: 18, color: '7C3AED' })] }));
-                    }
+                    children.push(makeTable([28, 58, 14], w => [
+                        barTableRow('Améliorés / Évités (↓)', improved / rrTotal * 100, '16A34A', improved + ' / ' + evalRisks.length, w, { barColor: '22C55E' }),
+                        barTableRow('Inchangés (=)', unchanged / rrTotal * 100, 'CA8A04', unchanged + ' / ' + evalRisks.length, w, { barColor: 'EAB308' }),
+                        barTableRow('Dégradés (↑)', degraded / rrTotal * 100, 'DC2626', degraded + ' / ' + evalRisks.length, w)
+                    ], PAGE_W, { noOuterBorder: true }));
+                    children.push(new Paragraph({ spacing: { after: 100 }, children: [] }));
+                    children.push(makeTable([7, 13, 14, 8, 7, 15, 36], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('Risque', w[0], { center: true }), hdrCell('Initial', w[1], { center: true }), hdrCell('Résiduel', w[2], { center: true }), hdrCell('Évol.', w[3], { center: true }), hdrCell('Jalon', w[4], { center: true }), hdrCell('Décision', w[5], { center: true }), hdrCell('Justification', w[6])] }),
+                        ...rrValidWord.map(rr => {
+                            const r = risks.find(x => x.id === rr.riskId);
+                            const lvI = getRiskLevel(r.g, r.v);
+                            const isAvoided = rr.decision === 'éviter';
+                            const lvR = isAvoided ? { n: 'Évité', hex: '7C3AED' } : getRiskLevel(rr.gRes, rr.vRes);
+                            const evol = rrEvolution(r, rr);
+                            const jc = rr.jalon === 1 ? 'DC2626' : rr.jalon === 2 ? 'EA580C' : rr.jalon === 3 ? 'CA8A04' : '16A34A';
+                            const di = decInfo(rr.decision);
+                            const mStatus = rrMeasureStatus(rr);
+                            const resCellTxt = isAvoided ? 'Évité' : `G${rr.gRes}×V${rr.vRes} (${lvR.n})${mStatus ? '\n' + mStatus : ''}`;
+                            return new TableRow({
+                                cantSplit: true, children: [
+                                    cell('R' + r.i, w[0], { bold: true, color: 'EA580C', center: true }),
+                                    cell(`G${r.g}×V${r.v} (${lvI.n})`, w[1], { center: true, color: lvI.hex, bold: true, size: 17 }),
+                                    multiCell(resCellTxt, w[2], { center: true, color: lvR.hex, bold: true, size: 17 }),
+                                    cell(evol.txt, w[3], { center: true, color: evol.hex, bold: true, size: 18 }),
+                                    cell(rr.jalon ? 'J' + rr.jalon : '-', w[4], { center: true, bold: true, color: rr.jalon ? jc : '64748B' }),
+                                    cell(di.n + (rr.decision === 'transféré' && rr.transferTarget ? ' → ' + rr.transferTarget : ''), w[5], { center: true, bold: true, color: di.hex, size: 17 }),
+                                    multiCell(rr.justification || '-', w[6], { size: 18 })
+                                ]
+                            });
+                        })
+                    ]));
                 }
 
+                // En-tête et pied de page sans tableau (tabulation droite → 100% compatible Word & Apple Pages)
+                const hdrTitle = `EBIOS RM — ${D.meta.studyName || 'Analyse des Risques'}`;
+                const hdrRight = `${D.meta.organization || ''}${D.meta.organization ? ' • ' : ''}v${D.meta.version || '1.0'}`;
+                const docHeader = new Header({
+                    children: [new Paragraph({
+                        tabStops: [{ type: TabStopType.RIGHT, position: PAGE_W }],
+                        border: { bottom: thinRule },
+                        spacing: { after: 60 },
+                        children: [
+                            new TextRun({ text: hdrTitle, size: 16, color: '64748B', bold: true }),
+                            new TextRun({ text: '\t' + hdrRight, size: 16, color: '94A3B8' })
+                        ]
+                    })]
+                });
+                const docFooter = new Footer({
+                    children: [new Paragraph({
+                        tabStops: [{ type: TabStopType.RIGHT, position: PAGE_W }],
+                        border: { top: thinRule },
+                        spacing: { before: 60 },
+                        children: [
+                            new TextRun({ text: 'EBIOS RM Pro — Document confidentiel', size: 16, color: '94A3B8', italics: true }),
+                            new TextRun({ text: '\tPage ', size: 16, color: '64748B' }),
+                            new TextRun({ children: [PageNumber.CURRENT], size: 16, bold: true, color: '475569' }),
+                            new TextRun({ text: ' / ', size: 16, color: '64748B' }),
+                            new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16, bold: true, color: '475569' })
+                        ]
+                    })]
+                });
+
                 const doc = new Document({
-                    styles: { default: { document: { run: { font: 'Arial', size: 22 } } } },
-                    sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 720, right: 720, bottom: 720, left: 720 } } }, children }]
+                    styles: {
+                        default: { document: { run: { font: 'Arial', size: 20, color: '0F172A' } } },
+                        paragraphStyles: [
+                            { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: 'Arial', size: 30, bold: true, color: 'FFFFFF' }, paragraph: { spacing: { before: 0, after: 200 }, outlineLevel: 0 } },
+                            { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: 'Arial', size: 24, bold: true, color: '1E40AF' }, paragraph: { spacing: { before: 240, after: 100 }, outlineLevel: 1 } }
+                        ]
+                    },
+                    sections: [{
+                        properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 960, right: 720, bottom: 960, left: 720 }, header: 420, footer: 420 } },
+                        headers: { default: docHeader },
+                        footers: { default: docFooter },
+                        children
+                    }]
                 });
 
                 const blob = await Packer.toBlob(doc);
                 saveAs(blob, 'EBIOS_RM_' + (D.meta.studyName || 'Rapport').replace(/[^a-zA-Z0-9]/g, '_') + '_v' + (D.meta.version || '1.0').replace(/[^a-zA-Z0-9._]/g, '_') + '_' + new Date().toISOString().split('T')[0] + '.docx');
             } catch (e) { alert('Erreur export Word: ' + e.message); console.error(e); }
             finally { exportingWord = false; }
+        }
+
+        async function buildPrintReportHTML() {
+            const risks = getRisks();
+            const byLvl = {
+                f: risks.filter(r => r.rank === 1).length,
+                m: risks.filter(r => r.rank === 2).length,
+                e: risks.filter(r => r.rank === 3).length
+            };
+            const mStat = {
+                todo: D.measures.filter(m => m.status === 'todo').length,
+                ongoing: D.measures.filter(m => m.status === 'ongoing').length,
+                done: D.measures.filter(m => m.status === 'done').length
+            };
+            const pctDone = D.measures.length ? Math.round(mStat.done / D.measures.length * 100) : 0;
+            const riskTotal = risks.length || 1;
+            const mTotal = D.measures.length || 1;
+
+            const barRow = (label, pct, color, valTxt) => {
+                const p = Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0));
+                return `<div class="pr-bar-row"><div style="color:${color};font-weight:700">${esc(label)}</div><div class="pr-bar-track"><div class="pr-bar-fill" style="width:${p.toFixed(1)}%;background:${color}"></div></div><div style="text-align:right;font-weight:700;color:${color}">${esc(valTxt)}</div></div>`;
+            };
+
+            const buildPrintMatrix = (list) => {
+                let h = '<table class="pr-mtx"><tr><td class="pr-mtx-hdr" style="width:14%">G \\ V</td><td class="pr-mtx-hdr" style="color:#16a34a">V1</td><td class="pr-mtx-hdr" style="color:#ca8a04">V2</td><td class="pr-mtx-hdr" style="color:#ea580c">V3</td><td class="pr-mtx-hdr" style="color:#dc2626">V4</td></tr>';
+                for (let g = 4; g >= 1; g--) {
+                    const gc = g === 1 ? '#16a34a' : g === 2 ? '#ca8a04' : g === 3 ? '#ea580c' : '#dc2626';
+                    h += `<tr><td class="pr-mtx-hdr" style="color:${gc}">G${g}</td>`;
+                    for (let v = 1; v <= 4; v++) {
+                        const lv = getRiskLevel(g, v);
+                        const cr = list.filter(r => r.g === g && r.v === v).map(r => 'R' + r.i).join(' ');
+                        h += `<td style="background:#${lv.bg}">${esc(cr)}</td>`;
+                    }
+                    h += '</tr>';
+                }
+                return h + '</table>';
+            };
+
+            // Pré-génération des visuels (Radar + Mermaid SS & SO)
+            const radarPng = renderRadarToPng('eff');
+            const ssPngs = [];
+            for (let i = 0; i < D.ss.length; i++) {
+                let png = null;
+                if (window.mermaid) {
+                    try { png = await mermaidToPngSafe(buildSSMermaid(D.ss[i], { forWord: true })); } catch (e) { console.warn('Erreur Mermaid PDF SS:', e); }
+                }
+                ssPngs.push(png);
+            }
+            const useDetailed = Boolean(D.meta.wordDetailedGraphs);
+            const osPngs = [];
+            for (let i = 0; i < D.os.length; i++) {
+                let png = null;
+                if (window.mermaid) {
+                    try { png = await mermaidToPngSafe(buildSOMermaid(D.os[i], { detailed: useDetailed, forWord: true })); } catch (e) { console.warn('Erreur Mermaid PDF SO:', e); }
+                }
+                osPngs.push(png);
+            }
+
+            // Couverture & Traçabilité
+            const vmWithMission = D.bv.filter(b => b.mission && D.missions.some(m => m.id === b.mission)).length;
+            const retSrIds = new Set(D.rs.filter(r => r.retained).map(r => r.id));
+            const erLinked = D.fe.filter(f => D.erToSr.some(l => l.er === f.id && retSrIds.has(l.sr))).length;
+            const srRetTotal = retSrIds.size;
+            const srCov = D.rs.filter(r => r.retained && D.ss.some(s => (s.srIds || []).includes(r.id))).length;
+            const ssWithOS = D.ss.filter(s => D.os.some(o => o.ss === s.id)).length;
+            const risksNeedingMeasure = risks.filter(r => { const d = latestRR(r.id)?.decision; return d !== 'accepté' && d !== 'éviter'; });
+            const risksWithMeasure = risksNeedingMeasure.filter(r => D.measures.some(m => (m.riskIds || []).includes(r.id))).length;
+            const risksWithRR = risks.filter(r => D.risquesResiduels.some(rr => rr.riskId === r.id)).length;
+            const covBar = (label, n, total) => {
+                const pct = total ? Math.round(n / total * 100) : 0;
+                const c = pct >= 80 ? '#16a34a' : pct >= 50 ? '#ca8a04' : pct > 0 ? '#ea580c' : '#dc2626';
+                return barRow(label, pct, c, `${n}/${total}`);
+            };
+
+            const decCounts = { accepté: 0, éviter: 0, transféré: 0, réduit: 0 };
+            risks.forEach(r => { const rr = latestRR(r.id); if (rr && decCounts[rr.decision] !== undefined) decCounts[rr.decision]++; });
+            const decided = decCounts['accepté'] + decCounts['éviter'] + decCounts['transféré'] + decCounts['réduit'];
+            const nonEval = risks.length - decided;
+
+            let html = '';
+
+            // ==================== PAGE 1 : TITRE + DASHBOARD ====================
+            html += `<div style="text-align:center;margin-bottom:14px">
+                <div style="font-size:21pt;font-weight:800;color:#1e40af;letter-spacing:-0.3px">EBIOS RM — Analyse des Risques</div>
+                <div style="font-size:15pt;font-weight:700;color:#7c3aed;margin-top:3px">${esc(D.meta.studyName || 'Analyse')}</div>
+                <div style="font-size:9.5pt;color:#64748b;margin-top:4px">${esc(D.meta.organization || '-')} &nbsp;|&nbsp; Modif. ${D.meta.lastSaved ? new Date(D.meta.lastSaved).toLocaleDateString('fr-FR') : '-'} &nbsp;|&nbsp; v${esc(D.meta.version || '1.0')}</div>
+                <div style="font-size:8pt;color:#94a3b8;font-style:italic;margin-top:2px">Rapport généré le ${new Date().toLocaleDateString('fr-FR')} à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</div>
+            </div>`;
+
+            html += `<div class="pr-h2">TABLEAU DE BORD</div>
+            <div class="pr-kpi-grid pr-avoid">
+                <div class="pr-kpi" style="background:#eff6ff"><div class="pr-kpi-val" style="color:#2563eb">${D.bv.length}</div><div class="pr-kpi-lbl">Valeurs Métier</div></div>
+                <div class="pr-kpi" style="background:#fef2f2"><div class="pr-kpi-val" style="color:#dc2626">${D.fe.length}</div><div class="pr-kpi-lbl">Événements</div></div>
+                <div class="pr-kpi" style="background:#f5f3ff"><div class="pr-kpi-val" style="color:#7c3aed">${srRetTotal}</div><div class="pr-kpi-lbl">SR/OV Retenus</div></div>
+                <div class="pr-kpi" style="background:#fff7ed"><div class="pr-kpi-val" style="color:#ea580c">${risks.length}</div><div class="pr-kpi-lbl">Risques</div></div>
+                <div class="pr-kpi" style="background:#f0fdf4"><div class="pr-kpi-val" style="color:#16a34a">${D.measures.length}</div><div class="pr-kpi-lbl">Mesures PACS</div></div>
+            </div>`;
+
+            html += `<div class="pr-avoid"><div class="pr-h3">Répartition des Risques par Niveau (Matrice ANSSI)</div><div class="pr-bars">
+                ${barRow('Élevé (Inacceptable)', byLvl.e / riskTotal * 100, '#dc2626', `${byLvl.e} (${Math.round(byLvl.e / riskTotal * 100)}%)`)}
+                ${barRow('Moyen (Tolérable)', byLvl.m / riskTotal * 100, '#ca8a04', `${byLvl.m} (${Math.round(byLvl.m / riskTotal * 100)}%)`)}
+                ${barRow('Faible (Acceptable)', byLvl.f / riskTotal * 100, '#16a34a', `${byLvl.f} (${Math.round(byLvl.f / riskTotal * 100)}%)`)}
+            </div></div>`;
+
+            html += `<div class="pr-avoid"><div class="pr-h3">Avancement du Plan de Traitement (PACS) — ${pctDone}% complété</div><div class="pr-bars">
+                ${barRow('Terminé', mStat.done / mTotal * 100, '#16a34a', `${mStat.done} (${Math.round(mStat.done / mTotal * 100)}%)`)}
+                ${barRow('En cours', mStat.ongoing / mTotal * 100, '#ca8a04', `${mStat.ongoing} (${Math.round(mStat.ongoing / mTotal * 100)}%)`)}
+                ${barRow('À faire', mStat.todo / mTotal * 100, '#64748b', `${mStat.todo} (${Math.round(mStat.todo / mTotal * 100)}%)`)}
+            </div></div>`;
+
+            html += `<div class="pr-avoid"><div class="pr-h3">Couverture &amp; Traçabilité</div><div class="pr-bars">
+                ${covBar('VM liées à une mission', vmWithMission, D.bv.length)}
+                ${covBar('ER liés à un couple SR/OV', erLinked, D.fe.length)}
+                ${covBar('Couples retenus couverts par un SS', srCov, srRetTotal)}
+                ${covBar('SS avec scénario opérationnel', ssWithOS, D.ss.length)}
+                ${covBar('Risques à traiter avec mesure', risksWithMeasure, risksNeedingMeasure.length)}
+                ${covBar('Risques avec résiduel évalué', risksWithRR, risks.length)}
+            </div></div>`;
+
+            if (risks.length) {
+                html += `<div class="pr-avoid"><div class="pr-h3">Décisions de traitement (${decided}/${risks.length} risques décidés)</div>
+                <div class="pr-dec-grid">
+                    <div class="pr-dec-card" style="background:#fefce8"><div style="font-size:8.5pt;font-weight:700;color:#ca8a04">Réduit</div><div style="font-size:16pt;font-weight:800;color:#ca8a04">${decCounts['réduit']}</div></div>
+                    <div class="pr-dec-card" style="background:#f0fdf4"><div style="font-size:8.5pt;font-weight:700;color:#16a34a">Accepté</div><div style="font-size:16pt;font-weight:800;color:#16a34a">${decCounts['accepté']}</div></div>
+                    <div class="pr-dec-card" style="background:#eff6ff"><div style="font-size:8.5pt;font-weight:700;color:#2563eb">Transféré</div><div style="font-size:16pt;font-weight:800;color:#2563eb">${decCounts['transféré']}</div></div>
+                    <div class="pr-dec-card" style="background:#f5f3ff"><div style="font-size:8.5pt;font-weight:700;color:#7c3aed">Évité</div><div style="font-size:16pt;font-weight:800;color:#7c3aed">${decCounts['éviter']}</div></div>
+                </div>
+                ${nonEval > 0 ? `<div style="text-align:center;font-size:8pt;color:#64748b;font-style:italic">${nonEval} risque(s) non évalué(s) (sans évaluation résiduelle)</div>` : ''}
+                </div>`;
+            }
+
+            // ==================== PAGE 2 : ATELIER 1 ====================
+            html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#2563eb">ATELIER 1 — Cadrage et Socle de Sécurité</div>`;
+            if (D.meta.scope) html += `<div class="pr-h3">Périmètre de l'étude</div><p style="margin:0 0 8px 0;color:#334155">${esc(D.meta.scope)}</p>`;
+            if (D.missions.length) {
+                html += `<div class="pr-h3">Missions</div><ul style="margin:0 0 8px 18px;padding:0;color:#334155">` + D.missions.map(m => {
+                    const n = D.bv.filter(b => b.mission === m.id).length;
+                    return `<li style="margin-bottom:2px">${esc(m.t)}${n ? ` <span style="color:#64748b">(${n} VM liée${n > 1 ? 's' : ''})</span>` : ''}</li>`;
+                }).join('') + `</ul>`;
+            }
+
+            html += `<div class="pr-h2">1.1 Valeurs Métier</div>`;
+            if (D.bv.length) {
+                html += `<table class="pr-tbl"><thead><tr><th style="width:7%;text-align:center">ID</th><th style="width:34%">Dénomination &amp; Description</th><th style="width:11%;text-align:center">Type</th><th style="width:14%">Mission</th><th style="width:22%">Biens Support</th><th style="width:12%">Resp.</th></tr></thead><tbody>` + D.bv.map((b, i) => {
+                    const mTxt = b.mission ? ((D.missions.find(m => m.id === b.mission) || {}).t || '-') : '-';
+                    return `<tr><td style="text-align:center;font-weight:700;color:#2563eb">VM${i + 1}</td><td><div style="font-weight:700">${esc(b.name || '-')}</div>${b.desc ? `<div style="font-size:8pt;color:#475569;font-style:italic;margin-top:2px">${esc(b.desc)}</div>` : ''}</td><td style="text-align:center">${esc(b.type)}</td><td>${esc(mTxt)}</td><td>${esc(b.support || '-')}</td><td>${esc(b.owner || '-')}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            } else html += `<p style="color:#64748b;font-style:italic">Aucune valeur métier définie</p>`;
+
+            html += `<div class="pr-h2">1.2 Événements Redoutés</div>`;
+            if (D.fe.length) {
+                const erByG = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.fe.forEach(f => { erByG[f.g] = (erByG[f.g] || 0) + 1; });
+                html += `<div class="pr-bars pr-avoid">
+                    ${barRow('G4 — Critique', erByG[4] / D.fe.length * 100, '#dc2626', String(erByG[4]))}
+                    ${barRow('G3 — Grave', erByG[3] / D.fe.length * 100, '#ea580c', String(erByG[3]))}
+                    ${barRow('G2 — Significative', erByG[2] / D.fe.length * 100, '#ca8a04', String(erByG[2]))}
+                    ${barRow('G1 — Mineure', erByG[1] / D.fe.length * 100, '#16a34a', String(erByG[1]))}
+                </div>`;
+                html += `<table class="pr-tbl"><thead><tr><th style="width:7%;text-align:center">ID</th><th style="width:8%;text-align:center">VM</th><th style="width:45%">Description</th><th style="width:12%;text-align:center">DICP</th><th style="width:20%">Impact</th><th style="width:8%;text-align:center">G</th></tr></thead><tbody>` + D.fe.map((f, i) => {
+                    const bvi = D.bv.findIndex(b => b.id === f.bv);
+                    const gc = BDC.gravites[parseInt(f.g) - 1]?.c || '#64748b';
+                    const dicp = (f.dicp || []).join('/') || '-';
+                    return `<tr><td style="text-align:center;font-weight:700;color:#dc2626">ER${i + 1}</td><td style="text-align:center;font-weight:700;color:#2563eb">${bvi >= 0 ? 'VM' + (bvi + 1) : 'VM?'}</td><td>${esc(f.desc)}</td><td style="text-align:center;font-weight:700;color:#1e40af">${esc(dicp)}</td><td>${esc(f.impact || '-')}</td><td style="text-align:center;font-weight:700;color:${gc}">G${f.g}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            } else html += `<p style="color:#64748b;font-style:italic">Aucun événement redouté défini</p>`;
+
+            if (D.baseline.length) {
+                html += `<div class="pr-h2">1.3 Socle de Sécurité</div><table class="pr-tbl"><thead><tr><th style="width:48%">Référentiel</th><th style="width:18%;text-align:center">État</th><th style="width:34%">Écarts</th></tr></thead><tbody>` + D.baseline.map(b => {
+                    const sc = b.status === 'Appliqué' ? '#16a34a' : b.status === 'Partiel' ? '#ca8a04' : b.status === 'En cours' ? '#2563eb' : b.status === 'Non appliqué' ? '#dc2626' : '#64748b';
+                    return `<tr><td>${esc(b.ref || '-')}</td><td style="text-align:center;font-weight:700;color:${sc}">${esc(b.status || '-')}</td><td>${esc(b.gap || '-')}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            }
+
+            // ==================== PAGE 3 : ATELIER 2 ====================
+            html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#7c3aed">ATELIER 2 — Sources de Risque &amp; Objectifs Visés</div>`;
+            html += `<div class="pr-h2">2.1 Couples SR/OV — Analyse de Pertinence</div>`;
+            if (D.rs.length) {
+                const srNotRet = D.rs.length - srRetTotal;
+                html += `<div class="pr-bars pr-avoid">
+                    ${barRow('Retenus', srRetTotal / D.rs.length * 100, '#16a34a', `${srRetTotal} / ${D.rs.length}`)}
+                    ${barRow('Non retenus', srNotRet / D.rs.length * 100, '#94a3b8', `${srNotRet} / ${D.rs.length}`)}
+                </div>`;
+                html += `<table class="pr-tbl"><thead><tr><th style="width:6%;text-align:center">ID</th><th style="width:23%">Source de Risque</th><th style="width:21%">Objectif Visé</th><th style="width:5%;text-align:center">M</th><th style="width:5%;text-align:center">R</th><th style="width:13%;text-align:center">Pert.</th><th style="width:8%;text-align:center">Retenu</th><th style="width:19%">Justification</th></tr></thead><tbody>` + D.rs.map((r, i) => {
+                    const p = getPertinence(r.mot, r.res);
+                    return `<tr><td style="text-align:center;font-weight:700;color:#ea580c">C${i + 1}</td><td>${esc(r.type)}</td><td>${esc(r.obj || '-')}</td><td style="text-align:center">${esc(r.mot)}</td><td style="text-align:center">${esc(r.res)}</td><td style="text-align:center;font-weight:700;color:#${p.hex}">${esc(p.n)}</td><td style="text-align:center;font-weight:700;color:${r.retained ? '#16a34a' : '#94a3b8'}">${r.retained ? '✔' : '—'}</td><td style="font-size:8pt">${esc(r.justif || '-')}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            } else html += `<p style="color:#64748b;font-style:italic">Aucun couple SR/OV défini</p>`;
+
+            if (D.fe.length && D.rs.some(r => r.retained)) {
+                const retCouples = D.rs.map((r, i) => ({ r, i })).filter(x => x.r.retained);
+                html += `<div class="pr-h2">2.2 Liaison Événements Redoutés ↔ Couples SR/OV retenus</div><table class="pr-tbl"><thead><tr><th style="width:10%;text-align:center">VM</th><th>Événement Redouté</th><th style="width:7%;text-align:center">G</th>${retCouples.map(x => `<th style="width:7%;text-align:center">C${x.i + 1}</th>`).join('')}</tr></thead><tbody>` + D.fe.map((f, fi) => {
+                    const bvi = D.bv.findIndex(b => b.id === f.bv);
+                    const gc = BDC.gravites[parseInt(f.g) - 1]?.c || '#64748b';
+                    return `<tr><td style="text-align:center;font-weight:700;color:#2563eb">${bvi >= 0 ? 'VM' + (bvi + 1) : 'VM?'}</td><td>ER${fi + 1}: ${esc(f.desc || '-')}</td><td style="text-align:center;font-weight:700;color:${gc}">G${f.g}</td>${retCouples.map(x => { const on = D.erToSr.some(l => l.er === f.id && l.sr === x.r.id); return `<td style="text-align:center;font-weight:700;color:#16a34a">${on ? '✔' : ''}</td>`; }).join('')}</tr>`;
+                }).join('') + `</tbody></table>`;
+            }
+
+            // ==================== PAGE 4 : ATELIER 3 ====================
+            html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#7c3aed">ATELIER 3 — Écosystème &amp; Scénarios Stratégiques</div>`;
+            if (D.pp.length) {
+                const anyPPRes = D.pp.some(ppHasRes);
+                const ppZones = { danger: 0, controle: 0, veille: 0 };
+                D.pp.forEach(p => { ppZones[ppZone(ppEffectiveThreat(p)).key]++; });
+                html += `<div class="pr-h2">3.1 Parties Prenantes — Cartographie de l'Écosystème</div>`;
+                html += `<div class="pr-eco-grid">
+                    <div style="text-align:center">${radarPng ? `<img src="${radarPng.dataUrl}" style="width:205px;height:205px;display:inline-block">` : ''}</div>
+                    <div>
+                        <div class="pr-h3" style="margin-top:0">Répartition par zone de menace</div>
+                        <div class="pr-bars">
+                            ${barRow('Zone Danger (≥ 2)', ppZones.danger / D.pp.length * 100, '#dc2626', String(ppZones.danger))}
+                            ${barRow('Zone Contrôle (1 à < 2)', ppZones.controle / D.pp.length * 100, '#ca8a04', String(ppZones.controle))}
+                            ${barRow('Zone Veille (< 1)', ppZones.veille / D.pp.length * 100, '#16a34a', String(ppZones.veille))}
+                        </div>
+                        ${anyPPRes ? `<div style="font-size:7.5pt;color:#64748b;font-style:italic">Radar et répartition calculés sur la menace résiduelle lorsque des mesures écosystème sont évaluées.</div>` : ''}
+                    </div>
+                </div>`;
+                html += `<table class="pr-tbl"><thead><tr><th style="width:6%;text-align:center">PP</th><th style="width:29%">Nom &amp; Mesures écosystème</th><th style="width:13%">Cat.</th><th style="width:10%;text-align:center">D/P/M/C</th><th style="width:14%;text-align:center">Initial</th><th style="width:15%;text-align:center">Résiduel</th><th style="width:13%;text-align:center">Zone eff.</th></tr></thead><tbody>` + D.pp.map((p, i) => {
+                    const tI = ppThreat(p.d, p.p, p.m, p.c), zI = ppZone(tI);
+                    const hasR = ppHasRes(p), tR = hasR ? ppThreat(p.dRes, p.pRes, p.mRes, p.cRes) : null;
+                    const zEff = hasR ? ppZone(tR) : zI;
+                    return `<tr><td style="text-align:center;font-weight:700;color:#7c3aed">PP${i + 1}</td><td><div style="font-weight:600">${esc(p.name)}</div>${p.measures ? `<div style="font-size:7.5pt;color:#475569;margin-top:2px">Mesures : ${esc(p.measures)}</div>` : ''}</td><td>${esc(p.cat)}</td><td style="text-align:center">${p.d}/${p.p}/${p.m}/${p.c}</td><td style="text-align:center;font-weight:700;color:#${zI.hex}">${tI.toFixed(2)} (${zI.n})</td><td style="text-align:center;font-weight:${hasR ? 700 : 400};color:${hasR ? '#' + zEff.hex : '#94a3b8'}">${hasR ? `${tR.toFixed(2)} (${p.dRes}/${p.pRes}/${p.mRes}/${p.cRes})` : '-'}</td><td style="text-align:center;font-weight:700;color:#${zEff.hex}">${zEff.n}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            }
+
+            html += `<div class="pr-h2">3.2 Scénarios Stratégiques</div>`;
+            const fitGraph = (png, maxW, maxH) => {
+                const s = Math.min(maxW / png.w, maxH / png.h, 1);
+                return { w: Math.round(png.w * s), h: Math.round(png.h * s) };
+            };
+            if (D.ss.length) {
+                D.ss.forEach((s, i) => {
+                    const gc = BDC.gravites[parseInt(s.g) - 1]?.c || '#64748b';
+                    const png = ssPngs[i];
+                    const sz = png ? fitGraph(png, 640, 420) : null;
+                    html += `<div class="pr-avoid">
+                        <div class="pr-sc-hdr" style="background:#f5f3ff"><span style="color:#7c3aed">SS${i + 1}</span> <span style="color:${gc}">— Gravité G${s.g}</span></div>
+                        ${s.desc ? `<p class="pr-keep-next" style="margin:0 0 6px 0;color:#1e293b">${esc(s.desc)}</p>` : ''}
+                        ${png ? `<div class="pr-graph-wrap"><img src="data:image/png;base64,${png.data}" alt="SS${i + 1}" style="width:${sz.w}px;height:${sz.h}px"></div>` : ''}
+                    </div>`;
+                });
+            } else html += `<p style="color:#64748b;font-style:italic">Aucun scénario stratégique défini</p>`;
+
+            // ==================== PAGE 5 : ATELIER 4 ====================
+            html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#ea580c">ATELIER 4 — Scénarios Opérationnels</div>`;
+            if (D.os.length) {
+                const soByV = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.os.forEach(o => { const v = calcSOPaths(o).effectiveV; soByV[v] = (soByV[v] || 0) + 1; });
+                html += `<div class="pr-avoid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px 0;font-size:8pt;text-align:center">
+                    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:5px;padding:4px 6px;color:#dc2626;font-weight:700">V4 Quasi-certain : ${soByV[4]}</div>
+                    <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:5px;padding:4px 6px;color:#ea580c;font-weight:700">V3 Très vrais. : ${soByV[3]}</div>
+                    <div style="background:#fefce8;border:1px solid #fef08a;border-radius:5px;padding:4px 6px;color:#ca8a04;font-weight:700">V2 Vraisemblable : ${soByV[2]}</div>
+                    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:5px;padding:4px 6px;color:#16a34a;font-weight:700">V1 Peu vrais. : ${soByV[1]}</div>
+                </div>`;
+            }
+
+            if (D.os.length) {
+                D.os.forEach((o, i) => {
+                    const ss = D.ss.find(s => s.id === o.ss);
+                    const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
+                    const calc = calcSOPaths(o);
+                    const vEff = calc.effectiveV;
+                    const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type + (r.obj ? ` (OV: ${r.obj})` : '') : ''; }).filter(Boolean).join(' | ') : 'Source Inconnue';
+                    const usedPP = getOSUsedPPs(o, ss);
+                    const ppCodes = [usedPP.direct ? 'Direct' : null, ...usedPP.ppIds.map(pid => D.pp.find(x => x.id === pid)?.name || '')].filter(Boolean).join(' | ') || 'Direct';
+                    const erCodes = ss ? (ss.erIds || []).map(eid => D.fe.find(x => x.id === eid)?.desc || '').filter(Boolean).join(' | ') : 'Événement Redouté';
+                    const traceTxt = `${srCodes}  →  ${ppCodes}  →  ${erCodes}`;
+                    const vc = BDC.vrais[vEff - 1]?.c || '#64748b';
+                    const activeBricks = {
+                        entree: calc.activeEntryIds.map(id => brickById(id, 'entree')).filter(Boolean),
+                        exploitation: calc.activeExploitIds.map(id => brickById(id, 'exploitation')).filter(Boolean),
+                        impact: calc.activeImpactIds.map(id => brickById(id, 'impact')).filter(Boolean)
+                    };
+                    const hasAnyBrick = activeBricks.entree.length || activeBricks.exploitation.length || activeBricks.impact.length;
+                    const png = osPngs[i];
+                    const brickColHtml = (list, typeKey) => {
+                        if (!list.length) return '<div style="text-align:center;color:#94a3b8">-</div>';
+                        const bt = BRICK_TYPES[typeKey];
+                        return list.map((b, bi) => {
+                            const bvc = BDC.vrais[sanitizeNum(b.v) - 1]?.c || '#64748b';
+                            return `<div style="${bi > 0 ? 'margin-top:6px;padding-top:5px;border-top:1px dashed #e2e8f0' : ''}"><div style="font-weight:700;font-size:8.2pt;color:#${bt.hex}">${esc(brickCode(b))} — ${esc(b.name)} <span style="color:${bvc}">(V${b.v})</span></div>${b.desc ? `<div style="font-size:7.6pt;color:#475569;margin-top:2px">${esc(b.desc)}</div>` : ''}</div>`;
+                        }).join('');
+                    };
+
+                    const sz = png ? fitGraph(png, 660, 620) : null;
+                    html += `<div style="margin-bottom:14px">
+                        <div class="pr-sc-hdr" style="background:#fff7ed"><span style="color:#ea580c">SO${i + 1}</span> <span style="color:${vc}">(SS${ssi}) — Vraisemblance V${vEff}</span></div>
+                        <div class="pr-keep-next" style="font-size:8pt;color:#475569;font-style:italic;margin-bottom:4px">${esc(traceTxt)}</div>
+                        ${o.desc ? `<p class="pr-keep-next" style="margin:0 0 4px 0;color:#1e293b">${esc(o.desc)}</p>` : ''}
+                        ${o.vOverride && o.vJustif ? `<p class="pr-keep-next" style="margin:0 0 4px 0;font-size:8pt;color:#64748b;font-style:italic">Justification vraisemblance V${vEff} : ${esc(o.vJustif)}</p>` : ''}
+                        ${png ? `<div class="pr-graph-wrap"><img src="data:image/png;base64,${png.data}" alt="SO${i + 1}" style="width:${sz.w}px;height:${sz.h}px"></div>` : ''}
+                        ${hasAnyBrick ? `<table class="pr-tbl"><thead><tr><th style="width:33%">ENTRÉE</th><th style="width:34%">EXPLOITATION</th><th style="width:33%">EXFILTRATION / IMPACT</th></tr></thead><tbody><tr><td style="vertical-align:top">${brickColHtml(activeBricks.entree, 'entree')}</td><td style="vertical-align:top">${brickColHtml(activeBricks.exploitation, 'exploitation')}</td><td style="vertical-align:top">${brickColHtml(activeBricks.impact, 'impact')}</td></tr></tbody></table>` : ''}
+                    </div>`;
+                });
+            } else html += `<p style="color:#64748b;font-style:italic">Aucun scénario opérationnel défini</p>`;
+
+            // ==================== PAGE 6 : ATELIER 5 ====================
+            html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#16a34a">ATELIER 5 — Traitement du Risque</div>`;
+            const rrValidPrint = (D.risquesResiduels || []).filter(rr => risks.some(x => x.id === rr.riskId));
+            const avoidedRisks = risks.filter(r => latestRR(r.id)?.decision === 'éviter');
+            const risksRes = risks.filter(r => latestRR(r.id)?.decision !== 'éviter').map(r => { const rr = latestRR(r.id); return rr ? { ...r, g: rr.gRes, v: rr.vRes } : r; });
+            const legendHtml = `<div style="text-align:center;font-size:8pt;color:#475569;margin:5px 0 8px 0"><span style="color:#22c55e">■</span> Faible (Acceptable) &nbsp;&nbsp; <span style="color:#eab308">■</span> Moyen (Tolérable sous contrôle) &nbsp;&nbsp; <span style="color:#dc2626">■</span> Élevé (Inacceptable)</div>`;
+
+            html += `<div class="pr-h2">${rrValidPrint.length ? '5.1 Cartographie des Risques (Avant / Après)' : '5.1 Cartographie des Risques'}</div>`;
+            if (rrValidPrint.length) {
+                html += `<div class="pr-matrix-grid">
+                    <div><div style="text-align:center;font-weight:700;font-size:9pt;color:#dc2626;margin-bottom:4px">Risques Initiaux</div>${buildPrintMatrix(risks)}</div>
+                    <div><div style="text-align:center;font-weight:700;font-size:9pt;color:#16a34a;margin-bottom:4px">Risques Résiduels</div>${buildPrintMatrix(risksRes)}</div>
+                </div>${legendHtml}`;
+                if (avoidedRisks.length) html += `<div style="text-align:center;font-size:8pt;color:#7c3aed;font-style:italic;margin-bottom:6px">Risque(s) évité(s) hors matrice : ${avoidedRisks.map(r => 'R' + r.i).join(', ')}</div>`;
+            } else {
+                html += `<div style="max-width:460px;margin:0 auto">${buildPrintMatrix(risks)}</div>${legendHtml}`;
+            }
+
+            html += `<div class="pr-h2">5.2 Synthèse des Risques</div>`;
+            if (risks.length) {
+                html += `<table class="pr-tbl"><thead><tr><th style="width:7%;text-align:center">Réf</th><th style="width:63%">Description</th><th style="width:7%;text-align:center">G</th><th style="width:7%;text-align:center">V</th><th style="width:16%;text-align:center">Niveau</th></tr></thead><tbody>` + risks.map(r => {
+                    const lv = getRiskLevel(r.g, r.v);
+                    return `<tr><td style="text-align:center;font-weight:700;color:#ea580c">R${r.i}</td><td>${esc(r.desc || r.name)}</td><td style="text-align:center;font-weight:700">G${r.g}</td><td style="text-align:center;font-weight:700">V${r.v}</td><td style="text-align:center;font-weight:700;color:#${lv.hex}">${esc(lv.n)}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            } else html += `<p style="color:#64748b;font-style:italic">Aucun risque identifié</p>`;
+
+            html += `<div class="pr-h2">5.3 Plan de Traitement (PACS)</div>
+            <div class="pr-keep-next" style="font-size:8.2pt;color:#475569;margin-bottom:6px"><b style="color:#dc2626">J1</b> (0-3 mois) &nbsp;&nbsp; <b style="color:#ea580c">J2</b> (3-6 mois) &nbsp;&nbsp; <b style="color:#ca8a04">J3</b> (6-12 mois) &nbsp;&nbsp; <b style="color:#16a34a">J4</b> (12+ mois)</div>`;
+            if (D.measures.length) {
+                const sortedM = [...D.measures].sort((a, b) => (a.jalon || 1) - (b.jalon || 1));
+                html += `<table class="pr-tbl"><thead><tr><th style="width:34%">Mesure</th><th style="width:11%;text-align:center">Origine</th><th style="width:10%;text-align:center">Risques</th><th style="width:12%">Cat.</th><th style="width:14%">Resp.</th><th style="width:9%;text-align:center">Jalon</th><th style="width:10%;text-align:center">Statut</th></tr></thead><tbody>` + sortedM.map(m => {
+                    const riskLabels = (m.riskIds || []).map(rid => { const r = risks.find(x => x.id === rid); return r ? 'R' + r.i : null; }).filter(Boolean).join(', ');
+                    const jc = m.jalon === 1 ? '#dc2626' : m.jalon === 2 ? '#ea580c' : m.jalon === 3 ? '#ca8a04' : '#16a34a';
+                    const sc = m.status === 'done' ? { t: 'Fait', c: '#16a34a' } : m.status === 'ongoing' ? { t: 'En cours', c: '#ca8a04' } : { t: 'À faire', c: '#64748b' };
+                    const orig = MEASURE_ORIGINS[m.origin] || MEASURE_ORIGINS.scenario;
+                    return `<tr><td>${esc(m.measure)}</td><td style="text-align:center;font-weight:700;color:#${orig.hex}">${esc(orig.n)}</td><td style="text-align:center">${esc(riskLabels || '-')}</td><td>${esc(MEASURE_CATS[m.cat] || m.cat)}</td><td>${esc(m.resp || '-')}</td><td style="text-align:center;font-weight:700;color:${jc}">J${m.jalon || 1}</td><td style="text-align:center;font-weight:700;color:${sc.c}">${sc.t}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            } else html += `<p style="color:#64748b;font-style:italic">Aucune mesure définie dans le PACS</p>`;
+
+            if (rrValidPrint.length) {
+                const evalRisks = risks.map(r => ({ r, rr: latestRR(r.id) })).filter(x => x.rr);
+                const improved = evalRisks.filter(x => rrEvolution(x.r, x.rr).state === 'improved').length;
+                const unchanged = evalRisks.filter(x => rrEvolution(x.r, x.rr).state === 'unchanged').length;
+                const degraded = evalRisks.filter(x => rrEvolution(x.r, x.rr).state === 'degraded').length;
+                const rrTotal = evalRisks.length || 1;
+                html += `<div class="pr-h2">5.4 Évaluation des Risques Résiduels</div>
+                <div class="pr-bars pr-avoid">
+                    ${barRow('Améliorés / Évités (↓)', improved / rrTotal * 100, '#16a34a', `${improved} / ${evalRisks.length}`)}
+                    ${barRow('Inchangés (=)', unchanged / rrTotal * 100, '#ca8a04', `${unchanged} / ${evalRisks.length}`)}
+                    ${barRow('Dégradés (↑)', degraded / rrTotal * 100, '#dc2626', `${degraded} / ${evalRisks.length}`)}
+                </div>
+                <table class="pr-tbl"><thead><tr><th style="width:7%;text-align:center">Risque</th><th style="width:13%;text-align:center">Initial</th><th style="width:14%;text-align:center">Résiduel</th><th style="width:8%;text-align:center">Évol.</th><th style="width:7%;text-align:center">Jalon</th><th style="width:15%;text-align:center">Décision</th><th style="width:36%">Justification</th></tr></thead><tbody>` + rrValidPrint.map(rr => {
+                    const r = risks.find(x => x.id === rr.riskId);
+                    const lvI = getRiskLevel(r.g, r.v);
+                    const isAvoided = rr.decision === 'éviter';
+                    const lvR = isAvoided ? { n: 'Évité', hex: '7C3AED' } : getRiskLevel(rr.gRes, rr.vRes);
+                    const evol = rrEvolution(r, rr);
+                    const jc = rr.jalon === 1 ? '#dc2626' : rr.jalon === 2 ? '#ea580c' : rr.jalon === 3 ? '#ca8a04' : '#16a34a';
+                    const di = decInfo(rr.decision);
+                    const mStatus = rrMeasureStatus(rr);
+                    return `<tr><td style="text-align:center;font-weight:700;color:#ea580c">R${r.i}</td><td style="text-align:center;font-weight:700;color:#${lvI.hex}">G${r.g}×V${r.v} (${lvI.n})</td><td style="text-align:center;font-weight:700;color:#${lvR.hex}">${isAvoided ? 'Évité' : `G${rr.gRes}×V${rr.vRes} (${lvR.n})`}${mStatus ? `<div style="font-size:7pt;font-weight:400;color:#64748b">${esc(mStatus)}</div>` : ''}</td><td style="text-align:center;font-weight:700;color:#${evol.hex}">${esc(evol.txt)}</td><td style="text-align:center;font-weight:700;color:${rr.jalon ? jc : '#64748b'}">${rr.jalon ? 'J' + rr.jalon : '-'}</td><td style="text-align:center;font-weight:700;color:#${di.hex}">${esc(di.n)}${rr.decision === 'transféré' && rr.transferTarget ? `<div style="font-size:7pt;font-weight:400;color:#475569">→ ${esc(rr.transferTarget)}</div>` : ''}</td><td style="font-size:8pt">${esc(rr.justification || '-')}</td></tr>`;
+                }).join('') + `</tbody></table>`;
+            }
+
+            return html;
+        }
+
+        async function expPDF() {
+            if (exportingPDF) return;
+            exportingPDF = true;
+            const container = document.getElementById('printReport');
+            const prevTitle = document.title;
+            let pageStyleEl = document.getElementById('printPageStyle');
+            try {
+                if (!container) return;
+                container.innerHTML = await buildPrintReportHTML();
+
+                // Injecte les en-têtes / pieds de page A4 natifs (@page margin boxes)
+                const cssEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ');
+                const hdrL = cssEsc(`EBIOS RM — ${D.meta.studyName || 'Analyse des Risques'}`);
+                const hdrR = cssEsc(`${D.meta.organization || ''}${D.meta.organization ? ' • ' : ''}v${D.meta.version || '1.0'}`);
+                if (!pageStyleEl) {
+                    pageStyleEl = document.createElement('style');
+                    pageStyleEl.id = 'printPageStyle';
+                    document.head.appendChild(pageStyleEl);
+                }
+                pageStyleEl.textContent = `@media print { @page { size: A4 portrait; margin: 16mm 12mm 16mm 12mm; @top-left { content: "${hdrL}"; font-family: Arial, sans-serif; font-size: 7.5pt; color: #64748b; } @top-right { content: "${hdrR}"; font-family: Arial, sans-serif; font-size: 7.5pt; color: #94a3b8; } @bottom-left { content: "EBIOS RM Pro — Document confidentiel"; font-family: Arial, sans-serif; font-size: 7.5pt; color: #94a3b8; font-style: italic; } @bottom-right { content: "Page " counter(page) " / " counter(pages); font-family: Arial, sans-serif; font-size: 7.5pt; font-weight: 700; color: #475569; } } }`;
+
+                // Attend que toutes les images PNG (radar + graphes Mermaid) soient décodées
+                const imgs = [...container.querySelectorAll('img')];
+                await Promise.all(imgs.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
+
+                document.title = 'EBIOS_RM_' + (D.meta.studyName || 'Rapport').replace(/[^a-zA-Z0-9]/g, '_') + '_v' + (D.meta.version || '1.0').replace(/[^a-zA-Z0-9._]/g, '_') + '_' + new Date().toISOString().split('T')[0];
+
+                const cleanup = () => {
+                    document.title = prevTitle;
+                    container.innerHTML = '';
+                    if (pageStyleEl) pageStyleEl.textContent = '';
+                    exportingPDF = false;
+                };
+                window.addEventListener('afterprint', cleanup, { once: true });
+                window.print();
+                // Filet de sécurité si le navigateur ne déclenche pas afterprint
+                setTimeout(() => { if (exportingPDF) cleanup(); }, 30000);
+            } catch (e) {
+                document.title = prevTitle;
+                if (container) container.innerHTML = '';
+                exportingPDF = false;
+                alert('Erreur export PDF: ' + e.message);
+                console.error(e);
+            }
         }
 
         // ============ INIT ============
