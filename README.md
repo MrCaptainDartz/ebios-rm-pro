@@ -1,8 +1,8 @@
-# 🛡️ EBIOS RM Pro v7.1
+# 🛡️ EBIOS RM Pro v7.2
 
 **Application web 100 % client-side d'analyse de risques EBIOS Risk Manager (ANSSI) — IT / OT-ICS / Air-Gap**
 
-![Version](https://img.shields.io/badge/version-7.1-blue)
+![Version](https://img.shields.io/badge/version-7.2-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Client-side](https://img.shields.io/badge/100%25%20client--side-brightgreen)
 ![Offline](https://img.shields.io/badge/offline--ready-orange)

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self';">
-    <title>EBIOS RM Pro v7.1</title>
+    <title>EBIOS RM Pro v7.2</title>
     <script src="libs/tailwindcss.js"></script>
     <script>window.tailwind || document.write('<script src="https://cdn.tailwindcss.com"><\/script>')</script>
     <script src="libs/docx.umd.min.js"></script>
@@ -229,7 +229,6 @@
             z-index: 10
         }
 
-        /* Couleurs niveau 1-4 */
         .lvl-1 {
             color: #22c55e !important
         }
@@ -266,7 +265,6 @@
             border-color: #dc2626
         }
 
-        /* Texte blanc global */
         body,
         p,
         span,
@@ -298,7 +296,6 @@
             color: #64748b !important
         }
 
-        /* ==================== RAPPORT PDF (IMPRESSION A4) ==================== */
         #printReport {
             display: none;
         }
@@ -365,9 +362,48 @@
             page-break-after: avoid;
         }
 
+        #printReport .pr-sheet {
+            width: 100%;
+            height: var(--pr-sheet-h, 268mm);
+            max-height: var(--pr-sheet-h, 268mm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+
+        #printReport .pr-sheet:not(:last-child) {
+            break-after: page;
+            page-break-after: always;
+        }
+
+        #printReport .pr-sheet-body {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        #printReport .pr-sheet-body > :first-child {
+            margin-top: 0 !important;
+        }
+
+        #printReport .pr-sheet-footer {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 4px;
+            margin-top: 6px;
+            font-size: 7.5pt;
+            color: #64748b;
+        }
+
         #printReport table.pr-tbl {
-            width: calc(100% - 2px);
-            border-collapse: collapse;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
             margin: 4px 0 10px 0;
             font-size: 8.5pt;
         }
@@ -376,7 +412,10 @@
             display: table-header-group;
         }
 
-        #printReport table.pr-tbl tr {
+        #printReport table.pr-tbl tbody,
+        #printReport table.pr-tbl tr,
+        #printReport table.pr-tbl td,
+        #printReport table.pr-tbl th {
             break-inside: avoid;
             page-break-inside: avoid;
         }
@@ -388,16 +427,30 @@
             font-size: 8pt;
             text-transform: none;
             padding: 5px 7px;
-            border: 1px solid #1e3a8a;
+            border-top: 1px solid #1e3a8a;
+            border-bottom: 1px solid #1e3a8a;
+            border-right: 1px solid #1e3a8a;
+            border-left: 0;
             text-align: left;
+        }
+
+        #printReport table.pr-tbl th:first-child {
+            border-left: 1px solid #1e3a8a;
         }
 
         #printReport table.pr-tbl td {
             color: #0f172a;
             background: #ffffff;
             padding: 5px 7px;
-            border: 1px solid #cbd5e1;
+            border-top: 0;
+            border-bottom: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            border-left: 0;
             vertical-align: middle;
+        }
+
+        #printReport table.pr-tbl td:first-child {
+            border-left: 1px solid #cbd5e1;
         }
 
         #printReport table.pr-tbl tr:hover {
@@ -504,18 +557,30 @@
         }
 
         #printReport table.pr-mtx {
-            width: calc(100% - 2px);
-            border-collapse: collapse;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
             table-layout: fixed;
             font-size: 8.5pt;
         }
 
         #printReport table.pr-mtx td {
-            border: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+            border-top: 0;
+            border-left: 0;
             text-align: center;
             padding: 6px 3px;
             font-weight: 700;
             color: #0f172a;
+        }
+
+        #printReport table.pr-mtx tr:first-child td {
+            border-top: 1px solid #cbd5e1;
+        }
+
+        #printReport table.pr-mtx td:first-child {
+            border-left: 1px solid #cbd5e1;
         }
 
         #printReport table.pr-mtx td.pr-mtx-hdr {
@@ -565,7 +630,6 @@
 
 <body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen flex">
 
-    <!-- Sidebar -->
     <aside id="sidebar" class="sidebar bg-slate-900 border-r border-slate-700 flex flex-col h-screen sticky top-0">
         <div class="p-3 border-b border-slate-700 flex items-center gap-2">
             <div
@@ -573,7 +637,7 @@
                 🛡️</div>
             <div class="stxt">
                 <h1 class="text-sm font-bold text-white">EBIOS RM Pro</h1>
-                <p class="text-slate-500 text-xs">v7.1 • ANSSI • IT/OT</p>
+                <p class="text-slate-500 text-xs">v7.2 • ANSSI • IT/OT</p>
             </div>
         </div>
         <nav class="flex-1 p-2 overflow-y-auto">
@@ -644,7 +708,6 @@
         </div>
     </aside>
 
-    <!-- Main -->
     <main class="flex-1 flex flex-col min-h-screen overflow-hidden">
         <header class="bg-slate-900/90 border-b border-slate-700 px-5 py-3 flex items-center justify-between shrink-0">
             <div>
@@ -660,14 +723,13 @@
         <div class="flex-1 p-5 overflow-y-auto" id="main"></div>
     </main>
 
-    <!-- Modals -->
     <div id="startModal" class="modal active">
         <div class="bg-slate-800 rounded-2xl p-6 max-w-md w-full border border-slate-600">
             <div class="text-center mb-5">
                 <div
                     class="w-20 h-20 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-3">
                     🛡️</div>
-                <h2 class="text-xl font-bold text-white">EBIOS RM Pro v7.1</h2>
+                <h2 class="text-xl font-bold text-white">EBIOS RM Pro v7.2</h2>
                 <p class="text-slate-400 text-sm mt-1">Analyse de Risques • ANSSI • IT / OT / Air-Gap</p>
             </div>
             <div id="savedBox" class="hidden mb-4 p-3 bg-blue-500/20 border border-blue-500/50 rounded-lg">
@@ -780,11 +842,9 @@
         </div>
     </div>
 
-    <!-- Conteneur d'impression PDF (visible uniquement à l'impression) -->
     <div id="printReport" aria-hidden="true"></div>
 
     <script>
-        // ============ DATA ============
         const BRICK_TYPES = {
             entree: { key: 'entree', prefix: 'E', label: 'Entrée', short: 'Entrée', icon: '🚪', color: '#ef4444', hex: 'DC2626', fill: '#fee2e2', sgFill: '#fef2f2', stroke: '#ef4444', text: '#7f1d1d', desc: 'Accès initial, pénétration du périmètre ou franchissement air-gap' },
             exploitation: { key: 'exploitation', prefix: 'X', label: 'Exploitation', short: 'Exploitation', icon: '⚙️', color: '#f97316', hex: 'EA580C', fill: '#ffedd5', sgFill: '#fff7ed', stroke: '#f97316', text: '#7c2d12', desc: 'Accès établi : découverte, latéralisation, prise de contrôle, sabotage, collecte' },
@@ -860,7 +920,7 @@
             ressources: [{ v: 1, n: 'Limitées', c: '#22c55e' }, { v: 2, n: 'Significatives', c: '#eab308' }, { v: 3, n: 'Importantes', c: '#f97316' }, { v: 4, n: 'Illimitées', c: '#dc2626' }]
         };
 
-        // Couleur selon niveau 1-4 (1=Vert → 4=Rouge ; inversée pour M et C)
+        // Échelle 1 (vert) → 4 (rouge), inversée pour Maturité/Confiance
         function getLvlColor(v) {
             v = parseInt(v);
             if (v === 1) return '#22c55e';
@@ -872,7 +932,6 @@
             return getLvlColor(5 - sanitizeNum(v, 1, 4));
         }
 
-        // Matrice de pertinence SR/OV (Atelier 2 : M × R → 4 niveaux)
         const PERT_MATRIX = {
             '1-1': 1, '1-2': 1, '1-3': 2, '1-4': 2,
             '2-1': 1, '2-2': 2, '2-3': 3, '2-4': 3,
@@ -909,8 +968,7 @@
             resilience: 'Résilience'
         };
 
-        // Matrice d'appréciation des risques EBIOS RM (guide ANSSI officiel, Atelier 5, pp. 72-73) :
-        // 1 = Faible (Acceptable en l'état), 2 = Moyen (Tolérable sous contrôle), 3 = Élevé (Inacceptable)
+        // Matrice ANSSI (1=Faible, 2=Moyen, 3=Élevé)
         const RISK_MATRIX = {
             4: { 1: 2, 2: 2, 3: 3, 4: 3 },
             3: { 1: 1, 2: 2, 3: 3, 4: 3 },
@@ -928,7 +986,6 @@
             return RISK_LEVELS[RISK_MATRIX[gg][vv]];
         }
 
-        // Calcul et zone de menace des Parties Prenantes (Atelier 3)
         function ppThreat(d, p, m, c) {
             return (Number(d) * Number(p)) / (Number(m) * Number(c));
         }
@@ -944,10 +1001,6 @@
             return { key: 'danger', n: 'Danger', c: '#dc2626', hex: 'DC2626' };
         }
 
-        // (Les phases opératoires sont désormais structurées en 3 briques réutilisables : Entrée, Exploitation, Exfiltration / Impact)
-
-        // ============ SÉCURITÉ ============
-        // Fonction d'échappement HTML (contenu + attributs)
         function esc(str) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -982,18 +1035,10 @@
             return lines.join('\\n');
         }
 
-        // === Export Word : rendu Mermaid -> PNG avec marges garanties ===
-        // Sous Windows, la police Mermaid (Trebuchet MS, hintée) est rastérisée par
-        // le pipeline SVG -> Image -> canvas avec des avances de glyphes arrondies :
-        // le texte du PNG est plus large que le texte mesuré (getBBox) au layout,
-        // et finit collé aux bords des cases (invisible sous Linux, métriques
-        // cohérentes). Comme l'écart dépend de la machine, on mesure la vraie
-        // marge dans le PNG et on régénère avec plus de padding si nécessaire.
         function __hex2rgb(h) {
             h = String(h).replace('#', '');
             return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
         }
-        // Couleurs de fond et de texte des cases des graphes exportés (classDef/style)
         const MERMAID_GAP_FILLS = ['#ede9fe', '#fee2e2', '#e0f2fe', '#f1f5f9', '#93c5f5', '#fef3c7', '#f8fafc', '#ffedd5', '#f3e8ff', '#fef2f2', '#fff7ed', '#faf5ff'].map(__hex2rgb);
         const MERMAID_GAP_TEXTS = ['#4c1d95', '#7f1d1d', '#0c4a6e', '#0f172a', '#92400e', '#7c2d12', '#581c87'].map(__hex2rgb);
 
@@ -1007,8 +1052,7 @@
             return Math.sqrt(m);
         }
 
-        // Plus petite marge horizontale (px, à l'échelle du canvas 2x) entre le bord
-        // intérieur d'une case et son texte, mesurée dans le PNG rastérisé.
+        // Mesure la marge horizontale réelle texte↔bord (px à 2x) pour compenser les métriques de police Windows
         function mermaidMinTextGap(canvas) {
             const w = canvas.width, h = canvas.height, n = w * h;
             if (!w || !h) return Infinity;
@@ -1016,13 +1060,11 @@
             const kind = new Uint8Array(n); // 1 = fond de case, 2 = texte
             for (let i = 0; i < n; i++) {
                 const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
-                // Ignorer le fond blanc du canvas (sinon confondu avec les fonds pastel très clairs)
+                // Ignore le fond blanc de page (proche des fonds pastel)
                 if (r >= 253 && g >= 253 && b >= 253) continue;
                 if (__paletteDist(MERMAID_GAP_FILLS, r, g, b) <= 20) kind[i] = 1;
                 else if (__paletteDist(MERMAID_GAP_TEXTS, r, g, b) <= 40) kind[i] = 2;
             }
-            // Composantes connexes de fond de case ; on ignore celles qui touchent
-            // le bord du canvas (fond blanc de la page, proche des fonds clairs).
             const comp = new Int32Array(n).fill(-1);
             const comps = [];
             const stack = [];
@@ -1050,11 +1092,7 @@
                 if (band < 8) continue;
                 for (let y = c.y0 + 4; y <= c.y1 - 4; y++) {
                     const row = y * w;
-                    // Bord gauche : on part du premier pixel de CETTE composante sur
-                    // la ligne (pas de la bbox, sinon les poches de fond enfermées
-                    // entre les flèches traverseraient les cases voisines). On
-                    // traverse uniquement le fond de la case (franges d'anti-
-                    // aliasing tolérées), puis on mesure la distance au texte.
+                    // Part du 1er pixel de la composante sur la ligne (évite de traverser les poches entre flèches)
                     let xL = -1;
                     for (let x = c.x0; x <= c.x1; x++) { if (comp[row + x] === c.id) { xL = x; break; } }
                     if (xL >= 0) {
@@ -1082,12 +1120,9 @@
             return minGap;
         }
 
-        // Ajuste les marges des sous-graphes et nœuds après rendu Mermaid pour éviter que le texte
-        // Ajuste les styles (sous-graphes ELK) et les marges des sous-graphes/nœuds après rendu Mermaid
-        // pour éviter que le texte ne colle aux bords.
+        // Applique styles par type de brique et marges aux sous-graphes ELK post-rendu
         function polishMermaidSvg(svgEl) {
             if (!svgEl) return;
-            // Sous-graphes ELK (<g class="subgraph">) : couleurs par type de brique + centrage vertical + marge titre
             svgEl.querySelectorAll('g.subgraph').forEach(sg => {
                 const rect = sg.querySelector('rect.subgraph');
                 const inner = sg.querySelector('g[id*="SG_"]');
@@ -1161,13 +1196,10 @@
             } catch (e) { }
         }
 
-        // Rend un graphe Mermaid en PNG ({data: base64, w, h}) avec marge de texte
-        // garantie : ré-essaie avec un padding plus grand si le rendu colle au bord.
+        // Ré-essaie avec un padding croissant si la marge mesurée < MIN_GAP (polices Windows)
         async function mermaidToPngSafe(mdText) {
-            const PADDINGS = [24, 40, 64, 110]; // padding Mermaid = 2x la marge ajoutée par côté
-            // (palier 40 : sous Windows, mesuré ~18px d'écart de métrique police,
-            // donne une marge finale ~11px/côté, calée sur le rendu Linux)
-            const MIN_GAP = 16;             // px à l'échelle 2x du canvas (≈ 8px/côté en taille réelle)
+            const PADDINGS = [24, 40, 64, 110];
+            const MIN_GAP = 16; // px à 2x (≈ 8px/côté)
             const hasSubgraphs = mdText.includes('subgraph ');
             for (let k = 0; k < PADDINGS.length; k++) {
                 let svg;
@@ -1178,7 +1210,6 @@
                     flowchart: { defaultRenderer: 'elk', htmlLabels: false, padding: PADDINGS[k], nodeSpacing: hasSubgraphs ? 85 : 65, rankSpacing: hasSubgraphs ? 85 : 65, useMaxWidth: false }
                 });
                 svg = (await mermaid.render('merexport_' + Date.now() + '_' + Math.floor(Math.random() * 1000), mdText)).svg;
-                // Polissage des styles/marges sur le SVG mesuré hors-écran (sous-graphes ELK)
                 {
                     const tmp = document.createElement('div');
                     tmp.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none';
@@ -1218,8 +1249,7 @@
                 const gap = mermaidMinTextGap(canvas);
                 if (gap >= MIN_GAP || k === PADDINGS.length - 1) {
                     if (k > 0) console.info(`Export Word : graphe régénéré avec padding ${PADDINGS[k]} (marge texte mesurée ${Math.round(gap / 2)}px) pour compenser les métriques de police.`);
-                    // Recadrage automatique des marges blanches asymétriques générées par Mermaid/ELK
-                    // afin que les graphes soient parfaitement centrés et proches du texte dans Word et PDF.
+                    // Recadre les marges blanches asymétriques générées par Mermaid/ELK
                     let outCanvas = canvas;
                     try {
                         const w = canvas.width, h = canvas.height;
@@ -1238,7 +1268,7 @@
                             }
                         }
                         if (maxX >= minX && maxY >= minY) {
-                            const pad = 16; // 8px symétriques à l'échelle 1x
+                            const pad = 16;
                             const cw = (maxX - minX + 1) + pad * 2;
                             const ch = (maxY - minY + 1) + pad * 2;
                             const trimmed = document.createElement('canvas');
@@ -1249,7 +1279,7 @@
                             tctx.drawImage(canvas, minX, minY, maxX - minX + 1, maxY - minY + 1, pad, pad, maxX - minX + 1, maxY - minY + 1);
                             outCanvas = trimmed;
                         }
-                    } catch (e) { /* garde canvas original si erreur */ }
+                    } catch (e) { }
                     let data;
                     try { data = outCanvas.toDataURL('image/png').split(',')[1]; } catch (e) { return null; }
                     return { data: data, w: outCanvas.width / 2, h: outCanvas.height / 2 };
@@ -1258,13 +1288,11 @@
             return null;
         }
 
-        // Validation de chaîne (longueur max, retrait des caractères de contrôle ; l'échappement HTML est assuré par esc())
         function sanitizeStr(str, maxLen = 500) {
             if (typeof str !== 'string') return '';
             return str.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').substring(0, maxLen);
         }
 
-        // Validation d'un nombre dans une plage
         function sanitizeNum(val, min = 1, max = 4) {
             const n = parseInt(val);
             if (isNaN(n)) return min;
@@ -1282,7 +1310,6 @@
             return arr.map(Number).filter(n => Number.isInteger(n) && n > 0);
         }
 
-        // Schéma de validation pour l'import JSON.
         const SCHEMA = {
             meta: { type: 'object' },
             missions: { type: 'array', itemProps: ['id', 't'] },
@@ -1301,7 +1328,6 @@
             risquesResiduels: { type: 'array', itemProps: ['id', 'riskId', 'gRes', 'vRes'] }
         };
 
-        // Validation et normalisation stricte du JSON importé (types numériques, bornes, XSS)
         function validateJSON(data) {
             if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Format JSON invalide');
             for (const [key, schema] of Object.entries(SCHEMA)) {
@@ -1447,7 +1473,7 @@
             return data;
         }
 
-        // Vérifier les tentatives d'injection active (sans faux positifs sur les textes métier)
+        // Rejette les payloads XSS actifs sans bloquer le texte métier
         function hasInjection(str) {
             if (typeof str !== 'string') return false;
             const patterns = [/<script\b/i, /javascript:/i, /data:\s*text\/html/i];
@@ -1471,7 +1497,6 @@
         let charts = [], chartTimer = null;
         const gid = () => ID++;
 
-        // ============ SAVE/LOAD ============
         function save() {
             const ind = document.getElementById('saveInd');
             try {
@@ -1515,7 +1540,6 @@
             r.onload = ev => {
                 try {
                     let data = JSON.parse(ev.target.result);
-                    // Validation et nettoyage stricts
                     data = validateJSON(data);
                     const allStrings = JSON.stringify(data);
                     if (hasInjection(allStrings)) {
@@ -1556,7 +1580,6 @@
         function closeStart() { document.getElementById('startModal').classList.remove('active'); }
         function updUI() { document.getElementById('projName').textContent = D.meta.studyName || '-'; }
 
-        // ============ NAV ============
         function goW(n) {
             W = n; document.querySelectorAll('.wnav').forEach(b => { b.classList.remove('active'); if (b.dataset.w == n) b.classList.add('active'); });
             const t = { 1: ['Atelier 1: Cadrage', 'Périmètre, valeurs métier, événements redoutés'], 2: ['Atelier 2: Sources de Risque', 'Couples SR/OV et pertinence'], 3: ['Atelier 3: Scénarios Stratégiques', 'Écosystème et chemins d\'attaque'], '4a': ['Atelier 4a: Briques Opérationnelles', 'Sous-scénarios réutilisables (Entrée, Exploitation, Exfiltration / Impact)'], '4b': ['Atelier 4b: Scénarios Opérationnels', 'Graphes d\'attaque consolidés, exclusions et vraisemblance'], 5: ['Atelier 5: Traitement', 'Évaluation et PACS multi-jalons'], 6: ['Dashboard', 'Synthèse et indicateurs'] };
@@ -1565,7 +1588,7 @@
 
         function render() {
             const m = document.getElementById('main');
-            // Nettoyage des graphiques Chart.js avant changement de vue (évite fuites et double-enregistrement)
+            // Détruit les instances Chart.js avant changement de vue (évite fuites mémoire)
             clearTimeout(chartTimer);
             if (charts.length) { charts.forEach(c => { try { c.destroy() } catch (e) { } }); charts = []; }
             switch (W) { case 1: m.innerHTML = w1(); break; case 2: m.innerHTML = w2(); break; case 3: m.innerHTML = w3(); setTimeout(initRadar, 50); break; case '4a': m.innerHTML = w4a(); break; case '4b': m.innerHTML = w4b(); break; case 5: m.innerHTML = w5(); break; case 6: m.innerHTML = w6(); chartTimer = setTimeout(initCharts, 50); break; }
@@ -1573,7 +1596,6 @@
 
         function toggleSB() { document.getElementById('sidebar').classList.toggle('collapsed'); }
 
-        // ============ MODALS ============
         function showMitre(brickId = null) {
             mitreTargetBrick = brickId;
             const b = brickId ? brickById(brickId) : null;
@@ -1665,7 +1687,6 @@
             b.actions.push({ source: tabKey, tactic: tac.n, technique: tech, color: tac.c, bs: '' });
             save();
             if (W === '4a' || W === '4b') render();
-            // Ferme après ajout pour un flux rapide (l'utilisateur voit immédiatement l'action apparaître)
             closeMitre();
         }
 
@@ -1694,7 +1715,6 @@
 <div class="grid grid-cols-2 gap-3 text-xs">${Object.entries(BDC.echelles).map(([k, v]) => { const cf = (k === 'mat' || k === 'conf') ? getInvLvlColor : getLvlColor; return `<div><span class="text-cyan-400 font-bold">${BDC.echellesNoms[k]}:</span><br>${v.map((x, i) => `<span style="color:${cf(i + 1)}" class="font-bold">${i + 1}</span>-${x}`).join(', ')}</div>`; }).join('')}</div></div>`;
         }
 
-        // ============ ATELIER 1 ============
         function w1() {
             return `
 <section class="card mb-4">
@@ -1756,7 +1776,6 @@ ${D.baseline.length ? `<div class="table-container"><table><thead><tr><th>Réfé
 </section>`;
         }
 
-        // ============ ATELIER 2 ============
         function w2() {
             const allSources = [...BDC.sources, ...D.customSources];
             const allObjectifs = [...BDC.objectifs, ...D.objectifsVises];
@@ -1868,7 +1887,6 @@ ${D.fe.length && D.rs.some(r => r.retained) ? `<div class="table-container"><tab
 
         function toggleLink(er, sr, c) { if (c) { if (!D.erToSr.some(l => l.er === er && l.sr === sr)) D.erToSr.push({ er, sr }); } else { D.erToSr = D.erToSr.filter(l => !(l.er === er && l.sr === sr)); } save(); render(); }
 
-        // ============ ATELIER 3 ============
         function w3() {
             const retSR = D.rs.filter(r => r.retained);
             const anyPPRes = D.pp.some(ppHasRes);
@@ -1936,10 +1954,7 @@ ${s.desc ? `<p class="text-white text-sm bg-slate-800/50 p-2 rounded">${esc(s.de
 
         function initRadar() {
             const box = document.getElementById('radarBox'); if (!box) return;
-            // 3 zones concentriques calées sur les seuils exacts :
-            // Danger (t >= 2) : rayon 0..15% (diamètre 30%)
-            // Contrôle (1 <= t < 2) : rayon 15..33% (diamètre 66%)
-            // Veille (t < 1) : rayon 33..50% (diamètre 100%)
+            // Zones radar : Danger [0..15%] (t≥2), Contrôle [15..33%] (1≤t<2), Veille [33..50%] (t<1)
             let h = '<div class="radar-ring" style="width:66%;height:66%;top:17%;left:17%;border-color:#eab30866;background:rgba(234,179,8,0.06)"></div>';
             h += '<div class="radar-ring" style="width:30%;height:30%;top:35%;left:35%;border-color:#dc262688;background:rgba(220,38,38,0.12)"></div>';
             h += '<div style="position:absolute;top:47%;left:50%;transform:translateX(-50%);color:#fca5a5;font-size:9px;font-weight:700;pointer-events:none">Danger</div>';
@@ -1951,11 +1966,11 @@ ${s.desc ? `<p class="text-white text-sm bg-slate-800/50 p-2 rounded">${esc(s.de
                 const angle = (i / D.pp.length) * 2 * Math.PI - 0.4;
                 let r;
                 if (t >= 2) {
-                    r = 13.5 - Math.min((t - 2) / 14, 1) * 9.5; // 4% .. 13.5% (t de 2 à 16 dans le cercle Danger <= 15%)
+                    r = 13.5 - Math.min((t - 2) / 14, 1) * 9.5;
                 } else if (t >= 1) {
-                    r = 31 - (t - 1) * 14; // 17% .. 31% (dans l'anneau Contrôle 15..33%)
+                    r = 31 - (t - 1) * 14;
                 } else {
-                    r = 46 - t * 11; // 35% .. 46% (dans l'anneau Veille 33..50%)
+                    r = 46 - t * 11;
                 }
                 const x = 50 + r * Math.cos(angle);
                 const y = 50 + r * Math.sin(angle);
@@ -1965,7 +1980,6 @@ ${s.desc ? `<p class="text-white text-sm bg-slate-800/50 p-2 rounded">${esc(s.de
             box.innerHTML = h;
         }
 
-        // ============ ATELIER 4 : BRIQUES & GRAPHES D'ATTAQUE ============
         let openSODetails = new Set();
 
         function brickById(id, expectedType = null) {
@@ -1995,8 +2009,7 @@ ${s.desc ? `<p class="text-white text-sm bg-slate-800/50 p-2 rounded">${esc(s.de
             ).length;
         }
 
-        // Calcule toutes les combinaisons (Entrée × Exploitation × Exfiltration/Impact) d'un SO,
-        // filtre les exclusions et déduit la vraisemblance : ET en série = min, OU en parallèle = max.
+        // ET en série = min(V), OU en parallèle = max(V) sur les chemins non exclus
         function calcSOPaths(o) {
             const eIds = (o?.entryIds || []).filter(id => brickById(id, 'entree'));
             const xIds = (o?.exploitIds || []).filter(id => brickById(id, 'exploitation'));
@@ -2260,7 +2273,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
 </section>`;
         }
 
-        // ============ CRUD BRIQUES & CHEMINS SO ============
         function openBrickModal(defaultType = 'entree', id = null) {
             editT = 'brick';
             const isNew = !id;
@@ -2384,10 +2396,7 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             return forWord ? clean : esc(clean);
         }
 
-        // Construit le graphe Mermaid d'un Scénario Opérationnel à partir de ses chemins retenus.
-        // Factorisation exacte : aucun chemin exclu n'apparaît jamais comme "faux chemin" dans le DAG
-        // (si une exclusion lie Entrée et Impact à travers une Exploitation partagée, seul le nœud
-        // Exploitation en conflit est dédoublé par signature de sorties).
+        // Factorisation exacte : dédouble un nœud Exploitation uniquement si une exclusion lie E↔I
         function buildSOMermaid(o, opts = {}) {
             const detailed = Boolean(opts.detailed);
             const forWord = Boolean(opts.forWord);
@@ -2463,7 +2472,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             const iPorts = {};
 
             if (hasE) {
-                // Émission des nœuds Parties Prenantes utilisés par les entrées actives
                 const ssPPs = (ss?.ppIds || []).filter(pid => D.pp.some(p => p.id === pid));
                 const resolveEntryVec = (eId) => {
                     const ep = getEntryPPs(o, eId, ss);
@@ -2498,7 +2506,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 calc.activeImpactIds.forEach(iId => {
                     iPorts[iId] = emitBrick(`I_${iId}`, brickById(iId, 'impact'));
                 });
-                // Factorisation exacte sur la couche centrale X (dédoublement minimal si contrainte croisée E ↔ I)
                 calc.activeExploitIds.forEach(xId => {
                     const eToI = new Map();
                     paths.filter(p => p.xId === xId).forEach(p => {
@@ -2528,7 +2535,7 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 });
                 calc.activeImpactIds.forEach(iId => addEdge(iPorts[iId].outPort, 'ER'));
             } else {
-                // 1 ou 2 couches actives : un DAG 1-nœud-par-brique est toujours mathématiquement exact
+                // ≤ 2 couches actives : un DAG 1-nœud-par-brique est exact sans dédoublement
                 const ssPPsNoE = !hasE ? (ss?.ppIds || []).map(pid => D.pp.find(x => x.id === pid)).filter(Boolean) : [];
                 if (ssPPsNoE.length) {
                     ssPPsNoE.forEach(p => {
@@ -2626,7 +2633,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             md += `  classDef vm fill:#93C5F5,stroke:#0369a1,color:#0f172a;\n`;
             md += `  classDef impact fill:#fef3c7,stroke:#f59e0b,color:#92400e;\n`;
 
-            // Sources de risque
             const srNodes = [];
             (s.srIds || []).forEach((sid, idx) => {
                 const r = D.rs.find(x => x.id === sid);
@@ -2643,7 +2649,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 srNodes.push(fb);
             }
 
-            // Parties prenantes (agrégées dans un seul nœud)
             const ppIds = (s.ppIds || []).filter(Boolean);
             const ppNames = ppIds.map(pid => { const p = D.pp.find(x => x.id === pid); return p ? mClean(p.name, forWord, 40) : null; }).filter(Boolean);
             const ppNode = ppNames.length ? `PP_${s.id}` : null;
@@ -2652,7 +2657,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 md += `  ${ppNode}["${ppLabel}"]:::pp\n`;
             }
 
-            // Valeurs Métier → Événements Redoutés (Atelier 3 : niveau macro, sans biens supports)
             const vmMap = {};
             const erIds = (s.erIds || []).filter(Boolean);
             erIds.forEach(eid => {
@@ -2676,7 +2680,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
                 vmMap[`VM_${s.id}_empty`] = { vmNode: erNode, erNodes: [] };
             }
 
-            // Chaîne stratégique EBIOS RM : SR/OV → [PP] (+ Direct si mixte) → VM → ER
             if (ppNode) {
                 srNodes.forEach(srNode => md += `  ${srNode} --> ${ppNode}\n`);
                 Object.values(vmMap).forEach(data => md += `  ${ppNode} --> ${data.vmNode}\n`);
@@ -2723,7 +2726,6 @@ ${D.os.length ? `<div class="space-y-3">${D.os.map((o, i) => {
             }
         }
 
-        // ============ ATELIER 5 ============
         function decInfo(d) {
             if (d === 'accepté') return { n: 'Accepté', c: '#22c55e', hex: '16A34A' };
             if (d === 'éviter') return { n: 'Évité', c: '#a855f7', hex: '7C3AED' };
@@ -2860,7 +2862,6 @@ ${rrValid.length ? `<div class="table-container"><table class="table-fixed"><col
 </section>`;
         }
 
-        // ============ RISQUES RESIDUELS ============
         function onRRDecChange(preserveValues = false) {
             const dec = document.getElementById('eRRDec')?.value;
             const gEl = document.getElementById('eRRG');
@@ -2885,7 +2886,6 @@ ${rrValid.length ? `<div class="table-container"><table class="table-fixed"><col
             }
         }
 
-        // Pré-remplit la gravité/vraisemblance résiduelle avec les valeurs initiales du risque sélectionné
         function setRRDefaults() {
             const sel = document.getElementById('eRRRisk');
             let g, v;
@@ -2973,17 +2973,13 @@ ${riskField}
             });
         }
 
-        // Renvoie l'évaluation résiduelle "retenue" d'un risque : jalon le plus élevé,
-        // puis premier inséré en cas d'égalité (jalon=0). Centralise la logique utilisée
-        // par l'Atelier 5, le Dashboard, la synthèse et les graphes pour éviter les divergences.
+        // Retient l'évaluation au jalon le plus élevé (premier inséré si égalité)
         function latestRR(riskId) {
             const rrs = D.risquesResiduels.filter(x => x.riskId === riskId);
             if (!rrs.length) return null;
             return rrs.sort((a, b) => (b.jalon || 0) - (a.jalon || 0))[0];
         }
 
-        // Épure les références mortes vers des objets supprimés (résiduels, mesures,
-        // liens ER↔couple, références SS/SO/VM). N'efface aucun objet principal.
         function cleanOrphans() {
             const riskIds = new Set(getRisks().map(r => r.id));
             const feIds = new Set(D.fe.map(f => f.id));
@@ -3051,7 +3047,6 @@ ${riskField}
             else alert('Aucune référence orpheline à nettoyer.');
         }
 
-        // ============ DASHBOARD ============
         function w6() {
             const risks = getRisks();
             const evaluated = risks.filter(r => latestRR(r.id)).length;
@@ -3065,7 +3060,6 @@ ${riskField}
             const risksWithRR = evaluated;
             const vmWithMission = D.bv.filter(b => b.mission && D.missions.some(m => m.id === b.mission)).length;
             const cov = (label, n, total) => { const pct = total ? Math.round(n / total * 100) : 0; const c = pct >= 80 ? '#22c55e' : pct >= 50 ? '#eab308' : pct > 0 ? '#f97316' : '#dc2626'; return `<div class="bg-slate-900/50 rounded-lg p-3 flex flex-col justify-between gap-2"><div class="flex justify-between items-start gap-2 text-xs"><span class="text-slate-400">${label}</span><span class="text-white font-bold shrink-0">${n}/${total}</span></div><div class="w-full bg-slate-700 rounded-full h-2"><div class="h-2 rounded-full" style="width:${pct}%;background:${c}"></div></div></div>`; };
-            // Comptage des décisions par risque (dernière évaluation retenue)
             const decCounts = { accepté: 0, éviter: 0, transféré: 0, réduit: 0 };
             risks.forEach(r => { const rr = latestRR(r.id); if (rr && decCounts[rr.decision] !== undefined) decCounts[rr.decision]++; });
             const decided = decCounts['accepté'] + decCounts['éviter'] + decCounts['transféré'] + decCounts['réduit'];
@@ -3074,7 +3068,6 @@ ${riskField}
             const avoidedRisks = risks.filter(r => latestRR(r.id)?.decision === 'éviter');
             const risksRes = risks.filter(r => latestRR(r.id)?.decision !== 'éviter').map(r => { const rr = latestRR(r.id); return rr ? { ...r, g: rr.gRes, v: rr.vRes } : r; });
             const matrixRes = buildRiskMatrixHTML(risksRes);
-            // Cohérence de la chaîne de traçabilité EBIOS : VM → ER → couple → PP → SS → SO → risque → mesure
             const cohIssues = [];
             D.fe.forEach((f, i) => {
                 if (!D.bv.some(b => b.id === f.bv)) cohIssues.push({ s: 'crit', t: `ER${i + 1} — événement redouté lié à une valeur métier supprimée` });
@@ -3262,7 +3255,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             if (c2) charts.push(new Chart(c2, { type: 'pie', data: { labels: ['À faire', 'En cours', 'Fait'], datasets: [{ data: mStat, backgroundColor: ['#64748b', '#eab308', '#22c55e'] }] }, options: { plugins: { legend: { labels: { color: '#fff', font: { size: 10 } } } } } }));
         }
 
-        // ============ CRUD ============
         function addM() { const v = sanitizeStr(document.getElementById('newM').value.trim(), 300); if (!v) return; if (hasInjection(v)) return alert('Caractères non autorisés'); D.missions.push({ id: gid(), t: v }); document.getElementById('newM').value = ''; save(); render(); }
         function delM(id) {
             const used = D.bv.filter(b => b.mission === id).length;
@@ -3421,7 +3413,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
         function delMeasure(id) { if (confirm('Supprimer cette mesure ?')) { D.measures = D.measures.filter(x => x.id !== id); save(); render(); } }
 
-        // ============ EDIT FUNCTIONS ============
         function editBV(id) {
             editT = 'bv'; editI = id; const item = D.bv.find(x => x.id === id); document.getElementById('editTitle').textContent = 'Modifier Valeur Métier';
             document.getElementById('editBody').innerHTML = `<div class="space-y-3"><div><label class="text-slate-400 text-xs">Dénomination</label><input type="text" id="eN" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1" value="${esc(item.name)}"></div><div><label class="text-slate-400 text-xs">Type</label><select id="eT" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1">${BDC.typesVM.map(t => `<option ${t === item.type ? 'selected' : ''}>${t}</option>`).join('')}</select></div><div><label class="text-slate-400 text-xs">Mission</label><select id="eMv" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1"><option value="">-- Aucune --</option>${D.missions.map(m => `<option value="${m.id}" ${m.id === item.mission ? 'selected' : ''}>${esc(m.t)}</option>`).join('')}</select></div><div><label class="text-slate-400 text-xs">Description</label><textarea id="eD" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1" rows="2">${esc(item.desc || '')}</textarea></div><div><label class="text-slate-400 text-xs">Biens Support (séparés par virgule)</label><input type="text" id="eS" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1" value="${esc(item.support || '')}" placeholder="Serveur1, BDD, Réseau..."></div><div><label class="text-slate-400 text-xs">Responsable</label><input type="text" id="eO" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1" value="${esc(item.owner || '')}"></div></div>`;
@@ -3505,9 +3496,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             erIds.forEach(eid => { const fg = parseInt(D.fe.find(x => x.id === eid)?.g); if (Number.isFinite(fg) && fg > g) g = fg; });
             return g || 1;
         }
-        // Recalcule la gravité (max des ER) des scénarios stratégiques à partir
-        // des ER qu'ils référencent. Si feId est fourni, ne resynchronise que
-        // les SS incluant cet ER ; sinon resynchronise tous les SS.
+        // Resynchronise G des SS = max(G des ER liés), filtré sur feId si fourni
         function recomputeSSGravity(feId) {
             D.ss.forEach(s => {
                 const erIds = s.erIds || [];
@@ -3650,7 +3639,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 osModalDraft[field] = arr.filter(x => x !== brickId);
                 if (field === 'entryIds') delete osModalDraft.entryPP[String(brickId)];
             }
-            // Prune stale exclusions that no longer exist
             const validKeys = new Set(calcSOPaths(osModalDraft).allPaths.map(p => p.key));
             osModalDraft.excludedPaths = (osModalDraft.excludedPaths || []).filter(k => validKeys.has(k));
             refreshOSModalDynamic();
@@ -3710,7 +3698,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             const ssPPs = (ss?.ppIds || []).map(pid => D.pp.find(p => p.id === pid)).filter(Boolean);
             const calc = calcSOPaths(osModalDraft);
 
-            // 1. Parties Prenantes par brique d'Entrée (si le SS comporte des PP)
             let ppHtml = '';
             if (ssPPs.length && calc.eIds.length) {
                 const allowDirect = Boolean(ss?.direct);
@@ -3735,7 +3722,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 </div>`;
             }
 
-            // 2. Matrice des combinaisons & exclusions
             const pathsHtml = `<div class="bg-slate-900/70 border border-slate-700 rounded-lg p-2.5">
                 <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
                     <div class="text-xs font-bold text-white">🔀 Combinaisons générées : <span class="${calc.retainedPaths.length ? 'text-green-400' : 'text-red-400'}">${calc.retainedPaths.length}</span> / ${calc.allPaths.length} retenue${calc.allPaths.length > 1 ? 's' : ''} <span class="text-slate-500 font-normal">(décochez pour exclure)</span></div>
@@ -3762,7 +3748,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 </div>` : '<div class="text-slate-500 text-xs py-2 text-center">Sélectionnez au moins une brique ci-dessus pour générer les chemins d\'attaque.</div>'}
             </div>`;
 
-            // 3. Vraisemblance globale calculée (max des chemins retenus) + surcharge optionnelle + alerte PP Danger
             const vEff = calc.effectiveV;
             const vcEff = BDC.vrais[vEff - 1]?.c || '#666';
             const usedPP = getOSUsedPPs(osModalDraft, ss);
@@ -3996,7 +3981,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
         }
 
 
-        // ============ WORD EXPORT ============
         function renderRadarToPng(mode = 'eff') {
             if (!D.pp.length) return null;
             try {
@@ -4071,12 +4055,93 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             }
         }
 
+        function estimateSOHeights(o, traceTxt, activeBricks) {
+            const hasAnyBrick = Boolean(activeBricks.entree.length || activeBricks.exploitation.length || activeBricks.impact.length);
+            const estHeaderH = 40
+                + Math.max(1, Math.ceil(traceTxt.length / 95)) * 16 + 10
+                + (o.desc ? Math.max(1, Math.ceil(o.desc.length / 88)) * 17 + 10 : 0)
+                + (o.vOverride && o.vJustif ? Math.max(1, Math.ceil((o.vJustif.length + 34) / 95)) * 16 + 10 : 0);
+            const colHeight = list => list.reduce((acc, b) => {
+                const titleLen = brickCode(b).length + 3 + (b.name || '').length + 6;
+                return acc + Math.max(1, Math.ceil(titleLen / 30)) * 15 + (b.desc ? Math.ceil(b.desc.length / 36) * 14 + 4 : 0) + 10;
+            }, 0);
+            const maxColH = Math.max(colHeight(activeBricks.entree), colHeight(activeBricks.exploitation), colHeight(activeBricks.impact), 28);
+            const estTableH = hasAnyBrick ? (46 + maxColH) : 0;
+            return { estHeaderH, estTableH, hasAnyBrick };
+        }
+
+        function fitSOGraphToPage(png, { maxW = 670, pageH = 940, estHeaderH = 100, estTableH = 0, minReadableH = 380, minRelScale = 0.62 } = {}) {
+            const graphMargins = 26;
+            const fitWScale = Math.min(maxW / png.w, 1);
+            const natH = png.h * fitWScale;
+            const avail1Page = pageH - estHeaderH - estTableH - graphMargins;
+            const availAlone = Math.max(minReadableH, pageH - estHeaderH - graphMargins);
+            // Garde sur 1 page si réduction ≥ plancher, sinon privilégie la lisibilité (tableau page suivante)
+            let maxH;
+            if (estTableH === 0) {
+                maxH = availAlone;
+            } else if (natH <= avail1Page) {
+                maxH = avail1Page;
+            } else if (avail1Page >= minReadableH && (avail1Page / natH) >= minRelScale) {
+                maxH = avail1Page;
+            } else {
+                maxH = availAlone;
+            }
+            const scale = Math.min(maxW / png.w, maxH / png.h, 1);
+            return { w: Math.round(png.w * scale), h: Math.round(png.h * scale) };
+        }
+
+        function buildSSExportMeta() {
+            const gTextHex = g => g === 1 ? '16A34A' : g === 2 ? 'CA8A04' : g === 3 ? 'EA580C' : g === 4 ? 'DC2626' : '64748B';
+            return D.ss.map((s, i) => {
+                const gNum = parseInt(s.g) || 1;
+                const gInfo = BDC.gravites[gNum - 1] || { n: '', c: '#64748b' };
+                const gcHex = gTextHex(gNum);
+                const srRefs = (s.srIds || []).map(sid => { const idx = D.rs.findIndex(x => x.id === sid); return idx >= 0 ? 'C' + (idx + 1) : ''; }).filter(Boolean).join(', ') || '-';
+                const ppRefs = [s.direct ? 'Direct' : null, ...(s.ppIds || []).map(pid => { const idx = D.pp.findIndex(x => x.id === pid); return idx >= 0 ? 'PP' + (idx + 1) : ''; })].filter(Boolean).join(', ') || 'Direct';
+                const erRefs = (s.erIds || []).map(eid => { const idx = D.fe.findIndex(x => x.id === eid); return idx >= 0 ? 'ER' + (idx + 1) : ''; }).filter(Boolean).join(', ') || '-';
+                const shortPath = `${srRefs} → ${ppRefs} → ${erRefs}`;
+                const srFull = (s.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type + (r.obj ? ` (OV: ${r.obj})` : '') : ''; }).filter(Boolean).join(' | ') || 'Source Inconnue';
+                const ppFull = [s.direct ? 'Direct' : null, ...(s.ppIds || []).map(pid => D.pp.find(x => x.id === pid)?.name || '')].filter(Boolean).join(' | ') || 'Direct';
+                const erFull = (s.erIds || []).map(eid => D.fe.find(x => x.id === eid)?.desc || '').filter(Boolean).join(' | ') || 'Événement Redouté';
+                const traceTxt = `${srFull}  →  ${ppFull}  →  ${erFull}`;
+                const estHeaderH = 40
+                    + Math.max(1, Math.ceil(traceTxt.length / 95)) * 16 + 10
+                    + (s.desc ? Math.max(1, Math.ceil(s.desc.length / 88)) * 17 + 10 : 0);
+                return { s, i, gNum, gInfo, gcHex, shortPath, traceTxt, estHeaderH };
+            });
+        }
+
+        function buildSOExportMeta() {
+            const vTextHex = v => v === 1 ? '16A34A' : v === 2 ? 'CA8A04' : v === 3 ? 'EA580C' : v === 4 ? 'DC2626' : '64748B';
+            return D.os.map((o, i) => {
+                const ss = D.ss.find(s => s.id === o.ss);
+                const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
+                const calc = calcSOPaths(o);
+                const vEff = calc.effectiveV;
+                const vInfo = BDC.vrais[vEff - 1] || { n: '', c: '#64748b' };
+                const vcHex = vTextHex(vEff);
+                const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type + (r.obj ? ` (OV: ${r.obj})` : '') : ''; }).filter(Boolean).join(' | ') : 'Source Inconnue';
+                const usedPP = getOSUsedPPs(o, ss);
+                const ppCodes = [usedPP.direct ? 'Direct' : null, ...usedPP.ppIds.map(pid => D.pp.find(x => x.id === pid)?.name || '')].filter(Boolean).join(' | ') || 'Direct';
+                const erCodes = ss ? (ss.erIds || []).map(eid => D.fe.find(x => x.id === eid)?.desc || '').filter(Boolean).join(' | ') : 'Événement Redouté';
+                const traceTxt = `${srCodes}  →  ${ppCodes}  →  ${erCodes}`;
+                const activeBricks = {
+                    entree: calc.activeEntryIds.map(id => brickById(id, 'entree')).filter(Boolean),
+                    exploitation: calc.activeExploitIds.map(id => brickById(id, 'exploitation')).filter(Boolean),
+                    impact: calc.activeImpactIds.map(id => brickById(id, 'impact')).filter(Boolean)
+                };
+                const { estHeaderH, estTableH, hasAnyBrick } = estimateSOHeights(o, traceTxt, activeBricks);
+                return { o, i, ss, ssi, calc, vEff, vInfo, vcHex, traceTxt, activeBricks, estHeaderH, estTableH, hasAnyBrick };
+            });
+        }
+
         async function expWord() {
             if (exportingWord) return;
             exportingWord = true;
             try {
                 if (typeof docx === 'undefined') { alert('Erreur: librairie docx non chargée'); return; }
-                const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, Header, Footer, PageNumber, HeadingLevel, AlignmentType, BorderStyle, WidthType, ShadingType, PageBreak, VerticalAlign, TableLayoutType, TabStopType } = docx;
+                const { Document, Packer, Paragraph, TextRun, Tab, Table, TableRow, TableCell, Header, Footer, PageNumber, HeadingLevel, AlignmentType, BorderStyle, WidthType, ShadingType, PageBreak, VerticalAlign, TableLayoutType, TabStopType } = docx;
 
                 const risks = getRisks();
                 const byLvl = {
@@ -4087,7 +4152,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 const mStat = { todo: D.measures.filter(m => m.status === 'todo').length, ongoing: D.measures.filter(m => m.status === 'ongoing').length, done: D.measures.filter(m => m.status === 'done').length };
                 const pctDone = D.measures.length ? Math.round(mStat.done / D.measures.length * 100) : 0;
 
-                // Largeur utile A4 en twips (11906 - 2*720 = 10466) pour compatibilité optimale Word / Apple Pages / LibreOffice
+                // Largeur utile A4 en twips : 11906 - 2×720
                 const PAGE_W = 10466;
                 const pctToDxa = (pcts, totalW = PAGE_W) => {
                     const sum = pcts.reduce((a, b) => a + b, 0) || 100;
@@ -4169,7 +4234,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     });
                 };
 
-                // Coche verte PNG (évite le glyphe Unicode '✓' absent d'Arial sur Windows)
+                // Coche PNG (glyphe '✓' absent d'Arial sous Windows)
                 let tickPngB64;
                 const getTickPng = () => {
                     if (tickPngB64 !== undefined) return tickPngB64;
@@ -4204,7 +4269,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     });
                 };
 
-                // Barre de progression arrondie en PNG (style PDF, zéro tableau imbriqué → 100% compatible Word & Apple Pages)
                 const renderBarPng = (pct, hexColor, wPx = 280, hPx = 10) => {
                     const p = Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0));
                     const dpr = 2;
@@ -4263,7 +4327,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
                 const children = [];
 
-                // ==================== PAGE 1: TITRE + DASHBOARD ====================
                 children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: 'EBIOS RM — Analyse des Risques', bold: true, size: 48, color: '1E40AF' })] }));
                 children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: D.meta.studyName || 'Analyse', bold: true, size: 36, color: '7C3AED' })] }));
                 children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [new TextRun({ text: `${D.meta.organization || '-'}  |  Modif. ${D.meta.lastSaved ? new Date(D.meta.lastSaved).toLocaleDateString('fr-FR') : '-'}  |  v${D.meta.version}`, size: 22, color: '64748B' })] }));
@@ -4271,7 +4334,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
                 children.push(subHeading('TABLEAU DE BORD', '1E40AF', 80, 120));
 
-                // Indicateurs clés en ligne
                 children.push(makeTable([20, 20, 20, 20, 20], w => [
                     new TableRow({
                         cantSplit: true, children: [
@@ -4293,7 +4355,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     })
                 ]));
 
-                // Répartition des Risques (3 niveaux ANSSI)
                 children.push(labelHeading('Répartition des Risques par Niveau (Matrice ANSSI)', '1E40AF', 200, 50));
                 const riskTotal = risks.length || 1;
                 children.push(makeTable([28, 56, 16], w => [
@@ -4302,7 +4363,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     barTableRow('Faible (Acceptable)', byLvl.f / riskTotal * 100, '16A34A', byLvl.f + ' (' + Math.round(byLvl.f / riskTotal * 100) + '%)', w, { barColor: '22C55E' })
                 ], PAGE_W, { noOuterBorder: true }));
 
-                // Avancement PACS
                 children.push(labelHeading(`Avancement du Plan de Traitement (PACS) — ${pctDone}% complété`, '1E40AF', 180, 50));
                 const mTotal = D.measures.length || 1;
                 children.push(makeTable([28, 56, 16], w => [
@@ -4311,7 +4371,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     barTableRow('À faire', mStat.todo / mTotal * 100, '64748B', mStat.todo + ' (' + Math.round(mStat.todo / mTotal * 100) + '%)', w)
                 ], PAGE_W, { noOuterBorder: true }));
 
-                // Couverture & Traçabilité
                 const vmWithMission = D.bv.filter(b => b.mission && D.missions.some(m => m.id === b.mission)).length;
                 const retSrIdsWord = new Set(D.rs.filter(r => r.retained).map(r => r.id));
                 const erLinked = D.fe.filter(f => D.erToSr.some(l => l.er === f.id && retSrIdsWord.has(l.sr))).length;
@@ -4334,7 +4393,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     ];
                 }, PAGE_W, { noOuterBorder: true }));
 
-                // Décisions de traitement
                 if (risks.length) {
                     const decCounts = { accepté: 0, éviter: 0, transféré: 0, réduit: 0 };
                     risks.forEach(r => { const rr = latestRR(r.id); if (rr && decCounts[rr.decision] !== undefined) decCounts[rr.decision]++; });
@@ -4348,7 +4406,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     if (nonEval > 0) children.push(new Paragraph({ spacing: { before: 60 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: nonEval + ' risque(s) non évalué(s) (sans évaluation résiduelle)', italics: true, size: 18, color: '94A3B8' })] }));
                 }
 
-                // ==================== PAGE 2: ATELIER 1 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
                 children.push(atelierBanner('ATELIER 1 — Cadrage et Socle de Sécurité', '3B82F6'));
 
@@ -4365,7 +4422,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     });
                 }
 
-                // Tableau 1.1 Valeurs Métier (description intégrée directement sous le nom)
                 children.push(subHeading('1.1 Valeurs Métier'));
                 if (D.bv.length) {
                     children.push(makeTable([7, 34, 11, 14, 22, 12], w => [
@@ -4390,7 +4446,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucune valeur métier définie', italics: true, color: '64748B' })] }));
                 }
 
-                // 1.2 Événements Redoutés
                 children.push(subHeading('1.2 Événements Redoutés'));
                 if (D.fe.length) {
                     const erByG = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.fe.forEach(f => { erByG[f.g] = (erByG[f.g] || 0) + 1; });
@@ -4415,7 +4470,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun événement redouté défini', italics: true, color: '64748B' })] }));
                 }
 
-                // 1.3 Socle de Sécurité
                 if (D.baseline.length) {
                     children.push(subHeading('1.3 Socle de Sécurité'));
                     children.push(makeTable([48, 18, 34], w => [
@@ -4427,7 +4481,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     ]));
                 }
 
-                // ==================== PAGE 3: ATELIER 2 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
                 children.push(atelierBanner('ATELIER 2 — Sources de Risque & Objectifs Visés', '7C3AED'));
 
@@ -4451,7 +4504,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun couple SR/OV défini', italics: true, color: '64748B' })] }));
                 }
 
-                // 2.2 Liaison ER ↔ Couples retenus
                 if (D.fe.length && D.rs.some(r => r.retained)) {
                     children.push(subHeading('2.2 Liaison Événements Redoutés ↔ Couples SR/OV retenus'));
                     const retCouples = D.rs.map((r, i) => ({ r, i })).filter(x => x.r.retained);
@@ -4469,11 +4521,9 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     ]));
                 }
 
-                // ==================== PAGE 4: ATELIER 3 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
                 children.push(atelierBanner('ATELIER 3 — Écosystème & Scénarios Stratégiques', '7C3AED'));
 
-                // 3.1 Parties Prenantes + Radar Écosystème PNG
                 if (D.pp.length) {
                     const anyPPRes = D.pp.some(ppHasRes);
                     children.push(subHeading('3.1 Parties Prenantes — Cartographie de l\'Écosystème', '1E40AF', 120));
@@ -4488,7 +4538,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                                 spacing: { before: 70, after: 30 },
                                 children: [
                                     new TextRun({ text: lbl, bold: true, size: 18, color: txtColor }),
-                                    new TextRun({ text: '\t' + count, bold: true, size: 18, color: txtColor })
+                                    new TextRun({ children: [new Tab(), String(count)], bold: true, size: 18, color: txtColor })
                                 ]
                             }),
                             new Paragraph({ spacing: { before: 0, after: 40 }, children: [barImageRun(count / D.pp.length * 100, barColor, 360, 10)] })
@@ -4535,12 +4585,23 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     ]));
                 }
 
-                // 3.2 Scénarios Stratégiques détaillés
-                children.push(subHeading('3.2 Scénarios Stratégiques', '1E40AF', 260, 80));
+                children.push(subHeading('3.2 Scénarios Stratégiques', '1E40AF', 220, 80));
                 if (D.ss.length) {
-                    for (let i = 0; i < D.ss.length; i++) {
-                        const s = D.ss[i];
-                        const gc = BDC.gravites[parseInt(s.g) - 1]?.c?.replace('#', '') || '666666';
+                    const ssMetaList = buildSSExportMeta();
+                    children.push(makeTable([8, 52, 24, 16], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('Réf', w[0], { center: true }), hdrCell('Scénario', w[1]), hdrCell('Chemin', w[2], { center: true }), hdrCell('Gravité', w[3], { center: true })] }),
+                        ...ssMetaList.map(m => new TableRow({
+                            cantSplit: true, children: [
+                                cell(`SS${m.i + 1}`, w[0], { center: true, bold: true, color: '7C3AED', size: 18 }),
+                                multiCell(m.s.desc || m.traceTxt, w[1], { size: 18 }),
+                                cell(m.shortPath, w[2], { center: true, color: '475569', size: 17 }),
+                                cell(`G${m.gNum} — ${m.gInfo.n}`, w[3], { center: true, bold: true, color: m.gcHex, size: 17 })
+                            ]
+                        }))
+                    ]));
+
+                    for (let idx = 0; idx < ssMetaList.length; idx++) {
+                        const { s, i, gNum, gcHex, traceTxt, estHeaderH } = ssMetaList[idx];
                         let ssPng = null;
                         if (window.mermaid) {
                             const md = buildSSMermaid(s, { forWord: true });
@@ -4548,69 +4609,69 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                         }
                         const hasImg = Boolean(ssPng);
                         children.push(new Paragraph({
-                            keepNext: Boolean(s.desc || hasImg),
+                            heading: HeadingLevel.HEADING_2,
+                            pageBreakBefore: true,
+                            keepNext: Boolean(traceTxt || s.desc || hasImg),
                             shading: { fill: 'F5F3FF', type: ShadingType.CLEAR },
-                            spacing: { before: i === 0 ? 100 : 240, after: 80 },
+                            spacing: { before: 0, after: 80 },
                             children: [
                                 new TextRun({ text: `  SS${i + 1} `, bold: true, size: 23, color: '7C3AED' }),
-                                new TextRun({ text: `— Gravité G${s.g}`, bold: true, size: 20, color: gc })
+                                new TextRun({ text: `— Gravité G${gNum}`, bold: true, size: 20, color: gcHex })
                             ]
+                        }));
+                        children.push(new Paragraph({
+                            keepNext: Boolean(s.desc || hasImg),
+                            keepLines: true,
+                            spacing: { after: 70 },
+                            children: [new TextRun({ text: traceTxt, size: 17, color: '475569', italics: true })]
                         }));
                         if (s.desc) children.push(new Paragraph({ keepNext: hasImg, keepLines: true, spacing: { after: 80 }, children: [new TextRun({ text: s.desc, size: 19 })] }));
                         if (ssPng) {
-                            const estHeaderH = (i === 0 ? 45 : 0) + 45 + (s.desc ? Math.max(1, Math.ceil(s.desc.length / 85)) * 20 + 15 : 0);
                             const MAX_W = 680;
-                            const MAX_H = Math.max(300, Math.min(820, 920 - estHeaderH));
+                            const MAX_H = Math.max(300, Math.min(820, 930 - estHeaderH - 26));
                             let fw = ssPng.w, fh = ssPng.h;
                             const scale = Math.min(MAX_W / fw, MAX_H / fh, 1);
                             if (scale < 1) { fw = Math.round(fw * scale); fh = Math.round(fh * scale); }
                             children.push(new Paragraph({
-                                alignment: AlignmentType.CENTER, spacing: { before: 60, after: 160 },
+                                alignment: AlignmentType.CENTER, spacing: { before: 60, after: 120 },
                                 children: [new docx.ImageRun({ data: Uint8Array.from(atob(ssPng.data), ch => ch.charCodeAt(0)), transformation: { width: fw, height: fh } })]
                             }));
                         }
                     }
                 } else { children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun scénario stratégique défini', italics: true, color: '64748B' })] })); }
 
-                // ==================== PAGE 5: ATELIER 4 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
                 children.push(atelierBanner('ATELIER 4 — Scénarios Opérationnels', 'EA580C'));
 
                 if (D.os.length) {
-                    const soByV = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.os.forEach(o => { const v = calcSOPaths(o).effectiveV; soByV[v] = (soByV[v] || 0) + 1; });
-                    children.push(makeTable([25, 25, 25, 25], w => [
-                        new TableRow({
+                    const soMetaList = buildSOExportMeta();
+                    const soByV = { 1: 0, 2: 0, 3: 0, 4: 0 };
+                    soMetaList.forEach(m => { soByV[m.vEff] = (soByV[m.vEff] || 0) + 1; });
+
+                    children.push(labelHeading('Répartition par Vraisemblance', 'EA580C', 60, 60));
+                    children.push(makeTable([26, 58, 16], w => [
+                        barTableRow('V4 — Quasi-certain', soByV[4] / D.os.length * 100, 'DC2626', `${soByV[4]} (${Math.round(soByV[4] / D.os.length * 100)}%)`, w),
+                        barTableRow('V3 — Très vrais.', soByV[3] / D.os.length * 100, 'EA580C', `${soByV[3]} (${Math.round(soByV[3] / D.os.length * 100)}%)`, w, { barColor: 'F97316' }),
+                        barTableRow('V2 — Vraisemblable', soByV[2] / D.os.length * 100, 'CA8A04', `${soByV[2]} (${Math.round(soByV[2] / D.os.length * 100)}%)`, w, { barColor: 'EAB308' }),
+                        barTableRow('V1 — Peu vrais.', soByV[1] / D.os.length * 100, '16A34A', `${soByV[1]} (${Math.round(soByV[1] / D.os.length * 100)}%)`, w, { barColor: '22C55E' })
+                    ], PAGE_W, { noOuterBorder: true }));
+
+                    children.push(labelHeading(`Sommaire des Scénarios Opérationnels (${D.os.length})`, 'EA580C', 200, 80));
+                    children.push(makeTable([8, 8, 66, 18], w => [
+                        new TableRow({ tableHeader: true, cantSplit: true, children: [hdrCell('Réf', w[0], { center: true }), hdrCell('SS', w[1], { center: true }), hdrCell('Scénario', w[2]), hdrCell('Vraisemblance', w[3], { center: true })] }),
+                        ...soMetaList.map(m => new TableRow({
                             cantSplit: true, children: [
-                                cell(`V4 Quasi-certain : ${soByV[4]}`, w[0], { center: true, bold: true, color: 'DC2626', fill: 'FEF2F2', size: 17 }),
-                                cell(`V3 Très vrais. : ${soByV[3]}`, w[1], { center: true, bold: true, color: 'EA580C', fill: 'FFF7ED', size: 17 }),
-                                cell(`V2 Vraisemblable : ${soByV[2]}`, w[2], { center: true, bold: true, color: 'CA8A04', fill: 'FEFCE8', size: 17 }),
-                                cell(`V1 Peu vrais. : ${soByV[1]}`, w[3], { center: true, bold: true, color: '16A34A', fill: 'F0FDF4', size: 17 })
+                                cell(`SO${m.i + 1}`, w[0], { center: true, bold: true, color: 'EA580C', size: 18 }),
+                                cell(`SS${m.ssi}`, w[1], { center: true, bold: true, color: '7C3AED', size: 18 }),
+                                multiCell(m.o.desc || m.traceTxt, w[2], { size: 18 }),
+                                cell(`V${m.vEff} — ${m.vInfo.n}`, w[3], { center: true, bold: true, color: m.vcHex, size: 17 })
                             ]
-                        })
+                        }))
                     ]));
-                }
 
-                if (D.os.length) {
                     const useDetailedWord = Boolean(D.meta.wordDetailedGraphs);
-                    for (let i = 0; i < D.os.length; i++) {
-                        const o = D.os[i];
-                        const ss = D.ss.find(s => s.id === o.ss);
-                        const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
-                        const calc = calcSOPaths(o);
-                        const vEff = calc.effectiveV;
-                        const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type + (r.obj ? ` (OV: ${r.obj})` : '') : ''; }).filter(Boolean).join(' | ') : 'Source Inconnue';
-                        const usedPP = getOSUsedPPs(o, ss);
-                        const ppCodes = [usedPP.direct ? 'Direct' : null, ...usedPP.ppIds.map(pid => D.pp.find(x => x.id === pid)?.name || '')].filter(Boolean).join(' | ') || 'Direct';
-                        const erCodes = ss ? (ss.erIds || []).map(eid => D.fe.find(x => x.id === eid)?.desc || '').filter(Boolean).join(' | ') : 'Événement Redouté';
-                        const traceTxt = `${srCodes}  →  ${ppCodes}  →  ${erCodes}`;
-                        const vc = BDC.vrais[vEff - 1]?.c?.replace('#', '') || '666666';
-
-                        const activeBricks = {
-                            entree: calc.activeEntryIds.map(id => brickById(id, 'entree')).filter(Boolean),
-                            exploitation: calc.activeExploitIds.map(id => brickById(id, 'exploitation')).filter(Boolean),
-                            impact: calc.activeImpactIds.map(id => brickById(id, 'impact')).filter(Boolean)
-                        };
-                        const hasAnyBrick = activeBricks.entree.length || activeBricks.exploitation.length || activeBricks.impact.length;
+                    for (let idx = 0; idx < soMetaList.length; idx++) {
+                        const { o, i, ssi, vEff, vcHex, traceTxt, activeBricks, estHeaderH, estTableH, hasAnyBrick } = soMetaList[idx];
 
                         let osPng = null;
                         if (window.mermaid) {
@@ -4619,12 +4680,14 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                         }
 
                         children.push(new Paragraph({
+                            heading: HeadingLevel.HEADING_2,
+                            pageBreakBefore: true,
                             keepNext: true,
                             shading: { fill: 'FFF7ED', type: ShadingType.CLEAR },
-                            spacing: { before: i === 0 ? 100 : 240, after: 80 },
+                            spacing: { before: 0, after: 80 },
                             children: [
                                 new TextRun({ text: `  SO${i + 1} `, bold: true, size: 23, color: 'EA580C' }),
-                                new TextRun({ text: `(SS${ssi}) — Vraisemblance V${vEff}`, bold: true, size: 20, color: vc })
+                                new TextRun({ text: `(SS${ssi}) — Vraisemblance V${vEff}`, bold: true, size: 20, color: vcHex })
                             ]
                         }));
                         children.push(new Paragraph({
@@ -4637,18 +4700,10 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                         if (o.vOverride && o.vJustif) children.push(new Paragraph({ keepNext: Boolean(osPng), spacing: { after: 60 }, children: [new TextRun({ text: `Justification vraisemblance V${vEff} : ${o.vJustif}`, italics: true, size: 17, color: '64748B' })] }));
 
                         if (osPng) {
-                            const colHeight = list => list.reduce((acc, b) => acc + 26 + (b.desc ? Math.ceil(b.desc.length / 40) * 16 : 0) + 10, 0);
-                            const maxColH = Math.max(colHeight(activeBricks.entree), colHeight(activeBricks.exploitation), colHeight(activeBricks.impact), 40);
-                            const estTableH = hasAnyBrick ? Math.min(340, 45 + maxColH) : 0;
-                            const estHeaderH = (i === 0 ? 45 : 0) + 45 + Math.max(1, Math.ceil(traceTxt.length / 95)) * 18 + 12 + (o.desc ? Math.max(1, Math.ceil(o.desc.length / 85)) * 20 + 15 : 0);
-                            const MAX_W = 680;
-                            const MAX_H = Math.max(260, Math.min(760, 900 - estHeaderH - estTableH));
-                            let fw = osPng.w, fh = osPng.h;
-                            const scale = Math.min(MAX_W / fw, MAX_H / fh, 1);
-                            if (scale < 1) { fw = Math.round(fw * scale); fh = Math.round(fh * scale); }
+                            const sz = fitSOGraphToPage(osPng, { maxW: 680, pageH: 930, estHeaderH, estTableH });
                             children.push(new Paragraph({
                                 alignment: AlignmentType.CENTER, spacing: { before: 60, after: 120 },
-                                children: [new docx.ImageRun({ data: Uint8Array.from(atob(osPng.data), ch => ch.charCodeAt(0)), transformation: { width: fw, height: fh } })]
+                                children: [new docx.ImageRun({ data: Uint8Array.from(atob(osPng.data), ch => ch.charCodeAt(0)), transformation: { width: sz.w, height: sz.h } })]
                             }));
                         }
 
@@ -4659,11 +4714,13 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                                 const paras = [];
                                 list.forEach((b, bi) => {
                                     const code = brickCode(b);
+                                    const bv = sanitizeNum(b.v);
+                                    const bvcHex = bv === 1 ? '16A34A' : bv === 2 ? 'CA8A04' : bv === 3 ? 'EA580C' : bv === 4 ? 'DC2626' : '64748B';
                                     paras.push(new Paragraph({
                                         spacing: { before: bi > 0 ? 100 : 0, after: 30 },
                                         children: [
                                             new TextRun({ text: `${code} — ${b.name}`, bold: true, size: 18, color: bt.hex }),
-                                            new TextRun({ text: ` (V${b.v})`, bold: true, size: 16, color: BDC.vrais[sanitizeNum(b.v) - 1]?.c?.replace('#', '') || '666666' })
+                                            new TextRun({ text: ` (V${b.v})`, bold: true, size: 16, color: bvcHex })
                                         ]
                                     }));
                                     if (b.desc) paras.push(new Paragraph({ spacing: { after: 20 }, children: [new TextRun({ text: b.desc, size: 16, color: '475569' })] }));
@@ -4678,7 +4735,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     }
                 } else { children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun scénario opérationnel défini', italics: true, color: '64748B' })] })); }
 
-                // ==================== PAGE 6: ATELIER 5 ====================
                 children.push(new Paragraph({ children: [new PageBreak()] }));
                 children.push(atelierBanner('ATELIER 5 — Traitement du Risque', '16A34A'));
 
@@ -4709,7 +4765,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 const avoidedRisks = risks.filter(r => latestRR(r.id)?.decision === 'éviter');
                 const risksRes = risks.filter(r => latestRR(r.id)?.decision !== 'éviter').map(r => { const rr = latestRR(r.id); return rr ? { ...r, g: rr.gRes, v: rr.vRes } : r; });
 
-                // 5.1 Cartographie des Risques (tableau plat 11 colonnes si Avant / Après → zéro tableau imbriqué, 100% compatible Pages)
+                // Tableau plat 11 colonnes (colonne centrale vide) pour éviter les tableaux imbriqués
                 children.push(subHeading(rrValidWord.length ? '5.1 Cartographie des Risques (Avant / Après)' : '5.1 Cartographie des Risques', '1E40AF', 120));
                 if (rrValidWord.length) {
                     const mtxSideCells = (list, g, colW, offset) => {
@@ -4752,7 +4808,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     children.push(matrixLegendPara());
                 }
 
-                // 5.2 Synthèse des Risques
                 children.push(subHeading('5.2 Synthèse des Risques'));
                 if (risks.length) {
                     children.push(makeTable([7, 63, 7, 7, 16], w => [
@@ -4763,7 +4818,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucun risque identifié', italics: true, color: '64748B' })] }));
                 }
 
-                // 5.3 Plan de Traitement PACS (trié par jalon J1 → J4)
                 children.push(subHeading('5.3 Plan de Traitement (PACS)'));
                 children.push(new Paragraph({
                     keepNext: Boolean(D.measures.length),
@@ -4791,7 +4845,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     children.push(new Paragraph({ children: [new TextRun({ text: 'Aucune mesure définie dans le PACS', italics: true, color: '64748B' })] }));
                 }
 
-                // 5.4 Évaluation des Risques Résiduels
                 if (rrValidWord.length) {
                     children.push(subHeading('5.4 Évaluation des Risques Résiduels'));
                     const evalRisks = risks.map(r => ({ r, rr: latestRR(r.id) })).filter(x => x.rr);
@@ -4832,33 +4885,29 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                     ]));
                 }
 
-                // En-tête et pied de page sans tableau (tabulation droite → 100% compatible Word & Apple Pages)
                 const hdrTitle = `EBIOS RM — ${D.meta.studyName || 'Analyse des Risques'}`;
                 const hdrRight = `${D.meta.organization || ''}${D.meta.organization ? ' • ' : ''}v${D.meta.version || '1.0'}`;
+                const hdrBorders = { top: noBorder, left: noBorder, right: noBorder, bottom: thinRule };
+                const ftrBorders = { top: thinRule, left: noBorder, right: noBorder, bottom: noBorder };
                 const docHeader = new Header({
-                    children: [new Paragraph({
-                        tabStops: [{ type: TabStopType.RIGHT, position: PAGE_W }],
-                        border: { bottom: thinRule },
-                        spacing: { after: 60 },
-                        children: [
-                            new TextRun({ text: hdrTitle, size: 16, color: '64748B', bold: true }),
-                            new TextRun({ text: '\t' + hdrRight, size: 16, color: '94A3B8' })
-                        ]
-                    })]
+                    children: [makeTable([70, 30], w => [
+                        new TableRow({
+                            cantSplit: true, children: [
+                                new TableCell({ borders: hdrBorders, width: { size: w[0], type: WidthType.DXA }, margins: { top: 0, bottom: 50, left: 0, right: 60 }, children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new TextRun({ text: hdrTitle, size: 16, color: '64748B', bold: true })] })] }),
+                                new TableCell({ borders: hdrBorders, width: { size: w[1], type: WidthType.DXA }, margins: { top: 0, bottom: 50, left: 60, right: 0 }, children: [new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 0, after: 0 }, children: [new TextRun({ text: hdrRight, size: 16, color: '94A3B8' })] })] })
+                            ]
+                        })
+                    ], PAGE_W, { noOuterBorder: true })]
                 });
                 const docFooter = new Footer({
-                    children: [new Paragraph({
-                        tabStops: [{ type: TabStopType.RIGHT, position: PAGE_W }],
-                        border: { top: thinRule },
-                        spacing: { before: 60 },
-                        children: [
-                            new TextRun({ text: 'EBIOS RM Pro — Document confidentiel', size: 16, color: '94A3B8', italics: true }),
-                            new TextRun({ text: '\tPage ', size: 16, color: '64748B' }),
-                            new TextRun({ children: [PageNumber.CURRENT], size: 16, bold: true, color: '475569' }),
-                            new TextRun({ text: ' / ', size: 16, color: '64748B' }),
-                            new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16, bold: true, color: '475569' })
-                        ]
-                    })]
+                    children: [makeTable([72, 28], w => [
+                        new TableRow({
+                            cantSplit: true, children: [
+                                new TableCell({ borders: ftrBorders, width: { size: w[0], type: WidthType.DXA }, margins: { top: 50, bottom: 0, left: 0, right: 60 }, children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new TextRun({ text: 'EBIOS RM Pro — Document confidentiel', size: 16, color: '94A3B8', italics: true })] })] }),
+                                new TableCell({ borders: ftrBorders, width: { size: w[1], type: WidthType.DXA }, margins: { top: 50, bottom: 0, left: 60, right: 0 }, children: [new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { before: 0, after: 0 }, children: [new TextRun({ text: 'Page ', size: 16, color: '64748B' }), new TextRun({ children: [PageNumber.CURRENT], size: 16, bold: true, color: '475569' }), new TextRun({ text: ' / ', size: 16, color: '64748B' }), new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16, bold: true, color: '475569' })] })] })
+                            ]
+                        })
+                    ], PAGE_W, { noOuterBorder: true })]
                 });
 
                 const doc = new Document({
@@ -4883,7 +4932,9 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             finally { exportingWord = false; }
         }
 
-        async function buildPrintReportHTML() {
+        async function buildPrintReportHTML(sheetMm = 268) {
+            const pdfGraphPageH = sheetMm <= 262 ? 876 : 920;
+            const pdfMinReadableH = sheetMm <= 262 ? 360 : 370;
             const risks = getRisks();
             const byLvl = {
                 f: risks.filter(r => r.rank === 1).length,
@@ -4919,7 +4970,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 return h + '</table>';
             };
 
-            // Pré-génération des visuels (Radar + Mermaid SS & SO)
             const radarPng = renderRadarToPng('eff');
             const ssPngs = [];
             for (let i = 0; i < D.ss.length; i++) {
@@ -4939,7 +4989,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 osPngs.push(png);
             }
 
-            // Couverture & Traçabilité
             const vmWithMission = D.bv.filter(b => b.mission && D.missions.some(m => m.id === b.mission)).length;
             const retSrIds = new Set(D.rs.filter(r => r.retained).map(r => r.id));
             const erLinked = D.fe.filter(f => D.erToSr.some(l => l.er === f.id && retSrIds.has(l.sr))).length;
@@ -4962,7 +5011,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
 
             let html = '';
 
-            // ==================== PAGE 1 : TITRE + DASHBOARD ====================
             html += `<div style="text-align:center;margin-bottom:14px">
                 <div style="font-size:21pt;font-weight:800;color:#1e40af;letter-spacing:-0.3px">EBIOS RM — Analyse des Risques</div>
                 <div style="font-size:15pt;font-weight:700;color:#7c3aed;margin-top:3px">${esc(D.meta.studyName || 'Analyse')}</div>
@@ -5012,7 +5060,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 </div>`;
             }
 
-            // ==================== PAGE 2 : ATELIER 1 ====================
             html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#2563eb">ATELIER 1 — Cadrage et Socle de Sécurité</div>`;
             if (D.meta.scope) html += `<div class="pr-h3">Périmètre de l'étude</div><p style="margin:0 0 8px 0;color:#334155">${esc(D.meta.scope)}</p>`;
             if (D.missions.length) {
@@ -5054,7 +5101,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 }).join('') + `</tbody></table>`;
             }
 
-            // ==================== PAGE 3 : ATELIER 2 ====================
             html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#7c3aed">ATELIER 2 — Sources de Risque &amp; Objectifs Visés</div>`;
             html += `<div class="pr-h2">2.1 Couples SR/OV — Analyse de Pertinence</div>`;
             if (D.rs.length) {
@@ -5078,7 +5124,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 }).join('') + `</tbody></table>`;
             }
 
-            // ==================== PAGE 4 : ATELIER 3 ====================
             html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#7c3aed">ATELIER 3 — Écosystème &amp; Scénarios Stratégiques</div>`;
             if (D.pp.length) {
                 const anyPPRes = D.pp.some(ppHasRes);
@@ -5111,71 +5156,68 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 return { w: Math.round(png.w * s), h: Math.round(png.h * s) };
             };
             if (D.ss.length) {
-                D.ss.forEach((s, i) => {
-                    const gc = BDC.gravites[parseInt(s.g) - 1]?.c || '#64748b';
+                const ssMetaList = buildSSExportMeta();
+                html += `<table class="pr-tbl"><thead><tr><th style="width:7%;text-align:center">Réf</th><th style="width:53%">Scénario</th><th style="width:24%;text-align:center">Chemin</th><th style="width:16%;text-align:center">Gravité</th></tr></thead><tbody>` + ssMetaList.map(m =>
+                    `<tr><td style="text-align:center;font-weight:700;color:#7c3aed">SS${m.i + 1}</td><td>${esc(m.s.desc || m.traceTxt)}</td><td style="text-align:center;font-size:8pt;color:#475569">${esc(m.shortPath)}</td><td style="text-align:center;font-weight:700;color:#${m.gcHex};white-space:nowrap">G${m.gNum} — ${esc(m.gInfo.n)}</td></tr>`
+                ).join('') + `</tbody></table>`;
+
+                ssMetaList.forEach(({ s, i, gNum, gcHex, traceTxt, estHeaderH }) => {
                     const png = ssPngs[i];
-                    const sz = png ? fitGraph(png, 640, 420) : null;
-                    html += `<div class="pr-avoid">
-                        <div class="pr-sc-hdr" style="background:#f5f3ff"><span style="color:#7c3aed">SS${i + 1}</span> <span style="color:${gc}">— Gravité G${s.g}</span></div>
+                    const sz = png ? fitGraph(png, 670, Math.max(300, pdfGraphPageH - estHeaderH - 26)) : null;
+                    html += `<div class="pr-page-break"></div>
+                    <div>
+                        <div class="pr-sc-hdr" style="background:#f5f3ff;margin-top:0"><span style="color:#7c3aed">SS${i + 1}</span> <span style="color:#${gcHex}">— Gravité G${gNum}</span></div>
+                        <div class="pr-keep-next" style="font-size:8pt;color:#475569;font-style:italic;margin-bottom:4px">${esc(traceTxt)}</div>
                         ${s.desc ? `<p class="pr-keep-next" style="margin:0 0 6px 0;color:#1e293b">${esc(s.desc)}</p>` : ''}
                         ${png ? `<div class="pr-graph-wrap"><img src="data:image/png;base64,${png.data}" alt="SS${i + 1}" style="width:${sz.w}px;height:${sz.h}px"></div>` : ''}
                     </div>`;
                 });
             } else html += `<p style="color:#64748b;font-style:italic">Aucun scénario stratégique défini</p>`;
 
-            // ==================== PAGE 5 : ATELIER 4 ====================
             html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#ea580c">ATELIER 4 — Scénarios Opérationnels</div>`;
             if (D.os.length) {
-                const soByV = { 1: 0, 2: 0, 3: 0, 4: 0 }; D.os.forEach(o => { const v = calcSOPaths(o).effectiveV; soByV[v] = (soByV[v] || 0) + 1; });
-                html += `<div class="pr-avoid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px 0;font-size:8pt;text-align:center">
-                    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:5px;padding:4px 6px;color:#dc2626;font-weight:700">V4 Quasi-certain : ${soByV[4]}</div>
-                    <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:5px;padding:4px 6px;color:#ea580c;font-weight:700">V3 Très vrais. : ${soByV[3]}</div>
-                    <div style="background:#fefce8;border:1px solid #fef08a;border-radius:5px;padding:4px 6px;color:#ca8a04;font-weight:700">V2 Vraisemblable : ${soByV[2]}</div>
-                    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:5px;padding:4px 6px;color:#16a34a;font-weight:700">V1 Peu vrais. : ${soByV[1]}</div>
+                const soMetaList = buildSOExportMeta();
+                const soByV = { 1: 0, 2: 0, 3: 0, 4: 0 };
+                soMetaList.forEach(m => { soByV[m.vEff] = (soByV[m.vEff] || 0) + 1; });
+
+                html += `<div class="pr-h3" style="color:#ea580c;margin-top:4px">Répartition par Vraisemblance</div>
+                <div class="pr-bars pr-avoid">
+                    ${barRow('V4 — Quasi-certain', soByV[4] / D.os.length * 100, '#dc2626', `${soByV[4]} (${Math.round(soByV[4] / D.os.length * 100)}%)`)}
+                    ${barRow('V3 — Très vrais.', soByV[3] / D.os.length * 100, '#f97316', `${soByV[3]} (${Math.round(soByV[3] / D.os.length * 100)}%)`)}
+                    ${barRow('V2 — Vraisemblable', soByV[2] / D.os.length * 100, '#ca8a04', `${soByV[2]} (${Math.round(soByV[2] / D.os.length * 100)}%)`)}
+                    ${barRow('V1 — Peu vrais.', soByV[1] / D.os.length * 100, '#16a34a', `${soByV[1]} (${Math.round(soByV[1] / D.os.length * 100)}%)`)}
                 </div>`;
-            }
 
-            if (D.os.length) {
-                D.os.forEach((o, i) => {
-                    const ss = D.ss.find(s => s.id === o.ss);
-                    const ssi = ss ? D.ss.indexOf(ss) + 1 : '?';
-                    const calc = calcSOPaths(o);
-                    const vEff = calc.effectiveV;
-                    const srCodes = ss ? (ss.srIds || []).map(sid => { const r = D.rs.find(x => x.id === sid); return r ? r.type + (r.obj ? ` (OV: ${r.obj})` : '') : ''; }).filter(Boolean).join(' | ') : 'Source Inconnue';
-                    const usedPP = getOSUsedPPs(o, ss);
-                    const ppCodes = [usedPP.direct ? 'Direct' : null, ...usedPP.ppIds.map(pid => D.pp.find(x => x.id === pid)?.name || '')].filter(Boolean).join(' | ') || 'Direct';
-                    const erCodes = ss ? (ss.erIds || []).map(eid => D.fe.find(x => x.id === eid)?.desc || '').filter(Boolean).join(' | ') : 'Événement Redouté';
-                    const traceTxt = `${srCodes}  →  ${ppCodes}  →  ${erCodes}`;
-                    const vc = BDC.vrais[vEff - 1]?.c || '#64748b';
-                    const activeBricks = {
-                        entree: calc.activeEntryIds.map(id => brickById(id, 'entree')).filter(Boolean),
-                        exploitation: calc.activeExploitIds.map(id => brickById(id, 'exploitation')).filter(Boolean),
-                        impact: calc.activeImpactIds.map(id => brickById(id, 'impact')).filter(Boolean)
-                    };
-                    const hasAnyBrick = activeBricks.entree.length || activeBricks.exploitation.length || activeBricks.impact.length;
+                html += `<div class="pr-h3" style="color:#ea580c">Sommaire des Scénarios Opérationnels (${D.os.length})</div>
+                <table class="pr-tbl"><thead><tr><th style="width:7%;text-align:center">Réf</th><th style="width:7%;text-align:center">SS</th><th style="width:68%">Scénario</th><th style="width:18%;text-align:center">Vraisemblance</th></tr></thead><tbody>` + soMetaList.map(m =>
+                    `<tr><td style="text-align:center;font-weight:700;color:#ea580c">SO${m.i + 1}</td><td style="text-align:center;font-weight:700;color:#7c3aed">SS${m.ssi}</td><td>${esc(m.o.desc || m.traceTxt)}</td><td style="text-align:center;font-weight:700;color:#${m.vcHex};white-space:nowrap">V${m.vEff} — ${esc(m.vInfo.n)}</td></tr>`
+                ).join('') + `</tbody></table>`;
+
+                const brickColHtml = (list, typeKey) => {
+                    if (!list.length) return '<div style="text-align:center;color:#94a3b8">-</div>';
+                    const bt = BRICK_TYPES[typeKey];
+                    return list.map((b, bi) => {
+                        const bv = sanitizeNum(b.v);
+                        const bvc = bv === 1 ? '#16a34a' : bv === 2 ? '#ca8a04' : bv === 3 ? '#ea580c' : bv === 4 ? '#dc2626' : '#64748b';
+                        return `<div style="${bi > 0 ? 'margin-top:6px;padding-top:5px;border-top:1px dashed #e2e8f0' : ''}"><div style="font-weight:700;font-size:8.2pt;color:#${bt.hex}">${esc(brickCode(b))} — ${esc(b.name)} <span style="color:${bvc}">(V${b.v})</span></div>${b.desc ? `<div style="font-size:7.6pt;color:#475569;margin-top:2px">${esc(b.desc)}</div>` : ''}</div>`;
+                    }).join('');
+                };
+
+                soMetaList.forEach(({ o, i, ssi, vEff, vcHex, traceTxt, activeBricks, estHeaderH, estTableH, hasAnyBrick }) => {
                     const png = osPngs[i];
-                    const brickColHtml = (list, typeKey) => {
-                        if (!list.length) return '<div style="text-align:center;color:#94a3b8">-</div>';
-                        const bt = BRICK_TYPES[typeKey];
-                        return list.map((b, bi) => {
-                            const bvc = BDC.vrais[sanitizeNum(b.v) - 1]?.c || '#64748b';
-                            return `<div style="${bi > 0 ? 'margin-top:6px;padding-top:5px;border-top:1px dashed #e2e8f0' : ''}"><div style="font-weight:700;font-size:8.2pt;color:#${bt.hex}">${esc(brickCode(b))} — ${esc(b.name)} <span style="color:${bvc}">(V${b.v})</span></div>${b.desc ? `<div style="font-size:7.6pt;color:#475569;margin-top:2px">${esc(b.desc)}</div>` : ''}</div>`;
-                        }).join('');
-                    };
-
-                    const sz = png ? fitGraph(png, 660, 620) : null;
-                    html += `<div style="margin-bottom:14px">
-                        <div class="pr-sc-hdr" style="background:#fff7ed"><span style="color:#ea580c">SO${i + 1}</span> <span style="color:${vc}">(SS${ssi}) — Vraisemblance V${vEff}</span></div>
+                    const sz = png ? fitSOGraphToPage(png, { maxW: 670, pageH: pdfGraphPageH, estHeaderH, estTableH, minReadableH: pdfMinReadableH }) : null;
+                    html += `<div class="pr-page-break"></div>
+                    <div>
+                        <div class="pr-sc-hdr" style="background:#fff7ed;margin-top:0"><span style="color:#ea580c">SO${i + 1}</span> <span style="color:#${vcHex}">(SS${ssi}) — Vraisemblance V${vEff}</span></div>
                         <div class="pr-keep-next" style="font-size:8pt;color:#475569;font-style:italic;margin-bottom:4px">${esc(traceTxt)}</div>
                         ${o.desc ? `<p class="pr-keep-next" style="margin:0 0 4px 0;color:#1e293b">${esc(o.desc)}</p>` : ''}
                         ${o.vOverride && o.vJustif ? `<p class="pr-keep-next" style="margin:0 0 4px 0;font-size:8pt;color:#64748b;font-style:italic">Justification vraisemblance V${vEff} : ${esc(o.vJustif)}</p>` : ''}
                         ${png ? `<div class="pr-graph-wrap"><img src="data:image/png;base64,${png.data}" alt="SO${i + 1}" style="width:${sz.w}px;height:${sz.h}px"></div>` : ''}
-                        ${hasAnyBrick ? `<table class="pr-tbl"><thead><tr><th style="width:33%">ENTRÉE</th><th style="width:34%">EXPLOITATION</th><th style="width:33%">EXFILTRATION / IMPACT</th></tr></thead><tbody><tr><td style="vertical-align:top">${brickColHtml(activeBricks.entree, 'entree')}</td><td style="vertical-align:top">${brickColHtml(activeBricks.exploitation, 'exploitation')}</td><td style="vertical-align:top">${brickColHtml(activeBricks.impact, 'impact')}</td></tr></tbody></table>` : ''}
+                        ${hasAnyBrick ? `<table class="pr-tbl pr-avoid"><thead><tr><th style="width:33%">ENTRÉE</th><th style="width:34%">EXPLOITATION</th><th style="width:33%">EXFILTRATION / IMPACT</th></tr></thead><tbody><tr><td style="vertical-align:top">${brickColHtml(activeBricks.entree, 'entree')}</td><td style="vertical-align:top">${brickColHtml(activeBricks.exploitation, 'exploitation')}</td><td style="vertical-align:top">${brickColHtml(activeBricks.impact, 'impact')}</td></tr></tbody></table>` : ''}
                     </div>`;
                 });
             } else html += `<p style="color:#64748b;font-style:italic">Aucun scénario opérationnel défini</p>`;
 
-            // ==================== PAGE 6 : ATELIER 5 ====================
             html += `<div class="pr-page-break"></div><div class="pr-banner" style="background:#16a34a">ATELIER 5 — Traitement du Risque</div>`;
             const rrValidPrint = (D.risquesResiduels || []).filter(rr => risks.some(x => x.id === rr.riskId));
             const avoidedRisks = risks.filter(r => latestRR(r.id)?.decision === 'éviter');
@@ -5221,7 +5263,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 const degraded = evalRisks.filter(x => rrEvolution(x.r, x.rr).state === 'degraded').length;
                 const rrTotal = evalRisks.length || 1;
                 html += `<div class="pr-h2">5.4 Évaluation des Risques Résiduels</div>
-                <div class="pr-bars pr-avoid">
+                <div class="pr-bars pr-avoid pr-keep-next">
                     ${barRow('Améliorés / Évités (↓)', improved / rrTotal * 100, '#16a34a', `${improved} / ${evalRisks.length}`)}
                     ${barRow('Inchangés (=)', unchanged / rrTotal * 100, '#ca8a04', `${unchanged} / ${evalRisks.length}`)}
                     ${barRow('Dégradés (↑)', degraded / rrTotal * 100, '#dc2626', `${degraded} / ${evalRisks.length}`)}
@@ -5242,6 +5284,163 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             return html;
         }
 
+        function paginatePrintReport(container, sheetMm = 268) {
+            // Mesure hors-écran à largeur prudente (180mm) avec coussin anti-débordement d'impression
+            const prevStyle = container.getAttribute('style') || '';
+            container.style.cssText = `display:block;position:fixed;left:-99999px;top:0;width:180mm;visibility:hidden;pointer-events:none;background:#ffffff;--pr-sheet-h:${sheetMm}mm;`;
+
+            const probe = document.createElement('div');
+            probe.style.cssText = `height:${sheetMm}mm;width:1px;position:absolute;visibility:hidden;`;
+            container.appendChild(probe);
+            const sheetPx = probe.getBoundingClientRect().height || Math.round(sheetMm * 3.7795);
+            probe.remove();
+
+            const reservePx = sheetMm <= 262 ? 68 : 76;
+            const maxBodyH = Math.max(600, Math.floor(sheetPx - reservePx));
+
+            const rawNodes = [...container.children];
+            const nodes = [];
+            rawNodes.forEach(n => {
+                if (n.tagName === 'DIV' && !n.className && !n.getAttribute('style')) {
+                    nodes.push(...[...n.children]);
+                } else {
+                    nodes.push(n);
+                }
+            });
+            container.innerHTML = '';
+
+            const sheets = [];
+            let curSheet = null, curBody = null;
+
+            const newSheet = () => {
+                const s = document.createElement('div');
+                s.className = 'pr-sheet';
+                const b = document.createElement('div');
+                b.className = 'pr-sheet-body';
+                s.appendChild(b);
+                container.appendChild(s);
+                sheets.push({ el: s, body: b });
+                curSheet = s;
+                curBody = b;
+            };
+
+            const isKeepNext = el => el && (
+                el.classList.contains('pr-h2') ||
+                el.classList.contains('pr-h3') ||
+                el.classList.contains('pr-sc-hdr') ||
+                el.classList.contains('pr-keep-next') ||
+                el.classList.contains('pr-banner')
+            );
+
+            const bodyUsedH = () => {
+                if (!curBody || !curBody.children.length) return 0;
+                const top = curBody.getBoundingClientRect().top;
+                const last = curBody.lastElementChild;
+                const mb = parseFloat(getComputedStyle(last).marginBottom) || 0;
+                return (last.getBoundingClientRect().bottom - top) + mb;
+            };
+
+            const popTrailingHeaders = () => {
+                const moved = [];
+                while (curBody && curBody.children.length > 0 && isKeepNext(curBody.lastElementChild)) {
+                    moved.unshift(curBody.lastElementChild);
+                    curBody.lastElementChild.remove();
+                }
+                if (curBody && curBody.children.length === 0 && moved.length) {
+                    moved.forEach(h => curBody.appendChild(h));
+                    return [];
+                }
+                return moved;
+            };
+
+            newSheet();
+
+            for (const el of nodes) {
+                if (el.classList.contains('pr-page-break')) {
+                    if (curBody.children.length > 0) newSheet();
+                    continue;
+                }
+
+                if (el.tagName === 'TABLE' && el.classList.contains('pr-tbl')) {
+                    const origThead = el.querySelector('thead');
+                    const rows = [...el.querySelectorAll('tbody > tr')];
+                    const makeTblPart = () => {
+                        const t = document.createElement('table');
+                        t.className = el.className;
+                        if (el.getAttribute('style')) t.setAttribute('style', el.getAttribute('style'));
+                        if (origThead) t.appendChild(origThead.cloneNode(true));
+                        const tb = document.createElement('tbody');
+                        t.appendChild(tb);
+                        return { t, tb };
+                    };
+
+                    if (!rows.length) continue;
+
+                    let { t: curTbl, tb: curTb } = makeTblPart();
+                    curBody.appendChild(curTbl);
+
+                    for (let r = 0; r < rows.length; r++) {
+                        const tr = rows[r];
+                        curTb.appendChild(tr);
+
+                        if (bodyUsedH() > maxBodyH) {
+                            if (curTb.rows.length === 1) {
+                                if (curBody.children.length > 1) {
+                                    curTbl.remove();
+                                    const rescued = popTrailingHeaders();
+                                    if (curBody.children.length > 0) {
+                                        newSheet();
+                                        rescued.forEach(h => curBody.appendChild(h));
+                                    } else {
+                                        rescued.forEach(h => curBody.appendChild(h));
+                                    }
+                                    curBody.appendChild(curTbl);
+                                }
+                            } else {
+                                tr.remove();
+                                newSheet();
+                                ({ t: curTbl, tb: curTb } = makeTblPart());
+                                curBody.appendChild(curTbl);
+                                curTb.appendChild(tr);
+                            }
+                        }
+                    }
+                    continue;
+                }
+
+                curBody.appendChild(el);
+                if (bodyUsedH() > maxBodyH && curBody.children.length > 1) {
+                    el.remove();
+                    const rescued = popTrailingHeaders();
+                    if (curBody.children.length > 0) {
+                        newSheet();
+                        rescued.forEach(h => curBody.appendChild(h));
+                        curBody.appendChild(el);
+                    } else {
+                        rescued.forEach(h => curBody.appendChild(h));
+                        curBody.appendChild(el);
+                    }
+                }
+            }
+
+            const finalSheets = sheets.filter(s => {
+                if (s.body.children.length === 0) { s.el.remove(); return false; }
+                return true;
+            });
+            const totalPages = finalSheets.length;
+            finalSheets.forEach((s, idx) => {
+                const ftr = document.createElement('div');
+                ftr.className = 'pr-sheet-footer';
+                ftr.innerHTML = `<span></span><span style="font-weight:700;color:#475569">Page ${idx + 1} / ${totalPages}</span>`;
+                s.el.appendChild(ftr);
+            });
+
+            if (prevStyle) container.setAttribute('style', prevStyle);
+            else container.removeAttribute('style');
+            container.style.setProperty('--pr-sheet-h', sheetMm + 'mm');
+            return totalPages;
+        }
+
         async function expPDF() {
             if (exportingPDF) return;
             exportingPDF = true;
@@ -5250,22 +5449,22 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             let pageStyleEl = document.getElementById('printPageStyle');
             try {
                 if (!container) return;
-                container.innerHTML = await buildPrintReportHTML();
+                // Safari ignore @page margin (~255mm utiles → 252mm) ; Chrome/Firefox respectent 12mm (→ 268mm)
+                const isSafariPrint = /^((?!chrome|chromium|android|crios|fxios|edg|opr).)*safari/i.test(navigator.userAgent);
+                const sheetMm = isSafariPrint ? 252 : 268;
+                container.innerHTML = await buildPrintReportHTML(sheetMm);
 
-                // Injecte les en-têtes / pieds de page A4 natifs (@page margin boxes)
-                const cssEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ');
-                const hdrL = cssEsc(`EBIOS RM — ${D.meta.studyName || 'Analyse des Risques'}`);
-                const hdrR = cssEsc(`${D.meta.organization || ''}${D.meta.organization ? ' • ' : ''}v${D.meta.version || '1.0'}`);
                 if (!pageStyleEl) {
                     pageStyleEl = document.createElement('style');
                     pageStyleEl.id = 'printPageStyle';
                     document.head.appendChild(pageStyleEl);
                 }
-                pageStyleEl.textContent = `@media print { @page { size: A4 portrait; margin: 16mm 12mm 16mm 12mm; @top-left { content: "${hdrL}"; font-family: Arial, sans-serif; font-size: 7.5pt; color: #64748b; } @top-right { content: "${hdrR}"; font-family: Arial, sans-serif; font-size: 7.5pt; color: #94a3b8; } @bottom-left { content: "EBIOS RM Pro — Document confidentiel"; font-family: Arial, sans-serif; font-size: 7.5pt; color: #94a3b8; font-style: italic; } @bottom-right { content: "Page " counter(page) " / " counter(pages); font-family: Arial, sans-serif; font-size: 7.5pt; font-weight: 700; color: #475569; } } }`;
+                pageStyleEl.textContent = `@media print { @page { size: A4 portrait; margin: 12mm; @top-left { content: ""; } @top-center { content: ""; } @top-right { content: ""; } @bottom-left { content: ""; } @bottom-center { content: ""; } @bottom-right { content: ""; } } }`;
 
-                // Attend que toutes les images PNG (radar + graphes Mermaid) soient décodées
                 const imgs = [...container.querySelectorAll('img')];
                 await Promise.all(imgs.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
+
+                paginatePrintReport(container, sheetMm);
 
                 document.title = 'EBIOS_RM_' + (D.meta.studyName || 'Rapport').replace(/[^a-zA-Z0-9]/g, '_') + '_v' + (D.meta.version || '1.0').replace(/[^a-zA-Z0-9._]/g, '_') + '_' + new Date().toISOString().split('T')[0];
 
@@ -5277,7 +5476,7 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
                 };
                 window.addEventListener('afterprint', cleanup, { once: true });
                 window.print();
-                // Filet de sécurité si le navigateur ne déclenche pas afterprint
+                // Filet de sécurité si afterprint ne se déclenche pas
                 setTimeout(() => { if (exportingPDF) cleanup(); }, 30000);
             } catch (e) {
                 document.title = prevTitle;
@@ -5288,7 +5487,6 @@ ${avoidedRisks.length ? `<div class="text-center text-xs text-purple-300 mt-2">R
             }
         }
 
-        // ============ INIT ============
         checkSaved();
         document.querySelector('[data-w="1"]').classList.add('active');
     </script>
