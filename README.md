@@ -11,6 +11,8 @@
 
 EBIOS RM Pro permet de mener une analyse de risques **EBIOS Risk Manager** complète dans le navigateur, sans serveur et même hors connexion. Elle couvre les environnements **IT**, **OT / ICS**, **Air-Gap & Physique** ainsi que les actions métier personnalisées, et génère automatiquement les graphes d'attaque et les rapports **Word (`.docx`)** et **PDF**.
 
+Aucune installation ni serveur : un simple fichier HTML suffit.
+
 ## 🚀 Utilisation
 
 1. Téléchargez `EBIOS-RM-Pro.html` et le dossier `libs/` (à placer au même niveau).
