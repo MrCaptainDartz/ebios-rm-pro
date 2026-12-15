@@ -19,6 +19,8 @@ EBIOS RM Pro permet de mener une analyse de risques **EBIOS Risk Manager** compl
 
 > Sans le dossier `libs/`, l'application utilise automatiquement les CDN de repli (connexion internet requise).
 
+> Compatible avec les navigateurs récents : Chrome, Edge, Firefox et Safari.
+
 ## 📚 Les Ateliers
 
 | Vue | Contenu |
